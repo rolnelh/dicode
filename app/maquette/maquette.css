@@ -1,58 +1,46 @@
 /* ===== Maquette (components/maquette/maquette.tsx) ===== */
 /* Charte du site : noir --ink, citron --lime, blanc. Police : Poppins (--font-sans). */
 
-/* ===== Hero : même fond et même nav que le site, texte aligné à gauche ===== */
+/* ===== Hero : même fond et même nav que le site, texte aligné à gauche, bien aéré ===== */
+.mq-hero {
+  padding-top: 200px;
+  padding-bottom: 160px;
+}
 .mq-hero .hero-v3-inner {
   align-items: flex-start;
   text-align: left;
 }
+.mq-hero h1,
+.mq-hero h1 mark {
+  font-weight: 500;
+}
 .mq-hero h1 {
   max-width: 900px;
 }
+.mq-hero .hero-v3-subtitle {
+  margin-top: 28px;
+  max-width: 540px;
+  line-height: 1.7;
+}
 .mq-hero .hero-v3-actions {
   justify-content: flex-start;
+  margin-top: 44px;
 }
-/* sans la rangée d'interfaces, un peu d'air sous le bouton */
-.mq-hero {
-  padding-bottom: 110px;
-}
-
-/* Le nouveau bouton : blanc, entouré d'un liseré citron qui tourne */
-@property --mq-a {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.mq-btn-glow {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 99px;
-  background: conic-gradient(from var(--mq-a), var(--lime), var(--ink), var(--lime), rgba(213, 248, 44, 0.25), var(--lime));
-  box-shadow: 0 0 26px rgba(213, 248, 44, 0.45);
-  animation: mq-spin 4s linear infinite;
-  transition:
-    box-shadow 0.3s,
-    transform 0.3s;
-}
-.mq-btn-glow:hover {
-  box-shadow: 0 0 40px rgba(213, 248, 44, 0.7);
-  transform: translateY(-2px);
-}
-.mq-btn-glow span {
+/* Le nouveau bouton : même style que celui de la nav (.nav-cta) */
+.mq-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 14px 28px;
+  white-space: nowrap;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 11px 26px;
   border-radius: 99px;
 }
-@keyframes mq-spin {
-  to {
-    --mq-a: 360deg;
-  }
+.mq-btn:hover {
+  background: #2a2a33;
 }
 
 /* ===== Méthode : étapes en quinconce ===== */
@@ -167,6 +155,10 @@
 }
 @media (max-width: 700px) {
   .mq-hero {
-    padding-bottom: 80px;
+    padding-top: 150px;
+    padding-bottom: 110px;
+  }
+  .mq-hero .hero-v3-actions {
+    margin-top: 34px;
   }
 }

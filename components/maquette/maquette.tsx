@@ -59,12 +59,10 @@ export function MqHero() {
             : "De la première maquette au produit en ligne : des interfaces claires que vos utilisateurs comprennent, sur un code solide, prêt à évoluer."}
         </p>
 
-        {/* Le nouveau bouton : blanc, entouré d'un liseré citron lumineux qui tourne */}
+        {/* Le nouveau bouton : même style que celui de la nav */}
         <div className="hero-v3-actions">
-          <Link href="/contact" className="mq-btn-glow">
-            <span>
-              {en ? "Start a project" : "Démarrer un projet"} <ArrowUpRight size={16} />
-            </span>
+          <Link href="/contact" className="mq-btn">
+            {en ? "Start a project" : "Démarrer un projet"} <ArrowUpRight size={16} />
           </Link>
         </div>
       </div>

@@ -11,6 +11,7 @@ import "./globals.css";
 import "./styles/header.css";
 import "./styles/hero.css";
 import "./styles/projects.css";
+import "./styles/process.css";
 import "./styles/services.css";
 import "./styles/project-detail.css";
 import "./styles/footer.css";

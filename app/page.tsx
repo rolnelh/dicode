@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
+import { Process } from "@/components/sections/process";
 import { Services } from "@/components/sections/services";
 import { About } from "@/components/sections/about";
 import { ArticleList } from "@/components/articles/article-list";
@@ -18,7 +19,8 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
-      <Services />
+      <Process />
+      <Services withSteps={false} />
       <About />
       {/* Seuls les titres des articles partent dans le navigateur, pas leur texte complet. */}
       <ArticleList compact cards={articleCards()} />

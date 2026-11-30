@@ -1,27 +1,28 @@
-// Maquette de la refonte « défilement narratif » (inspirée de la référence Workx).
-// Page isolée, non indexée : le vrai site n'est pas modifié.
+// Maquette : le site actuel avec un nouveau hero et une nouvelle section « Méthode ».
+// Page isolée, non indexée : la vraie page d'accueil n'est pas modifiée.
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { Maquette } from "@/components/maquette/maquette";
+import { MqHero, MqProcess } from "@/components/maquette/maquette";
+import { Projects } from "@/components/sections/projects";
+import { Services } from "@/components/sections/services";
+import { About } from "@/components/sections/about";
+import { ArticleList } from "@/components/articles/article-list";
+import { articleCards } from "@/lib/articles";
 import "./maquette.css";
 
-// La police la plus proche de celle du titre de la référence, disponible sur Google Fonts.
-const display = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-display",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Maquette · nouvelle direction",
+  title: "Maquette · nouveau hero",
   robots: { index: false, follow: false },
 };
 
 export default function MaquettePage() {
   return (
-    <div className={`mq ${display.variable}`}>
-      <Maquette />
+    <div className="mq">
+      <MqHero />
+      <Projects />
+      <MqProcess />
+      <Services withSteps={false} />
+      <About />
+      <ArticleList compact cards={articleCards()} />
     </div>
   );
 }

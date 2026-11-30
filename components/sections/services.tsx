@@ -9,7 +9,8 @@ import { Code2, Lightbulb, PenTool, Rocket, Wrench, Check, ArrowUpRight } from "
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
 
-export function Services() {
+// withSteps={false} : seulement les services (la maquette affiche les étapes autrement).
+export function Services({ withSteps = true }: { withSteps?: boolean } = {}) {
   const { language } = useLanguage();
   const text = copy[language].services;
   const steps = copy[language].process.steps;
@@ -20,39 +21,43 @@ export function Services() {
   return (
     <section id="services" className="wk section-anchor">
       <div className="wrap">
-        <div className="wk-head">
-          <h2>
-            {text.title[0]} {text.title[1]}
-          </h2>
-          <p>
-            {text.intro[0]} {text.intro[1]}
-          </p>
-        </div>
+        {withSteps && (
+          <>
+            <div className="wk-head">
+              <h2>
+                {text.title[0]} {text.title[1]}
+              </h2>
+              <p>
+                {text.intro[0]} {text.intro[1]}
+              </p>
+            </div>
 
-        {/* 1. La piste en dégradé, avec une pastille par étape */}
-        <div className="wk-track" aria-hidden="true">
-          {stepIcons.map((Icon, i) => (
-            <span key={i} className={i === stepIcons.length - 1 ? "last" : ""}>
-              <Icon size={24} strokeWidth={1.7} />
-            </span>
-          ))}
-        </div>
+            {/* 1. La piste en dégradé, avec une pastille par étape */}
+            <div className="wk-track" aria-hidden="true">
+              {stepIcons.map((Icon, i) => (
+                <span key={i} className={i === stepIcons.length - 1 ? "last" : ""}>
+                  <Icon size={24} strokeWidth={1.7} />
+                </span>
+              ))}
+            </div>
 
-        {/* 2. Les étapes, chacune sous sa pastille */}
-        <ol className="wk-steps">
-          {steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p className="wk-label">{step.label}</p>
-              <ul className="wk-tags">
-                {step.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-              <p className="wk-text">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+            {/* 2. Les étapes, chacune sous sa pastille */}
+            <ol className="wk-steps">
+              {steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p className="wk-label">{step.label}</p>
+                  <ul className="wk-tags">
+                    {step.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <p className="wk-text">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
 
         {/* 3. Les services */}
         <div className="wk-offer">

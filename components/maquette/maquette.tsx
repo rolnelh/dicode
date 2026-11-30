@@ -1,28 +1,29 @@
 "use client";
-// Maquette « défilement narratif » : chaque section a sa couleur et son animation.
-// GSAP + ScrollTrigger pour les animations liées au défilement, Lenis pour la douceur.
-// Si le visiteur a demandé moins d'animations (prefers-reduced-motion), tout s'affiche sans mouvement.
+// Maquette : le site actuel, avec deux nouveautés à valider.
+//  1. MqHero : le hero sombre, titre à gauche, bouton lumineux et bouton en verre dépoli.
+//  2. MqProcess : les étapes en quinconce, icônes dans des cercles cerclés de citron.
+// Charte du site : noir (--ink), citron (--lime), blanc, Poppins.
 // Les styles sont dans app/maquette/maquette.css
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, MousePointer2, Search } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 import { Logo } from "@/components/ui/logo";
-import { BrandIcon } from "@/components/ui/brand-icon";
-import { site } from "@/lib/site";
+import { useLanguage } from "@/components/language-provider";
+import { copy } from "@/lib/localized-content";
 
-// --- Le titre, composé comme celui de la référence ---
-// "light" = mots de liaison plus discrets.
-type Word = { t: string; light?: boolean };
-const title: Word[] = [
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Le titre, mot par mot. "light" = mots de liaison plus discrets, "lime" = le public visé.
+type Word = { t: string; light?: boolean; lime?: boolean };
+const titleFr: Word[] = [
   { t: "J’aide", light: true },
   { t: "les", light: true },
-  { t: "startups" },
-  { t: "et", light: true },
-  { t: "entrepreneurs" },
+  { t: "startups", lime: true },
+  { t: "et", lime: true },
+  { t: "entrepreneurs", lime: true },
   { t: "à", light: true },
   { t: "concevoir," },
   { t: "refondre" },
@@ -33,90 +34,35 @@ const title: Word[] = [
   { t: "produits" },
   { t: "numériques" },
 ];
-
-// Les projets qui défilent dans l'écran (section épinglée).
-// "tall" = page entière, qui défile à l'intérieur de l'écran.
-const screens: { slug: string; name: string; kind: string; src: string; w?: number; h?: number; tall?: boolean }[] = [
-  { slug: "baobab", name: "Baobab", kind: "Site vitrine · Bandes dessinées", src: "/images/baobab-accueil.webp" },
-  {
-    slug: "fiacre-studio",
-    name: "Fiacre Studio",
-    kind: "Portfolio de photographe · Maquette & développement",
-    src: "/images/fiacre/page-complete.webp",
-    w: 538,
-    h: 2581,
-    tall: true,
-  },
-  { slug: "mefolio", name: "MeFolio", kind: "Plateforme créative", src: "/images/mefolio-dashboard.png" },
-  { slug: "lexpo", name: "L’Expo", kind: "Galerie numérique · Artisans", src: "/images/lexpo-hero.jpg" },
-  { slug: "gozem", name: "Gozem", kind: "Refonte indépendante", src: "/images/gozem-after-hero.jpg" },
-  { slug: "quebec-signature", name: "Québec Signature", kind: "Refonte UI/UX", src: "/images/quebec-signature-hero.png" },
+const titleEn: Word[] = [
+  { t: "I", light: true },
+  { t: "help", light: true },
+  { t: "startups", lime: true },
+  { t: "and", lime: true },
+  { t: "entrepreneurs", lime: true },
+  { t: "design," },
+  { t: "redesign" },
+  { t: "and", light: true },
+  { t: "grow", light: true },
+  { t: "their", light: true },
+  { t: "digital" },
+  { t: "products" },
 ];
 
-// La mosaïque finale (la case du milieu est l'écran qui rétrécit).
-const mosaic = [
-  "/images/baobab-mockup-4x3.webp",
-  "/images/mefolio-tablette.webp",
-  "/images/lexpo.png",
-  "/images/gozem-sections-mosaic.png",
-  null,
-  "/images/dicode-macbook-presentation.png",
-  "/images/baobab-app/parcours.webp",
-  "/images/fiacre/carte.jpg",
-  "/images/quebec-signature-hero.png",
-];
-
-const steps = [
-  {
-    n: "01",
-    title: "On clarifie votre besoin",
-    text: "Nous définissons vos objectifs, les fonctionnalités utiles, le budget et les délais.",
-    tags: ["Objectifs", "Fonctionnalités", "Budget & délais"],
-    icon: "/images/process/idee.png",
-  },
-  {
-    n: "02",
-    title: "Je conçois et développe",
-    text: "Vous validez la direction visuelle, puis je développe votre site avec des points réguliers.",
-    tags: ["Maquettes", "Design UI", "Développement"],
-    icon: "/images/process/conception.png",
-  },
-  {
-    n: "03",
-    title: "On teste et on lance",
-    text: "Nous vérifions les parcours sur ordinateur et mobile avant la mise en ligne et la prise en main.",
-    tags: ["Tests mobile", "Mise en ligne", "Prise en main"],
-    icon: "/images/process/lancement.png",
-  },
-];
-
-export function Maquette() {
-  const root = useRef<HTMLDivElement>(null);
+export function MqHero() {
+  const root = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const en = language === "en";
+  const title = en ? titleEn : titleFr;
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.classList.add("mq-static");
-      return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Défilement doux, synchronisé avec ScrollTrigger.
-    const lenis = new Lenis({ lerp: 0.1 });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    let removeGo = () => {};
+    if (!el || reduced()) return;
+    // Le cadre s'ouvre depuis le centre, le halo se diffuse, puis le texte passe du flou au net.
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el);
-
-      // 1. Arrivée : les mots montent depuis un masque, ligne après ligne.
-      // Le cadre s'ouvre depuis le centre, le halo se diffuse, puis le texte apparaît du flou au net.
-      const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
-      intro
+      gsap
+        .timeline({ defaults: { ease: "power4.out" } })
         .fromTo(
           q(".mq-hero-card"),
           { clipPath: "inset(18% 22% 18% 22% round 40px)" },
@@ -124,425 +70,130 @@ export function Maquette() {
         )
         .fromTo(q(".mq-hero-glow"), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 2.4, ease: "power2.out" }, 0.3)
         .from(q(".mq-nav"), { y: -16, opacity: 0, duration: 1 }, 1.1)
-        .from(
-          q(".mq-title .mq-w > span"),
-          { yPercent: 100, opacity: 0, filter: "blur(10px)", duration: 1.4, stagger: 0.05 },
-          1.0,
-        )
+        .from(q(".mq-title .mq-w > span"), { yPercent: 100, opacity: 0, filter: "blur(10px)", duration: 1.4, stagger: 0.05 }, 1.0)
         .from(q(".mq-sub"), { y: 18, opacity: 0, filter: "blur(6px)", duration: 1.2 }, "-=1.0")
         .from(q(".mq-hero-actions > *"), { y: 18, opacity: 0, duration: 1, stagger: 0.12 }, "-=0.9")
         .set(q(".mq-title .mq-w > span, .mq-sub"), { clearProps: "filter" });
-      // Le bouton "Voir mes projets" fait défiler en douceur.
-      const go = q('a[href="#mq-projets"]')[0];
-      const onGo = (e: Event) => {
-        e.preventDefault();
-        lenis.scrollTo(q(".mq-projects")[0] as HTMLElement, { duration: 1.6 });
-      };
-      go?.addEventListener("click", onGo);
-      removeGo = () => go?.removeEventListener("click", onGo);
-
-      // 2. Le hero reste en place pendant que le rideau citron monte par-dessus.
-      ScrollTrigger.create({
-        trigger: q(".mq-hero")[0],
-        start: "top top",
-        endTrigger: q(".mq-manifesto")[0],
-        end: "top top",
-        pin: true,
-        pinSpacing: false,
-      });
-      gsap.to(q(".mq-hero-inner"), {
-        scale: 0.9,
-        opacity: 0.25,
-        ease: "none",
-        scrollTrigger: { trigger: q(".mq-manifesto")[0], start: "top bottom", end: "top top", scrub: true },
-      });
-      // Le halo glisse doucement pendant que le rideau monte.
-      gsap.to(q(".mq-hero-glow"), {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: { trigger: q(".mq-manifesto")[0], start: "top bottom", end: "top top", scrub: true },
-      });
-
-      // 3. Le constat : la recherche ne trouve rien… puis votre site apparaît.
-      const scene = gsap.timeline({
-        defaults: { ease: "power2.out" },
-        scrollTrigger: { trigger: q(".mq-manifesto")[0], start: "top top", end: "+=160%", scrub: 0.6, pin: true },
-      });
-      scene
-        .fromTo(q(".mq-typed"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: "steps(14)", duration: 1 })
-        .fromTo(q(".mq-none"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 })
-        .to(q(".mq-none"), { opacity: 0, y: -10, duration: 0.4 }, "+=0.4")
-        .fromTo(q(".mq-site"), { opacity: 0, y: 60, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 1 })
-        .fromTo(q(".mq-found"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" })
-        .fromTo(q(".mq-chip"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.15 }, "<")
-        .fromTo(q(".mq-cursor-scene"), { opacity: 0, x: 120, y: 120 }, { opacity: 1, x: 0, y: 0, duration: 0.8 }, "<0.2")
-        .fromTo(q(".mq-man-note"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, "<");
-
-      // 4. Projets : les écrans défilent dans le petit cadre, puis tout recule dans une mosaïque.
-      const device = q(".mq-device")[0];
-      const center = q(".mq-tile-center")[0];
-      const shots = q(".mq-screen");
-      const box = q(".mq-names")[0];
-      el.classList.add("mq-ready");
-      const pj = gsap.timeline({
-        defaults: { ease: "power3.inOut" },
-        scrollTrigger: {
-          trigger: q(".mq-projects")[0],
-          start: "top top",
-          end: `+=${(screens.length + 3) * 80}%`,
-          scrub: 0.6,
-          pin: true,
-          invalidateOnRefresh: true,
-        },
-      });
-      // Chaque projet entre par le bas ; une page entière défile ensuite dans l'écran.
-      let t = 0;
-      shots.forEach((shot, i) => {
-        if (i > 0) {
-          pj.to(shots[i - 1], { yPercent: -30, duration: 1 }, t)
-            .fromTo(shot, { y: 0, yPercent: 100 }, { yPercent: 0, duration: 1 }, t)
-            .to(q(".mq-names-track"), { y: () => -i * box.offsetHeight, duration: 1 }, t)
-            .to(q(".mq-count-track"), { yPercent: (-100 * i) / screens.length, duration: 1 }, t);
-          t += 1;
-        }
-        const tall = shot.querySelector<HTMLElement>(".mq-tall");
-        if (tall) {
-          pj.to(tall, { y: () => -(tall.offsetHeight - shot.offsetHeight), duration: 2.4, ease: "none" }, t + 0.1);
-          t += 2.6;
-        } else {
-          t += 0.3;
-        }
-      });
-      const end = t - 0.2;
-      pj.to(q(".mq-pj-head, .mq-pj-caption"), { opacity: 0, duration: 0.4 }, end + 0.2)
-        // L'écran et la case du milieu sont tous deux centrés : seule l'échelle change.
-        .to(device, { scale: () => center.offsetWidth / device.offsetWidth, duration: 1.2 }, end + 0.2)
-        .fromTo(
-          q(".mq-tile:not(.mq-tile-center)"),
-          { opacity: 0, scale: 0.7 },
-          { opacity: 1, scale: 1, duration: 0.9, stagger: { each: 0.05, from: "center" } },
-          end + 0.6,
-        )
-        .to(q(".mq-mosaic-label"), { opacity: 1, y: 0, duration: 0.5 }, end + 1.2);
-
-      // 5. Méthode : le fond passe du noir au crème.
-      gsap.fromTo(
-        q(".mq-process")[0],
-        { backgroundColor: "#141419", color: "#ffffff" },
-        {
-          backgroundColor: "#f4f4ef",
-          color: "#141419",
-          ease: "none",
-          scrollTrigger: { trigger: q(".mq-process")[0], start: "top 80%", end: "top 20%", scrub: true },
-        },
-      );
-      q(".mq-step").forEach((card) => {
-        gsap.from(card, {
-          y: 80,
-          opacity: 0,
-          rotate: 2,
-          duration: 1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: card, start: "top 85%" },
-        });
-      });
-
-      // 6. À propos : la photo se dévoile de bas en haut, les lignes montent.
-      gsap.fromTo(
-        q(".mq-photo")[0],
-        { clipPath: "inset(100% 0% 0% 0% round 28px)" },
-        {
-          clipPath: "inset(0% 0% 0% 0% round 28px)",
-          duration: 1.4,
-          ease: "expo.out",
-          scrollTrigger: { trigger: q(".mq-about")[0], start: "top 65%" },
-        },
-      );
-      gsap.from(q(".mq-about .mq-w > span"), {
-        yPercent: 110,
-        stagger: 0.03,
-        duration: 1,
-        ease: "expo.out",
-        scrollTrigger: { trigger: q(".mq-about")[0], start: "top 65%" },
-      });
-
-      // 7. Fin : le rideau citron remonte et « Écrivez-moi » se forme lettre par lettre.
-      gsap.from(q(".mq-final"), {
-        yPercent: 12,
-        borderTopLeftRadius: 120,
-        borderTopRightRadius: 120,
-        ease: "none",
-        scrollTrigger: { trigger: q(".mq-final")[0], start: "top bottom", end: "top 30%", scrub: true },
-      });
-      gsap.from(q(".mq-big span"), {
-        yPercent: 105,
-        stagger: 0.04,
-        duration: 1.1,
-        ease: "expo.out",
-        scrollTrigger: { trigger: q(".mq-big")[0], start: "top 85%" },
-      });
     }, el);
-
-    return () => {
-      removeGo();
-      ctx.revert();
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
-  }, []);
+    return () => ctx.revert();
+  }, [language]);
 
   return (
-    <div ref={root} className="mq-root">
-      {/* ===== 1. Hero : fond sombre, texte à gauche ===== */}
-      <section className="mq-hero">
-        <div className="mq-hero-card">
-          <div className="mq-hero-glow" aria-hidden="true" />
+    <section ref={root} className="mq-hero">
+      <div className="mq-hero-card">
+        <div className="mq-hero-glow" aria-hidden="true" />
 
-          <nav className="mq-nav">
+        <nav className="mq-nav">
+          <Link href="/" aria-label="Dicode, accueil">
             <Logo className="mq-logo" />
-            <Link href="/contact" className="mq-glass mq-nav-cta">
-              Contact <ArrowUpRight size={15} />
-            </Link>
-          </nav>
+          </Link>
+          <Link href="/contact" className="mq-glass mq-nav-cta">
+            Contact <ArrowUpRight size={15} />
+          </Link>
+        </nav>
 
-          <div className="mq-hero-inner">
-            <h1 className="mq-title">
-              {title.map((w, i) => (
-                <span key={i} className={w.light ? "mq-w mq-light" : "mq-w"}>
-                  <span>{w.t}</span>
-                </span>
-              ))}
-            </h1>
-            <p className="mq-sub">
-              De la première maquette au produit en ligne : des interfaces claires, sur un code solide, prêt à évoluer.
-            </p>
-            <div className="mq-hero-actions">
-              <Link href="/contact" className="mq-btn-glow">
-                <span>Démarrer un projet</span>
-              </Link>
-              <a href="#mq-projets" className="mq-glass mq-btn-glass">
-                Voir mes projets <ArrowDown size={15} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 2. Le constat, en illustration ===== */}
-      <section className="mq-manifesto">
-        <div className="mq-wrap mq-man-grid">
-          <div className="mq-man-text">
-            <p className="mq-kicker">Le constat</p>
-            <h2 className="mq-h2">
-              Sur Internet, <span className="mq-light">vous êtes</span> où&nbsp;?
-            </h2>
-            <p className="mq-man-note">Je crée le site qui vous rend visible.</p>
-          </div>
-
-          <div className="mq-scene" aria-hidden="true">
-            <div className="mq-search">
-              <Search size={18} />
-              <span className="mq-typed">Votre activité</span>
-              <i className="mq-caret" />
-            </div>
-            <p className="mq-none">Aucun résultat</p>
-            <div className="mq-site">
-              <div className="mq-bar">
-                <span />
-                <span />
-                <span />
-                <b>votre-activite.com</b>
-              </div>
-              <Image src="/images/baobab-accueil.webp" alt="" width={1333} height={899} sizes="420px" />
-              <span className="mq-found">
-                <Check size={14} strokeWidth={3} /> Trouvé
+        <div className="mq-hero-inner">
+          <h1 className="mq-title">
+            {title.map((w, i) => (
+              <span key={i} className={`mq-w${w.light ? " mq-light" : ""}${w.lime ? " mq-lime" : ""}`}>
+                <span>{w.t}</span>
               </span>
-            </div>
-            <span className="mq-chip mq-chip-1">Clients</span>
-            <span className="mq-chip mq-chip-2">Visibilité</span>
-            <span className="mq-chip mq-chip-3">Confiance</span>
-            <span className="mq-cursor mq-cursor-scene">
-              <MousePointer2 fill="currentColor" strokeWidth={1} />
-              <em>Vous</em>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 3. Projets : petit écran au centre, puis mosaïque ===== */}
-      <section className="mq-projects" id="mq-projets">
-        <div className="mq-pj-head">
-          <p className="mq-kicker mq-kicker-lime">Projets récents</p>
-          <h2 className="mq-pj-title">
-            Des interfaces <span className="mq-light">pensées pour</span> être utilisées
-          </h2>
-        </div>
-
-        <div className="mq-mosaic">
-          {mosaic.map((src, i) =>
-            src ? (
-              <div key={i} className="mq-tile">
-                <Image src={src} alt="" width={900} height={600} sizes="30vw" />
-              </div>
-            ) : (
-              <div key={i} className="mq-tile mq-tile-center" />
-            ),
-          )}
-        </div>
-
-        <div className="mq-device">
-          <div className="mq-bar">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="mq-screens">
-            {screens.map((s) => (
-              <div key={s.slug} className="mq-screen">
-                <Image
-                  src={s.src}
-                  alt={`${s.name} — ${s.kind}`}
-                  width={s.w ?? 1400}
-                  height={s.h ?? 875}
-                  sizes="560px"
-                  className={s.tall ? "mq-tall" : undefined}
-                />
-              </div>
             ))}
+          </h1>
+          <p className="mq-sub">
+            {en
+              ? "From the first mockup to the live product: clear interfaces your users understand, built on solid code that’s ready to grow."
+              : "De la première maquette au produit en ligne : des interfaces claires que vos utilisateurs comprennent, sur un code solide, prêt à évoluer."}
+          </p>
+          <div className="mq-hero-actions">
+            <Link href="/contact" className="mq-btn-glow">
+              <span>{en ? "Start a project" : "Démarrer un projet"}</span>
+            </Link>
+            <a href="#projets" className="mq-glass mq-btn-glass">
+              {en ? "See my projects" : "Voir mes projets"} <ArrowDown size={15} />
+            </a>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="mq-pj-caption">
-          <div className="mq-names">
-            <div className="mq-names-track">
-              {screens.map((s) => (
-                <Link key={s.slug} href={`/projets/${s.slug}`} className="mq-name">
-                  <strong>{s.name}</strong>
-                  <span>{s.kind}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="mq-pj-nav" aria-hidden="true">
-            <span>
-              <ArrowLeft size={14} />
-            </span>
-            <span className="mq-count">
-              <span className="mq-count-box">
-                <span className="mq-count-track">
-                  {screens.map((_, i) => (
-                    <span key={i}>{String(i + 1).padStart(2, "0")}</span>
-                  ))}
-                </span>
-              </span>
-              / {String(screens.length).padStart(2, "0")}
-            </span>
-            <span>
-              <ArrowRight size={14} />
-            </span>
-          </div>
+// Les icônes des étapes (public/images/process, voir ATTRIBUTION.md).
+const stepIcons = ["/images/process/idee.png", "/images/process/conception.png", "/images/process/lancement.png"];
+
+export function MqProcess() {
+  const root = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const text = copy[language].process;
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || reduced()) return;
+    gsap.registerPlugin(ScrollTrigger);
+    // Le pointillé se dessine, les cercles apparaissent un par un, puis les icônes flottent.
+    const ctx = gsap.context(() => {
+      const q = gsap.utils.selector(el);
+      const wrap = q(".mq-steps-wrap")[0];
+      gsap.fromTo(
+        q(".mq-steps-line"),
+        { clipPath: "inset(0% 100% 0% 0%)" },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          ease: "none",
+          scrollTrigger: { trigger: wrap, start: "top 75%", end: "top 30%", scrub: true },
+        },
+      );
+      gsap.from(q(".mq-step"), {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.2,
+        ease: "expo.out",
+        scrollTrigger: { trigger: wrap, start: "top 80%" },
+      });
+      gsap.from(q(".mq-step-ring"), {
+        scale: 0.4,
+        duration: 1,
+        stagger: 0.2,
+        ease: "back.out(2.2)",
+        scrollTrigger: { trigger: wrap, start: "top 80%" },
+      });
+      q(".mq-step-ring img").forEach((img, i) => {
+        gsap.to(img, { y: -6, rotate: i % 2 ? 4 : -4, duration: 2 + i * 0.3, ease: "sine.inOut", repeat: -1, yoyo: true });
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [language]);
+
+  return (
+    <section ref={root} className="mq-process section-anchor" id="methode">
+      <div className="wrap">
+        <div className="mq-process-head">
+          <h2>
+            {text.title[0]} <span className="mq-hl">{text.title[1]}</span>
+          </h2>
+          <p>{text.intro}</p>
         </div>
 
-        <p className="mq-mosaic-label">
-          Et d’autres projets, du site vitrine à l’application mobile. <Link href="/#projets">Tout voir ↗</Link>
-        </p>
-      </section>
-
-      {/* ===== 4. Méthode : titre fixe à gauche, étapes qui défilent à droite ===== */}
-      <section className="mq-process">
-        <div className="mq-wrap mq-split">
-          <div className="mq-sticky">
-            <p className="mq-kicker">Méthode</p>
-            <h2 className="mq-h2">
-              Comment se passe <span className="mq-light">votre projet&nbsp;?</span>
-            </h2>
-            <p className="mq-sub">Trois étapes, avec des échanges à chaque moment clé.</p>
-          </div>
+        <div className="mq-steps-wrap">
+          <svg className="mq-steps-line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M155 48 C 300 48 360 148 500 148 S 700 48 845 48" />
+          </svg>
           <ol className="mq-steps">
-            {steps.map((s) => (
-              <li key={s.n} className="mq-step">
-                <div className="mq-step-top">
-                  <span className="mq-step-n">{s.n}</span>
-                  <Image src={s.icon} alt="" width={64} height={64} />
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <ul>
-                  {s.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
+            {text.steps.map((step, i) => (
+              <li key={step.title} className="mq-step">
+                <span className="mq-step-ring">
+                  <Image src={stepIcons[i]} alt="" width={64} height={64} />
+                </span>
+                <span className="mq-step-n">{step.label}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
-      </section>
-
-      {/* ===== 5. À propos ===== */}
-      <section className="mq-about">
-        <div className="mq-wrap mq-about-grid">
-          <div className="mq-photo">
-            <Image src="/images/dieudonne-photo.webp" alt="Dieudonné Houndagnon" width={1239} height={1280} sizes="(max-width: 800px) 90vw, 520px" />
-          </div>
-          <div>
-            <p className="mq-kicker">À propos</p>
-            <h2 className="mq-h2">
-              {"Développer votre produit,".split(" ").map((w, i) => (
-                <span key={i} className="mq-w">
-                  <span>{w}</span>
-                </span>
-              ))}{" "}
-              {"comprendre votre activité.".split(" ").map((w, i) => (
-                <span key={`b${i}`} className="mq-w mq-light">
-                  <span>{w}</span>
-                </span>
-              ))}
-            </h2>
-            <p className="mq-about-text">
-              Je suis Dieudonné Houndagnon, développeur Front-End et designer UI/UX basé à Cotonou. Je réalise des sites vitrines,
-              des landing pages et des interfaces SaaS, principalement avec Next.js, React et Laravel.
-            </p>
-            <dl className="mq-facts">
-              <div>
-                <dt>Expérience</dt>
-                <dd>3+ ans</dd>
-              </div>
-              <div>
-                <dt>Travail</dt>
-                <dd>À distance, partout</dd>
-              </div>
-              <div>
-                <dt>Langues</dt>
-                <dd>Français, anglais</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== 6. Fin : rideau citron ===== */}
-      <section className="mq-final">
-        <p className="mq-kicker">Un projet en tête ?</p>
-        <h2 className="mq-big" aria-label="Écrivez-moi">
-          {"Écrivez-moi".split("").map((c, i) => (
-            <span key={i} aria-hidden="true">
-              {c}
-            </span>
-          ))}
-        </h2>
-        <div className="mq-final-actions">
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mq-btn mq-btn-ink">
-            <BrandIcon name="whatsapp" /> WhatsApp
-          </a>
-          <Link href="/contact" className="mq-btn mq-btn-line">
-            Formulaire de contact <ArrowUpRight size={16} />
-          </Link>
-        </div>
-        <footer className="mq-foot">
-          <Logo className="mq-logo" />
-          <span>© {new Date().getFullYear()} Dicode · Dieudonné Houndagnon</span>
-        </footer>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

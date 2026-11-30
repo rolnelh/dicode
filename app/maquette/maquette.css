@@ -107,94 +107,147 @@ html.lenis body {
   color: var(--ink);
 }
 
-/* ===== 1. Hero ===== */
+/* ===== 1. Hero : fond sombre, texte à gauche ===== */
 .mq-hero {
   position: relative;
   z-index: 1;
   height: 100vh;
   height: 100svh;
-  min-height: 640px;
+  min-height: 620px;
+  padding: 12px;
+  background: var(--cream);
+}
+.mq-hero-card {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b0b0e;
+  color: #fff;
   display: flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--cream);
+}
+/* Un halo de couleur sur fond sombre, pour que le verre dépoli ressorte */
+.mq-hero-glow {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 80% 30%, rgba(213, 248, 44, 0.22), transparent 70%),
+    radial-gradient(34% 40% at 62% 78%, rgba(123, 97, 255, 0.22), transparent 70%),
+    radial-gradient(30% 36% at 95% 85%, rgba(213, 248, 44, 0.1), transparent 70%);
+  filter: blur(20px);
 }
 .mq-nav {
   position: absolute;
   top: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1240px, calc(100% - 32px));
+  left: 28px;
+  right: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 5;
+}
+.mq-hero .mq-logo {
+  color: #fff;
 }
 .mq-logo {
   height: 28px;
   width: auto;
   color: var(--ink);
 }
-.mq-nav-cta {
+/* Le verre dépoli */
+.mq-glass {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--ink);
+  gap: 8px;
   color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 99px;
+  transition: background 0.25s;
+}
+.mq-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.mq-nav-cta {
   font-size: 0.85rem;
   font-weight: 500;
-  padding: 11px 22px;
-  border-radius: 99px;
+  padding: 10px 20px;
 }
 .mq-hero-inner {
   position: relative;
   z-index: 3;
-  width: min(1180px, calc(100% - 32px));
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: min(660px, calc(100% - 48px));
+  margin-left: max(24px, 6%);
 }
 .mq-title {
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(2.2rem, 4.7vw, 4.7rem);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  max-width: 980px;
-  margin: 0 0 28px;
+  font-size: clamp(2.1rem, 3.9vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  margin: 0 0 22px;
 }
 .mq-title .mq-w {
   margin-right: 0.2em;
 }
-.mq-w-obj {
-  vertical-align: middle;
+.mq-hero .mq-light {
+  color: rgba(255, 255, 255, 0.5);
 }
-/* Les petits objets dans le titre */
-.mq-obj {
+.mq-hero .mq-sub {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  max-width: 460px;
+}
+.mq-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+/* Le bouton principal : blanc, entouré d'un liseré lumineux qui tourne */
+@property --mq-a {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.mq-btn-glow {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5em;
-  height: 0.86em;
+  padding: 2px;
   border-radius: 99px;
-  transform: translateY(-0.05em);
+  background: conic-gradient(from var(--mq-a), var(--lime), #ffffff, #7b61ff, var(--lime));
+  box-shadow: 0 0 28px rgba(213, 248, 44, 0.35);
+  animation: mq-spin 4s linear infinite;
+  transition: box-shadow 0.3s;
 }
-.mq-obj svg {
-  width: 0.5em;
-  height: 0.5em;
+.mq-btn-glow:hover {
+  box-shadow: 0 0 40px rgba(213, 248, 44, 0.6);
 }
-.mq-obj-cursor {
-  background: var(--lime);
+.mq-btn-glow span {
+  display: block;
+  background: #fff;
   color: var(--ink);
-  rotate: -8deg;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 14px 28px;
+  border-radius: 99px;
 }
-.mq-obj-code {
-  background: var(--ink);
-  color: var(--lime);
-  rotate: 6deg;
+@keyframes mq-spin {
+  to {
+    --mq-a: 360deg;
+  }
 }
+.mq-btn-glass {
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 15px 26px;
+}
+
 /* Curseurs façon Figma */
 .mq-cursor {
   position: absolute;
@@ -215,72 +268,6 @@ html.lenis body {
   border-radius: 4px 99px 99px 99px;
   margin: 16px 0 0 -4px;
   white-space: nowrap;
-}
-.mq-cursor-a {
-  top: 47%;
-  left: 8%;
-  color: #7b61ff;
-}
-.mq-cursor-a em {
-  background: #7b61ff;
-  color: #fff;
-}
-.mq-cursor-b {
-  bottom: 30%;
-  right: 20%;
-  color: var(--ink);
-}
-.mq-cursor-b em {
-  background: var(--lime);
-  color: var(--ink);
-}
-.mq-hero-actions {
-  margin-top: 34px;
-}
-.mq-float {
-  position: absolute;
-  z-index: 2;
-  width: clamp(150px, 17vw, 280px);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(20, 20, 25, 0.16);
-}
-.mq-float img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.f1 {
-  top: 15%;
-  left: -2%;
-  rotate: -7deg;
-}
-.f2 {
-  top: 12%;
-  right: -3%;
-  rotate: 6deg;
-}
-.f3 {
-  bottom: 5%;
-  left: 7%;
-  rotate: 5deg;
-}
-.f4 {
-  bottom: 3%;
-  right: 6%;
-  rotate: -5deg;
-}
-.mq-scroll-hint {
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #77767e;
-  margin: 0;
 }
 
 /* ===== 2. Le constat ===== */
@@ -864,35 +851,30 @@ html.lenis body {
 }
 @media (max-width: 700px) {
   .mq-hero {
-    align-items: flex-start;
-    padding-top: 120px;
+    padding: 8px;
+  }
+  .mq-hero-card {
+    border-radius: 22px;
+  }
+  .mq-hero-inner {
+    margin: 0 20px 28px;
+    width: auto;
   }
   .mq-title {
-    font-size: clamp(2.3rem, 10.5vw, 3.4rem);
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+  }
+  .mq-hero-actions {
+    margin-top: 22px;
+  }
+  .mq-nav {
+    left: 18px;
+    right: 14px;
   }
   .mq-sub {
     font-size: 0.98rem;
   }
   .mq-hero-actions {
     margin-top: 24px;
-  }
-  .mq-float {
-    width: 40vw;
-  }
-  .f1,
-  .f2 {
-    display: none;
-  }
-  .f3 {
-    bottom: 4%;
-    left: -4%;
-  }
-  .f4 {
-    bottom: 2%;
-    right: -4%;
-  }
-  .mq-scroll-hint {
-    display: none;
   }
   .mq-manifesto {
     border-radius: 32px 32px 0 0;
@@ -915,10 +897,7 @@ html.lenis body {
     border-radius: 16px;
   }
   /* Sur mobile, les curseurs gêneraient la lecture du titre */
-  .mq-cursor-a,
-  .mq-cursor-b {
-    display: none;
-  }
+
   .mq-facts {
     grid-template-columns: 1fr 1fr;
   }

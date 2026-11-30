@@ -14,8 +14,7 @@ for (const [slug, file] of [
  assert.ok(fs.existsSync(buildPath(`images/${file}`)), 'Exported image exists');
 }
 const home = fs.readFileSync(buildPath('index.html'),'utf8');
-assert.ok(home.includes('Discutons sur WhatsApp'));
-assert.ok(home.includes('sur WhatsApp'));
-assert.ok(home.includes('https://wa.me/2290166374586'));
-assert.ok(home.includes('/icons/whatsapp.svg'));
-console.log('PASS: three article illustrations and explicit WhatsApp contact button in the hero.');
+// Le bouton du hero mène à la page contact (il remplace l'ancien bouton WhatsApp).
+assert.ok(/class="hero-v3-cta"[^>]*href="\/contact"|href="\/contact"[^>]*class="hero-v3-cta"/.test(home));
+assert.ok(home.includes('Démarrer un projet'));
+console.log('PASS: three article illustrations and the "Démarrer un projet" contact button in the hero.');

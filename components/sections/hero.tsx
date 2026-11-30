@@ -1,28 +1,40 @@
 "use client";
 // La section d'accueil (hero). Elle parle au visiteur, pas de moi :
-// à qui je m'adresse et ce que je lui apporte, puis des interfaces
-// alignées côte à côte comme preuve.
+// à qui je m'adresse et ce que je lui apporte. Texte aligné à gauche,
+// un seul bouton (même style que celui de la nav).
 // Les styles sont dans app/styles/hero.css
-import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { gsap } from "gsap";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
-import { BrandIcon } from "@/components/ui/brand-icon";
-import { site } from "@/lib/site";
-
-// Les interfaces affichées côte à côte sous le titre, de gauche à droite.
-const shots = [
-  { name: "Baobab", image: "/images/baobab-accueil.webp", width: 1333, height: 899 },
-  { name: "Forma", image: "/images/hero/forma.webp", width: 1165, height: 883 },
-  { name: "Milka", image: "/images/hero/milka.webp", width: 1280, height: 853 },
-  { name: "Essor", image: "/images/hero/essor.webp", width: 1152, height: 800 },
-];
 
 export function Hero() {
+  const root = useRef<HTMLElement>(null);
   const { language } = useLanguage();
   const en = language === "en";
 
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Le titre, le texte puis le bouton apparaissent l'un après l'autre, du flou au net.
+    const ctx = gsap.context(() => {
+      gsap.from(el.querySelectorAll(".hero-v3-inner > *"), {
+        y: 24,
+        opacity: 0,
+        filter: "blur(8px)",
+        duration: 1.2,
+        stagger: 0.15,
+        ease: "power4.out",
+        clearProps: "filter",
+      });
+    }, el);
+    return () => ctx.revert();
+  }, [language]);
+
   return (
-    <section className="hero-v3">
+    <section ref={root} className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
           {en ? "I help " : "J’aide les "}
@@ -38,34 +50,16 @@ export function Hero() {
         <p className="hero-v3-subtitle">
           {en
             ? "From the first mockup to the live product: clear interfaces your users understand, built on solid code that’s ready to grow."
-            : "De la première maquette au produit en ligne : des interfaces claires que vos utilisateurs comprennent, sur un code solide, prêt à évoluer."}
+            : "De la première maquette au produit en ligne : des interfaces claires que vos utilisateurs comprennent, sur un code solide, prêt à évoluer."}
         </p>
 
-        {/* Le bouton du hero : WhatsApp en direct ("Parlons de votre projet" est déjà dans la nav) */}
+        {/* Le nouveau bouton : même style que celui de la nav */}
         <div className="hero-v3-actions">
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hero-v3-whatsapp">
-            <BrandIcon name="whatsapp" />
-            {en ? "Chat on WhatsApp" : "Discutons sur WhatsApp"}
-          </a>
+          <Link href="/contact" className="hero-v3-cta">
+            {en ? "Start a project" : "Démarrer un projet"} <ArrowUpRight size={16} />
+          </Link>
         </div>
       </div>
-
-      {/* Les interfaces, alignées côte à côte. Même hauteur pour toutes :
-          chaque image prend une largeur proportionnelle à son format. */}
-      <ul className="hero-v3-shots" aria-label={en ? "Interfaces I designed" : "Interfaces conçues"}>
-        {shots.map((shot, i) => (
-          <li key={shot.name} style={{ flexGrow: shot.width / shot.height }}>
-            <Image
-              src={shot.image}
-              alt={en ? `${shot.name} interface` : `Interface ${shot.name}`}
-              width={shot.width}
-              height={shot.height}
-              sizes="(max-width: 700px) 92vw, 26vw"
-              priority={i < 2} /* la 1re image est l’élément principal (LCP) : chargée en priorité */
-            />
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

@@ -150,63 +150,165 @@
   }
 }
 
-/* --- La liste des étapes --- */
+/* --- La liste des étapes : pastilles numérotées reliées par une ligne --- */
 .pr-steps {
-  display: grid;
-  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pr-steps li {
+.pr-steps > li {
   position: relative;
-  padding: 18px 20px 18px 26px;
-  border-radius: 20px;
-  transition: background 0.4s ease;
+  padding: 0 0 26px 64px;
 }
-.pr-steps li::before {
-  content: "";
+.pr-steps > li:last-child {
+  padding-bottom: 0;
+}
+.pr-num {
   position: absolute;
-  left: 10px;
-  top: 22px;
-  bottom: 22px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--line);
-  transition: background 0.4s ease;
-}
-.pr-steps li.is-active {
-  background: #f6f6f3;
-}
-.pr-steps li.is-active::before {
-  background: var(--lime);
-}
-.pr-label {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.pr-steps h3 {
-  margin: 2px 0 6px;
-  font-size: 1.15rem;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #9b9aa3;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.pr-steps > li.is-active .pr-num {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 0 0 0 6px rgba(213, 248, 44, 0.35);
+}
+/* La ligne entre deux pastilles, et son remplissage citron */
+.pr-track {
+  position: absolute;
+  left: 20px;
+  top: 50px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pr-track > span {
+  display: block;
+  height: 100%;
+  background: #b8d61f;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.pr-steps > li.is-active .pr-track > span {
+  animation: pr-fill 4.2s linear forwards;
+}
+.pr-steps > li.is-active .pr-track > span.is-paused {
+  animation: none;
+  transform: scaleY(1);
+}
+@keyframes pr-fill {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Le titre de l'étape, cliquable */
+.pr-toggle {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.pr-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.pr-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9b9aa3;
+}
+.pr-label span {
+  font-weight: 500;
+}
+.pr-steps h3 {
+  margin: 2px 0 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #b3b2ba;
   transition: color 0.4s ease;
 }
-.pr-steps li.is-active h3 {
+.pr-toggle:hover h3,
+.pr-steps > li.is-active h3 {
   color: var(--ink);
 }
-.pr-steps p {
-  margin: 0;
-  font-size: 0.93rem;
+
+/* Le détail, qui se déplie sur l'étape active */
+.pr-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s ease, opacity 0.4s ease;
+}
+.pr-panel > div {
+  overflow: hidden;
+}
+.pr-steps > li.is-active .pr-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.pr-panel p {
+  max-width: 420px;
+  margin: 10px 0 0;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: var(--muted);
+}
+.pr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.pr-tags li {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #f3f3ef;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.pr-tags li:first-child {
+  background: var(--lime);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pr-box-body,
-  .pr-steps li,
+  .pr-num,
+  .pr-panel,
   .pr-steps h3 {
     transition: none;
+  }
+  .pr-steps > li.is-active .pr-track > span {
+    animation: none;
+    transform: scaleY(1);
   }
   .pr-box.is-active .pr-pip,
   .pr-box.is-active .pr-halo {
@@ -230,7 +332,7 @@
   .pr {
     padding: 72px 0 40px;
   }
-  .pr-steps li {
-    padding: 14px 14px 14px 24px;
+  .pr-steps > li {
+    padding-left: 56px;
   }
 }

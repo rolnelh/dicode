@@ -9,6 +9,9 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { copy } from "@/lib/localized-content";
 
+// Durée d'une étape avant de passer à la suivante (la ligne citron se remplit pendant ce temps).
+const DURATION = 4200;
+
 // --- Géométrie isométrique (unités du viewBox) ---
 const S = 150; // côté de la boîte
 const H = 44; // hauteur de la boîte
@@ -96,7 +99,7 @@ export function Process() {
   // L'étape active avance toute seule, sauf au survol ou si l'on préfère moins d'animations.
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % text.steps.length), 3200);
+    const id = window.setInterval(() => setActive((a) => (a + 1) % text.steps.length), DURATION);
     return () => window.clearInterval(id);
   }, [paused, text.steps.length]);
 
@@ -131,20 +134,57 @@ export function Process() {
           </div>
 
           <ol className="pr-steps" onMouseLeave={() => setPaused(false)}>
-            {text.steps.map((step, i) => (
-              <li
-                key={step.title}
-                className={i === active ? "is-active" : undefined}
-                onMouseEnter={() => {
-                  setPaused(true);
-                  setActive(i);
-                }}
-              >
-                <span className="pr-label">{step.label}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
+            {text.steps.map((step, i) => {
+              const [label, name = ""] = step.label.split(" · ");
+              const isActive = i === active;
+              return (
+                <li
+                  key={step.title}
+                  className={isActive ? "is-active" : undefined}
+                  onMouseEnter={() => {
+                    setPaused(true);
+                    setActive(i);
+                  }}
+                >
+                  {/* La pastille numérotée, sur la ligne qui relie les étapes */}
+                  <span className="pr-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {/* La ligne vers l'étape suivante, qui se remplit pendant l'étape active */}
+                  {i < text.steps.length - 1 && (
+                    <span className="pr-track" aria-hidden="true">
+                      <span key={isActive ? `on-${active}` : "off"} className={paused ? "is-paused" : undefined} />
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    className="pr-toggle"
+                    aria-expanded={isActive}
+                    aria-controls={`pr-panel-${i}`}
+                    onClick={() => {
+                      setPaused(true);
+                      setActive(i);
+                    }}
+                  >
+                    <span className="pr-label">
+                      {label} <span>· {name}</span>
+                    </span>
+                    <h3>{step.title}</h3>
+                  </button>
+                  {/* Le détail : toujours dans la page (lu par Google), déplié sur l'étape active */}
+                  <div className="pr-panel" id={`pr-panel-${i}`}>
+                    <div>
+                      <p>{step.text}</p>
+                      <ul className="pr-tags">
+                        {step.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

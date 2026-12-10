@@ -181,13 +181,10 @@ export function getBudgetOptions(language: Language) {
 export const copy = {
   fr: {
     services: {
-      eyebrow: "MES SERVICES",
-      title: ["Comment je travaille", "avec vous."],
-      intro: [
-        "Trois étapes claires, des échanges à chaque moment clé,",
-        "et un accompagnement adapté à votre point de départ.",
-      ],
+      eyebrow: "Mes services",
       offerTitle: "Ce que je peux faire pour vous",
+      intro:
+        "Un site à créer, à repenser ou à terminer : je vous accompagne de la maquette jusqu’à la mise en ligne.",
       scope: "Un périmètre défini ensemble",
       communication: "Des échanges à chaque étape",
       contact: "Parlons de votre projet ↗",
@@ -305,13 +302,10 @@ export const copy = {
   },
   en: {
     services: {
-      eyebrow: "MY SERVICES",
-      title: ["How I work", "with you."],
-      intro: [
-        "Three clear steps, a conversation at every key moment,",
-        "and support that meets you where you are.",
-      ],
+      eyebrow: "My services",
       offerTitle: "What I can do for you",
+      intro:
+        "A website to build, rethink or finish: I’ll take you from the first mockup all the way to launch.",
       scope: "A scope we define together",
       communication: "A conversation at every step",
       contact: "Let’s talk about your project ↗",

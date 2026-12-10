@@ -12,13 +12,14 @@ export const WEBSITE_ID = `${site.url}/#website`;
 
 // --- Textes de la page d'accueil (onglet du navigateur et résultat Google) ---
 export const homeSeo = {
-  title: "Développeur Front-End React & Next.js à Cotonou, Bénin | Dicode",
+  title: "Développeur web Front-End React & Next.js à Cotonou | Dicode",
   description:
-    "Dieudonné Houndagnon, développeur Front-End freelance à Cotonou. Sites vitrines, refontes et applications React, Next.js et TypeScript, au Bénin et à distance.",
+    "Dieudonné Houndagnon, développeur web Front-End freelance à Cotonou : sites vitrines, refontes, SEO et applications React, Next.js, au Bénin et à distance.",
 };
 
 // Ce que Google doit associer à Dieudonné (uniquement ses vraies compétences).
 const skills = [
+  "Développement web",
   "Développement Front-End",
   "React",
   "Next.js",
@@ -42,7 +43,7 @@ export function personSchema() {
     alternateName: site.name,
     url: site.url,
     image: `${site.url}/images/dieudonne.jpeg`,
-    jobTitle: "Développeur Front-End",
+    jobTitle: "Développeur web Front-End",
     description: homeSeo.description,
     // Basé à Cotonou (pas d'adresse précise : il n'y a pas de local physique).
     address: { "@type": "PostalAddress", addressLocality: "Cotonou", addressCountry: "BJ" },

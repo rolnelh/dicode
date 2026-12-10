@@ -30,6 +30,7 @@ const skills = [
   "Intégration d’API",
   "Refonte de sites web",
   "Optimisation des performances web",
+  "Référencement naturel (SEO)",
 ];
 
 /** La personne derrière Dicode : présente sur toutes les pages. */

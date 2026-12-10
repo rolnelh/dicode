@@ -136,6 +136,11 @@ const englishServices = [
     text: "I pick up your website or SaaS interface to fix bugs, integrate your APIs and get it ready to launch.",
     tags: "Bug fixes · Integration · Deployment",
   },
+  {
+    title: "SEO & performance optimisation",
+    text: "Well-structured, fast pages that Google can read: tags, content, internal links and loading speed so people can find you more easily.",
+    tags: "Technical SEO · Core Web Vitals · Content",
+  },
 ];
 export function getLocalizedServices(language: Language) {
   return services.map((service, index) =>
@@ -184,7 +189,7 @@ export const copy = {
       eyebrow: "Mes services",
       offerTitle: "Ce que je peux faire pour vous",
       intro:
-        "Un site à créer, à repenser ou à terminer : je vous accompagne de la maquette jusqu’à la mise en ligne.",
+        "Un site à créer, à repenser, à terminer ou à rendre plus visible : je vous accompagne de la maquette jusqu’à la mise en ligne.",
       scope: "Un périmètre défini ensemble",
       communication: "Des échanges à chaque étape",
       contact: "Parlons de votre projet ↗",
@@ -305,7 +310,7 @@ export const copy = {
       eyebrow: "My services",
       offerTitle: "What I can do for you",
       intro:
-        "A website to build, rethink or finish: I’ll take you from the first mockup all the way to launch.",
+        "A website to build, rethink, finish or make easier to find: I’ll take you from the first mockup all the way to launch.",
       scope: "A scope we define together",
       communication: "A conversation at every step",
       contact: "Let’s talk about your project ↗",

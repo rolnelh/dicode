@@ -19,6 +19,12 @@ export const services = [
     tags: "Corrections · Intégration · Déploiement",
     tone: "ice",
   },
+  {
+    title: "Optimisation SEO & performance",
+    text: "Des pages bien structurées, rapides et lisibles par Google : balises, contenus, liens internes et vitesse de chargement pour être trouvé plus facilement.",
+    tags: "SEO technique · Core Web Vitals · Contenus",
+    tone: "mint",
+  },
 ];
 export type ProjectGalleryView = {
   image: string;

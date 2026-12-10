@@ -121,6 +121,9 @@
 .sv-list > li:nth-child(3) .sv-ghost {
   animation-delay: -2.8s;
 }
+.sv-list > li:nth-child(4) .sv-ghost {
+  animation-delay: -0.7s;
+}
 .sv-dash {
   animation: sv-dash 9s linear infinite;
 }

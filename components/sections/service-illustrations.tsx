@@ -129,3 +129,36 @@ export function FinishIllustration() {
     </svg>
   );
 }
+
+/** Optimisation SEO & performance : des barres qui montent, la prochaine en pointillés. */
+export function SeoIllustration() {
+  return (
+    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sv-s-bar" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6f6f6" />
+          <stop offset="0.55" stopColor="#dcdcdc" />
+          <stop offset="1" stopColor="#b9b9b9" />
+        </linearGradient>
+        <linearGradient id="sv-s-ghost" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#f3f3f3" stopOpacity="0.88" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="60" cy="110" rx="46" ry="4.5" fill="#000" opacity="0.07" />
+      {/* Barres pleines : les résultats actuels */}
+      <rect x="14" y="78" width="20" height="28" rx="7" fill="url(#sv-s-bar)" />
+      <rect x="39" y="62" width="20" height="44" rx="7" fill="url(#sv-s-bar)" />
+      <rect x="64" y="48" width="20" height="58" rx="7" fill="url(#sv-s-bar)" />
+      {/* Barre en pointillés : la progression à venir (elle flotte, voir services.css) */}
+      <g className="sv-ghost">
+        <rect x="89" y="24" width="20" height="82" rx="7" fill="url(#sv-s-ghost)" />
+        <rect x="89" y="24" width="20" height="82" rx="7" {...dash} />
+        {/* Touche citron : le sommet atteint */}
+        <circle cx="99" cy="36" r="5" fill="#d5f82c" />
+      </g>
+      {/* Courbe de progression en pointillés */}
+      <path d="M24 70 L49 55 L74 41 L86 33" {...dash} />
+    </svg>
+  );
+}

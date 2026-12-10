@@ -1,6 +1,6 @@
 "use client";
 // La section « Ce que je peux faire pour vous » : à gauche le titre et l'appel
-// à l'action, à droite les 3 services, chacun avec son illustration
+// à l'action, à droite les 4 services, chacun avec son illustration
 // (un volume plein + un volume en pointillés, voir service-illustrations.tsx).
 // Les textes sont dans lib/localized-content.ts et lib/content.ts.
 // Les styles sont dans app/styles/services.css
@@ -8,9 +8,14 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
-import { BuildIllustration, FinishIllustration, RedesignIllustration } from "./service-illustrations";
+import {
+  BuildIllustration,
+  FinishIllustration,
+  RedesignIllustration,
+  SeoIllustration,
+} from "./service-illustrations";
 
-const illustrations = [BuildIllustration, RedesignIllustration, FinishIllustration];
+const illustrations = [BuildIllustration, RedesignIllustration, FinishIllustration, SeoIllustration];
 
 export function Services() {
   const { language } = useLanguage();

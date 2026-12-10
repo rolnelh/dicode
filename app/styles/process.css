@@ -1,11 +1,12 @@
 /* ===== « Comment se passe votre projet ? » (components/sections/process.tsx) ===== */
-/* Trois étapes en quinconce, icônes dans des cercles cerclés de citron. */
+/* Trois boîtes isométriques blanches sur une grille, une par étape.
+   L'étape active allume sa boîte (voyant citron) et la soulève. */
 .pr {
   padding: 110px 0 60px;
 }
 .pr-head {
   text-align: center;
-  margin-bottom: 72px;
+  margin-bottom: 40px;
 }
 .pr-head h2 {
   font-weight: 500;
@@ -25,87 +26,211 @@
   color: var(--muted);
   line-height: 1.6;
 }
-.pr-wrap {
-  position: relative;
+
+.pr-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: center;
 }
-.pr-line {
-  position: absolute;
-  top: 0;
-  left: 0;
+
+/* --- La scène isométrique --- */
+.pr-scene svg {
+  display: block;
   width: 100%;
-  height: 200px;
+  height: auto;
   overflow: visible;
 }
-.pr-line path {
-  fill: none;
-  stroke: #b8d61f;
-  stroke-width: 2;
-  stroke-dasharray: 6 8;
-  vector-effect: non-scaling-stroke;
+.pr-floor line {
+  stroke: #e6e6e1;
+  stroke-width: 1;
 }
-.pr-steps {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+.pr-box-body {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.pr-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.pr-box.is-active .pr-box-body {
+  transform: translateY(-14px);
 }
-.pr-step:nth-child(2) {
-  margin-top: 100px;
+.pr-box-shadow {
+  fill: rgba(20, 20, 25, 0.07);
+  filter: blur(10px);
+  transition: opacity 0.6s ease;
+  opacity: 0.55;
+}
+.pr-box.is-active .pr-box-shadow {
+  opacity: 1;
+}
+.pr-face-top,
+.pr-face-left,
+.pr-face-right {
+  stroke: #cfcfca;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.pr-face-top {
+  fill: #fff;
+}
+.pr-face-left {
+  fill: #f6f6f3;
+}
+.pr-face-right {
+  fill: #ecece8;
+}
+.pr-screw {
+  fill: #3a3a40;
+}
+.pr-engrave {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: #a3a39d;
+}
+.pr-engrave-soft {
+  font-size: 7px;
+  font-weight: 500;
+  fill: #c9c9c3;
+}
+
+/* Les voyants : éteints par défaut, allumés sur l'étape active */
+.pr-led {
+  fill: #c9c9c3;
+  transition: fill 0.4s ease;
+}
+.pr-pip {
+  fill: #d6d6d0;
+  transition: fill 0.4s ease;
 }
 .pr-ring {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #fff;
-  border: 4px solid var(--lime);
-  box-shadow:
-    0 0 0 6px rgba(213, 248, 44, 0.18),
-    0 14px 30px rgba(20, 20, 25, 0.08);
-  margin-bottom: 22px;
+  fill: none;
+  stroke: #e3e3de;
+  stroke-width: 1;
+  transition: stroke 0.4s ease;
 }
-.pr-ring img {
-  width: 52px;
-  height: 52px;
+.pr-dot {
+  fill: #d6d6d0;
+  transition: fill 0.4s ease;
+}
+.pr-halo {
+  fill: var(--lime);
+  opacity: 0;
+}
+.pr-box.is-active .pr-led {
+  fill: #9bc400;
+}
+.pr-box.is-active .pr-pip {
+  fill: #9bc400;
+  animation: pr-blink 1.2s ease-in-out infinite;
+}
+.pr-box.is-active .pr-ring {
+  stroke: #d8e9a0;
+}
+.pr-box.is-active .pr-dot {
+  fill: var(--lime);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.pr-box.is-active .pr-halo {
+  animation: pr-pulse 1.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes pr-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes pr-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* --- La liste des étapes --- */
+.pr-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-steps li {
+  position: relative;
+  padding: 18px 20px 18px 26px;
+  border-radius: 20px;
+  transition: background 0.4s ease;
+}
+.pr-steps li::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  transition: background 0.4s ease;
+}
+.pr-steps li.is-active {
+  background: #f6f6f3;
+}
+.pr-steps li.is-active::before {
+  background: var(--lime);
 }
 .pr-label {
   font-size: 0.78rem;
   color: var(--muted);
 }
-.pr-step h3 {
-  font-weight: 600;
+.pr-steps h3 {
+  margin: 2px 0 6px;
   font-size: 1.15rem;
-  margin: 6px 0 10px;
+  font-weight: 600;
+  color: #9b9aa3;
+  transition: color 0.4s ease;
 }
-.pr-step p {
-  max-width: 290px;
+.pr-steps li.is-active h3 {
+  color: var(--ink);
+}
+.pr-steps p {
   margin: 0;
+  font-size: 0.93rem;
   line-height: 1.6;
-  font-size: 0.95rem;
   color: var(--muted);
 }
 
-/* ===== Mobile ===== */
-@media (max-width: 800px) {
-  .pr-steps {
+@media (prefers-reduced-motion: reduce) {
+  .pr-box-body,
+  .pr-steps li,
+  .pr-steps h3 {
+    transition: none;
+  }
+  .pr-box.is-active .pr-pip,
+  .pr-box.is-active .pr-halo {
+    animation: none;
+  }
+}
+
+/* ===== Tablette et mobile ===== */
+@media (max-width: 900px) {
+  .pr-body {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 16px;
   }
-  .pr-step:nth-child(2) {
-    margin-top: 0;
+  .pr-scene {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
   }
-  .pr-line {
-    display: none;
+}
+@media (max-width: 560px) {
+  .pr {
+    padding: 72px 0 40px;
+  }
+  .pr-steps li {
+    padding: 14px 14px 14px 24px;
   }
 }

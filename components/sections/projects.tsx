@@ -1,13 +1,12 @@
 "use client";
-// La section "Projets récents" : une rangée de cartes qui défile.
-// Chaque carte : l'image du projet, ses étiquettes dans une encoche en haut
-// à droite, un bouton flèche dans une encoche en bas à droite, puis le nom.
+// La section "Projets récents" : une grande grille, deux projets par ligne.
+// Chaque carte est un seul lien : le grand visuel (étiquettes en haut à droite,
+// flèche en bas à droite, voile + « Découvrir » au survol), puis le titre.
 // Les projets eux-mêmes sont dans lib/content.ts
 // Les styles sont dans app/styles/projects.css
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ProjectMockup } from "@/components/projects/project-mockup";
 import { projects, type Project } from "@/lib/content";
 import { useLanguage } from "@/components/language-provider";
@@ -21,13 +20,13 @@ export function ProjectImage({ project }: { project: Project }) {
 // Les visuels des cartes : de préférence un mockup complet (écran, tablette…)
 // pour que le projet reste lisible en entier. "position" recadre si besoin.
 const showcase: Record<string, { src: string; position?: string }> = {
-  baobab: { src: "/images/baobab-mockup-4x3.webp" },
+  baobab: { src: "/images/baobab-mockup.webp" },
   "dicode-portfolio": { src: "/images/dicode-macbook-presentation.png" },
   mefolio: { src: "/images/mefolio-tablette.webp" },
   "baobab-app": { src: "/images/baobab-app/parcours.webp" },
   lexpo: { src: "/images/lexpo.png" },
   gozem: { src: "/images/gozem-sections-mosaic.png" },
-  "fiacre-studio": { src: "/images/fiacre/carte.jpg" },
+  "fiacre-studio": { src: "/images/fiacre/maquette-complete.jpg", position: "center top" },
 };
 
 // L'ordre d'affichage sur l'accueil (les projets non listés suivent).
@@ -39,74 +38,63 @@ const rank = (slug: string) => {
 
 export function Projects() {
   const { language } = useLanguage();
-  const en = language === "en";
   const text = copy[language].projects;
   const list = [...projects]
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((project) => getLocalizedProject(project, language));
-  const row = useRef<HTMLUListElement>(null);
-
-  // Fait défiler la rangée d'une carte vers la gauche (-1) ou la droite (1).
-  const scroll = (direction: number) => {
-    const el = row.current;
-    if (!el) return;
-    const card = el.querySelector("li");
-    const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
 
   return (
     <section id="projets" className="pj section-anchor">
       <div className="wrap">
         <div className="pj-head">
           <h2>{text.title}</h2>
-          <div className="pj-arrows">
-            <button type="button" onClick={() => scroll(-1)} aria-label={en ? "Previous projects" : "Projets précédents"}>
-              <ArrowLeft size={18} />
-            </button>
-            <button type="button" onClick={() => scroll(1)} aria-label={en ? "Next projects" : "Projets suivants"}>
-              <ArrowRight size={18} />
-            </button>
-          </div>
+          <p>{text.hand}</p>
         </div>
 
-        <ul className="pj-row" ref={row}>
-          {list.map((project) => (
-            <li key={project.slug} className="pj-card">
-              <div className="pj-media">
-                <Link href={`/projets/${project.slug}`} tabIndex={-1} aria-hidden="true">
+        <ul className="pj-grid">
+          {list.map((project, i) => (
+            <li key={project.slug}>
+              <Link href={`/projets/${project.slug}`} className="pj-card">
+                <div className="pj-media">
                   <Image
                     src={showcase[project.slug]?.src ?? project.cover ?? project.image}
                     alt={`${project.name} — ${project.category}`}
-                    width={900}
-                    height={700}
-                    sizes="(max-width: 700px) 82vw, 380px"
+                    width={1200}
+                    height={900}
+                    sizes="(max-width: 760px) 92vw, 580px"
+                    priority={i < 2}
                     style={{ objectPosition: showcase[project.slug]?.position }}
                   />
-                </Link>
-                {/* Les étiquettes, dans l'encoche du haut */}
-                <ul className="pj-tags">
-                  {project.tags.slice(0, 2).map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                {/* Le bouton flèche, dans l'encoche du bas */}
-                <span className="pj-go">
-                  <Link href={`/projets/${project.slug}`} aria-label={`${text.discover} : ${project.name}`}>
-                    <ArrowUpRight size={20} />
-                  </Link>
-                </span>
-              </div>
-              <h3>
-                <Link href={`/projets/${project.slug}`}>{project.name}</Link>
-              </h3>
-              <p>{project.category}</p>
+                  {/* Le voile et « Découvrir », visibles au survol */}
+                  <span className="pj-veil" aria-hidden="true">
+                    <span>
+                      {text.discover} <ArrowUpRight size={16} />
+                    </span>
+                  </span>
+                  {/* Les étiquettes, dans l'encoche du haut */}
+                  <ul className="pj-tags" aria-hidden="true">
+                    {project.tags.slice(0, 2).map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  {/* La flèche, dans l'encoche du bas */}
+                  <span className="pj-go" aria-hidden="true">
+                    <span>
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </span>
+                </div>
+                <div className="pj-meta">
+                  <h3>{project.name}</h3>
+                  <p>{project.category}</p>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
 
         <Link href="/contact" className="pj-cta">
-          {text.question} {text.talk}
+          {text.question} {text.talk.replace(" ↗", "")} <ArrowUpRight size={16} />
         </Link>
       </div>
     </section>

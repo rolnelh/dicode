@@ -1,20 +1,13 @@
 "use client";
-// La section d'accueil (hero), alignée à gauche : une petite phrase
-// « 👋 Moi c'est Dieudonné, développeur web… » (dans le H1, pour Google),
-// le grand titre, une pile d'étiquettes « stickers » qui chevauche la fin
-// du titre, puis des interfaces alignées côte à côte comme preuve.
+// La section d'accueil (hero). Elle parle au visiteur, pas de moi :
+// à qui je m'adresse et ce que je lui apporte, puis des interfaces
+// alignées côte à côte comme preuve.
 // Les styles sont dans app/styles/hero.css
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
+import { Logo } from "@/components/ui/logo";
 import { BrandIcon } from "@/components/ui/brand-icon";
 import { site } from "@/lib/site";
-
-// Les étiquettes « stickers » : leur texte est posé en CSS (data-label),
-// pour ne pas l'ajouter au H1 lu par Google.
-const stickers = {
-  fr: ["Site web", "Refonte UI/UX", "SEO", "React · Next.js"],
-  en: ["Website", "UI/UX redesign", "SEO", "React · Next.js"],
-};
 
 // Les interfaces affichées côte à côte sous le titre, de gauche à droite.
 const shots = [
@@ -32,22 +25,14 @@ export function Hero() {
     <section className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
-          <span className="hero-v3-hello">
-            <span aria-hidden="true">👋</span>{" "}
-            {en
-              ? "Hi, I’m Dieudonné, Front-End web developer in Cotonou, Benin"
-              : "Moi c’est Dieudonné, développeur web Front-End à Cotonou, Bénin"}
+          {en ? "I help " : "J’aide les "}
+          <span className="hero-v3-icon" aria-hidden="true">
+            <Logo variant="mark" strokeWidth={14} />
           </span>{" "}
-          <span className="hero-v3-title">
-            {en
-              ? "I help startups and entrepreneurs design, redesign and grow their digital products"
-              : "J’aide les startups et entrepreneurs à concevoir, refondre et faire évoluer leurs produits numériques"}
-            <span className="hero-v3-stickers" aria-hidden="true">
-              {stickers[language].map((label, i) => (
-                <span key={label} className={`hero-v3-sticker s${i + 1}`} data-label={label} />
-              ))}
-            </span>
-          </span>
+          <mark>{en ? "startups and entrepreneurs" : "startups et entrepreneurs"}</mark>{" "}
+          {en
+            ? "design, redesign and grow their digital products"
+            : "à concevoir, refondre et faire évoluer leurs produits numériques"}
         </h1>
 
         <p className="hero-v3-subtitle">

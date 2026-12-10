@@ -1,11 +1,13 @@
 "use client";
 // La section "Projets récents" : une grande grille, deux projets par ligne.
+// Au défilement, les lignes s'empilent les unes sur les autres.
 // Chaque carte est un seul lien : le grand visuel (étiquettes en haut à droite,
 // flèche en bas à droite, voile + « Découvrir » au survol), puis le titre.
 // Les projets eux-mêmes sont dans lib/content.ts
 // Les styles sont dans app/styles/projects.css
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectMockup } from "@/components/projects/project-mockup";
 import { projects, type Project } from "@/lib/content";
@@ -43,6 +45,40 @@ export function Projects() {
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((project) => getLocalizedProject(project, language));
 
+  const grid = useRef<HTMLUListElement>(null);
+
+  // Empilement au défilement : chaque ligne reste collée en haut (CSS sticky)
+  // pendant que la suivante glisse par-dessus. Ici, on mesure à quel point
+  // chaque carte est recouverte (--p, de 0 à 1) pour la réduire légèrement.
+  useEffect(() => {
+    const list = grid.current;
+    if (!list || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const cols = getComputedStyle(list).gridTemplateColumns.split(" ").length;
+      items.forEach((item, i) => {
+        const next = items[i + cols];
+        if (!next) return item.style.setProperty("--p", "0");
+        const r = item.getBoundingClientRect();
+        const covered = (r.bottom - next.getBoundingClientRect().top) / r.height;
+        item.style.setProperty("--p", Math.min(Math.max(covered, 0), 1).toFixed(3));
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
     <section id="projets" className="pj section-anchor">
       <div className="wrap">
@@ -51,9 +87,10 @@ export function Projects() {
           <p>{text.hand}</p>
         </div>
 
-        <ul className="pj-grid">
+        <ul className="pj-grid" ref={grid}>
           {list.map((project, i) => (
-            <li key={project.slug}>
+            // --row : la ligne sur ordinateur (2 par ligne), --n : la position sur mobile.
+            <li key={project.slug} style={{ "--row": Math.floor(i / 2), "--n": i } as CSSProperties}>
               <Link href={`/projets/${project.slug}`} className="pj-card">
                 <div className="pj-media">
                   <Image

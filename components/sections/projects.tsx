@@ -70,7 +70,6 @@ export function Projects() {
       if (!section.classList.contains("is-pinned")) return;
       const progress = Math.min(Math.max(-box.getBoundingClientRect().top / Math.max(distance * SPEED, 1), 0), 1);
       row.style.transform = `translate3d(${(-progress * distance).toFixed(1)}px, 0, 0)`;
-      section.style.setProperty("--progress", progress.toFixed(3));
     };
     const measure = () => {
       const pinned = wide.matches && !reduce.matches;
@@ -156,9 +155,6 @@ export function Projects() {
             </li>
           </ul>
 
-          <div className="pj-progress wrap" aria-hidden="true">
-            <span />
-          </div>
         </div>
       </div>
     </section>

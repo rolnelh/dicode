@@ -4,7 +4,6 @@
    posé par le composant). Sinon, elle défile au doigt. */
 
 .pj {
-  --progress: 0;
   --gutter: max(40px, calc((100vw - 1180px) / 2));
   padding: 90px 0 70px;
   background: #fff;
@@ -168,23 +167,6 @@
 }
 .pj-more .pj-card:hover .pj-media {
   background: #c9ee14;
-}
-
-/* La fine barre d'avancement, sous la rangée */
-.pj-progress {
-  height: 2px;
-  margin-top: 34px;
-  background: var(--line);
-}
-.pj-progress span {
-  display: block;
-  height: 100%;
-  background: var(--ink);
-  transform: scaleX(var(--progress));
-  transform-origin: left;
-}
-.pj:not(.is-pinned) .pj-progress {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

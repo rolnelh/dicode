@@ -4,11 +4,10 @@
 // - à gauche : les 3 étapes en onglets (icône + titre ; l'étape active, sur fond
 //   gris, affiche son texte) ;
 // - à droite : un grand panneau quadrillé avec, pour chaque étape, une carte
-//   (brief, code, tests) et une icône 3D qui flotte.
+//   (brief, code, tests).
 // L'étape change toute seule, au clic ou au survol d'un onglet.
 // Les textes sont dans lib/localized-content.ts (process).
 // Les styles sont dans app/styles/process.css
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, Code2, Lightbulb, Rocket, Sparkles } from "lucide-react";
@@ -17,8 +16,6 @@ import { copy } from "@/lib/localized-content";
 
 const DURATION = 5200; // temps passé sur chaque étape avant la suivante
 const icons = [Lightbulb, Code2, Rocket];
-// Les icônes 3D (public/images/process, voir ATTRIBUTION.md).
-const emojis = ["/images/process/idee.png", "/images/process/conception.png", "/images/process/lancement.png"];
 
 /** Étape 1 : le brief, sous forme de liste cochée. */
 function BriefCard({ items, en }: { items: readonly string[]; en: boolean }) {
@@ -190,7 +187,6 @@ export function Process() {
             </div>
             {text.steps.map((step, i) => (
               <div key={step.title} className={`pr-scene${i === active ? " is-active" : ""}`} aria-hidden={i !== active}>
-                <Image className="pr-emoji" src={emojis[i]} alt="" width={128} height={128} />
                 <div className="pr-card">
                   <span className="pr-dots" aria-hidden="true">
                     <i />

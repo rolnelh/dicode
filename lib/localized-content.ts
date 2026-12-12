@@ -187,7 +187,7 @@ export const copy = {
   fr: {
     services: {
       eyebrow: "Mes services",
-      offerTitle: "Ce que je peux faire pour vous",
+      title: ["Des services pour", "faire grandir votre projet"],
       intro:
         "Un site à créer, à repenser, à terminer ou à rendre plus visible : je vous accompagne de la maquette jusqu’à la mise en ligne.",
       scope: "Un périmètre défini ensemble",
@@ -308,7 +308,7 @@ export const copy = {
   en: {
     services: {
       eyebrow: "My services",
-      offerTitle: "What I can do for you",
+      title: ["Services to", "grow your project"],
       intro:
         "A website to build, rethink, finish or make easier to find: I’ll take you from the first mockup all the way to launch.",
       scope: "A scope we define together",

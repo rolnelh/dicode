@@ -1,10 +1,25 @@
 /* ===== Section « Projets récents » (components/sections/projects.tsx) ===== */
-/* Charte du logo : noir (--ink), blanc et vert citron (--lime). */
+/* Une rangée horizontale de grands visuels. Sur ordinateur, la section
+   s'épingle et la rangée défile de côté au rythme de la page (.is-pinned,
+   posé par le composant). Sinon, elle défile au doigt. */
 
 .pj {
-  --bg: #fff; /* couleur du fond : les encoches des cartes la reprennent */
-  padding: 90px 0;
-  background: var(--bg);
+  --progress: 0;
+  --gutter: max(40px, calc((100vw - 1180px) / 2));
+  padding: 90px 0 70px;
+  background: #fff;
+}
+.pj.is-pinned {
+  padding: 0;
+}
+.pj.is-pinned .pj-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .pj-head {
@@ -12,9 +27,10 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 .pj h2 {
+  margin: 0;
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -26,31 +42,33 @@
   color: var(--muted);
 }
 
-/* --- La grille : deux grands projets par ligne --- */
-.pj-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 28px;
+/* --- La rangée --- */
+.pj-track {
+  display: flex;
+  gap: 22px;
   margin: 0;
-  padding: 0;
+  padding: 0 var(--gutter);
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  will-change: transform;
 }
-/* L'empilement : chaque carte reste collée un peu plus bas que la ligne
-   précédente, et la ligne suivante passe par-dessus. */
-.pj-grid > li {
-  position: sticky;
-  top: calc(96px + var(--row, 0) * 18px);
-  padding-top: 12px;
-  background: var(--bg);
-  border-radius: 34px 34px 0 0;
+.pj-track::-webkit-scrollbar {
+  display: none;
+}
+.pj.is-pinned .pj-track {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.pj-item {
+  flex: 0 0 auto;
+  width: min(56vw, calc((100vh - 300px) * 1.6));
+  scroll-snap-align: start;
 }
 .pj-card {
   display: block;
   color: inherit;
-  transform-origin: center top;
-  transform: scale(calc(1 - var(--p, 0) * 0.06));
-  filter: brightness(calc(1 - var(--p, 0) * 0.1));
-  will-change: transform;
 }
 .pj-card:focus-visible {
   outline: none;
@@ -62,206 +80,132 @@
 
 .pj-media {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 28px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
+  border-radius: 4px;
   background: #f3f3f1;
+  cursor: none;
 }
 .pj-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pj-card:hover .pj-media img {
+  transform: scale(1.03);
 }
 
-/* Le voile du survol, avec « Découvrir » au centre */
-.pj-veil {
+/* La bulle citron qui suit la souris */
+.pj-bubble {
+  --mx: 50%;
+  --my: 50%;
   position: absolute;
-  inset: 0;
+  left: var(--mx);
+  top: var(--my);
   display: grid;
   place-items: center;
-  background: rgba(20, 20, 25, 0.28);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.pj-veil > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  background: #fff;
-  border-radius: 99px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink);
-  transform: translateY(10px) scale(0.96);
-  transition: transform 0.35s ease;
-}
-.pj-card:hover .pj-media img,
-.pj-card:focus-visible .pj-media img {
-  transform: scale(1.05);
-}
-.pj-card:hover .pj-veil,
-.pj-card:focus-visible .pj-veil {
-  opacity: 1;
-}
-.pj-card:hover .pj-veil > span,
-.pj-card:focus-visible .pj-veil > span {
-  transform: none;
-}
-
-/* Les encoches : un bloc couleur du fond, avec deux coins arrondis
-   « inversés » dessinés par des dégradés radiaux. */
-.pj-tags,
-.pj-go {
-  --r: 20px;
-  position: absolute;
-  right: 0;
-  background: var(--bg);
-}
-.pj-tags::before,
-.pj-tags::after,
-.pj-go::before,
-.pj-go::after {
-  content: "";
-  position: absolute;
-  width: var(--r);
-  height: var(--r);
-}
-
-/* Encoche du haut : les étiquettes */
-.pj-tags {
-  top: 0;
-  display: flex;
-  gap: 6px;
-  margin: 0;
-  padding: 0 0 8px 8px;
-  list-style: none;
-  border-bottom-left-radius: var(--r);
-}
-.pj-tags::before {
-  top: 0;
-  left: calc(var(--r) * -1);
-  background: radial-gradient(circle at 0 100%, transparent var(--r), var(--bg) calc(var(--r) + 0.5px));
-}
-.pj-tags::after {
-  top: 100%;
-  right: 0;
-  background: radial-gradient(circle at 0 100%, transparent var(--r), var(--bg) calc(var(--r) + 0.5px));
-}
-.pj-tags li {
-  padding: 5px 12px;
-  background: #f1f1ee;
-  border-radius: 99px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-/* Encoche du bas : le bouton flèche */
-.pj-go {
-  bottom: 0;
-  padding: 8px 0 0 8px;
-  border-top-left-radius: var(--r);
-}
-.pj-go::before {
-  bottom: 100%;
-  right: 0;
-  background: radial-gradient(circle at 0 0, transparent var(--r), var(--bg) calc(var(--r) + 0.5px));
-}
-.pj-go::after {
-  bottom: 0;
-  left: calc(var(--r) * -1);
-  background: radial-gradient(circle at 0 0, transparent var(--r), var(--bg) calc(var(--r) + 0.5px));
-}
-.pj-go > span {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--lime);
-}
-.pj-go > span {
-  transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
-}
-.pj-card:hover .pj-go > span {
-  transform: rotate(45deg);
   background: var(--lime);
   color: var(--ink);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  pointer-events: none;
+}
+.pj-media:hover .pj-bubble {
+  transform: translate(-50%, -50%) scale(1);
+}
+/* Au clavier ou au toucher : la bulle reste au centre, visible au focus */
+.pj-card:focus-visible .pj-bubble {
+  transform: translate(-50%, -50%) scale(1);
+}
+@media (hover: none) {
+  .pj-media {
+    cursor: auto;
+  }
 }
 
-/* Le titre sous le visuel */
-.pj-meta {
-  margin-top: 16px;
-  padding: 0 4px;
+.pj-card h3 {
+  margin: 14px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
-.pj-meta h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  background: linear-gradient(var(--lime), var(--lime)) 0 88% / 0 0.32em no-repeat;
-  transition: background-size 0.35s ease;
+.pj-card h3 span {
+  color: var(--muted);
+  font-weight: 400;
 }
-.pj-card:hover .pj-meta h3 {
-  background-size: 100% 0.32em;
-}
-.pj-meta h3 {
-  display: inline;
-}
-.pj-meta p {
-  margin: 4px 0 0;
-  font-size: 0.88rem;
+.pj-card p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-.pj-cta {
+/* La dernière carte : citron, vers le contact */
+.pj-more .pj-media {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  width: fit-content;
-  margin: 56px auto 0;
-  padding: 12px 24px;
-  background: var(--ink);
-  color: #fff;
-  border-radius: 14px;
+  background: var(--lime);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.pj-more strong {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 500;
-  font-size: 0.95rem;
+  letter-spacing: -0.03em;
 }
-.pj-cta svg {
-  color: var(--lime);
+.pj-more span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
 }
-.pj-cta:hover {
-  background: #2a2a33;
+.pj-more .pj-card:hover .pj-media {
+  background: #c9ee14;
+}
+
+/* La fine barre d'avancement, sous la rangée */
+.pj-progress {
+  height: 2px;
+  margin-top: 34px;
+  background: var(--line);
+}
+.pj-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+}
+.pj:not(.is-pinned) .pj-progress {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pj-media img,
-  .pj-veil,
-  .pj-veil > span,
-  .pj-go > span,
-  .pj-meta h3 {
+  .pj-bubble {
     transition: none;
   }
 }
 
+/* --- Mobile : la rangée défile au doigt --- */
 @media (max-width: 760px) {
   .pj {
-    padding: 64px 0;
+    --gutter: 20px;
+    padding: 64px 0 48px;
   }
-  .pj-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .pj-item {
+    width: 86vw;
   }
-  .pj-grid > li {
-    top: calc(84px + var(--n, 0) * 10px);
-  }
-  .pj-media {
-    border-radius: 22px;
+  .pj-track {
+    gap: 14px;
+    scroll-padding-inline: 20px;
   }
   .pj-head p {
     display: none;

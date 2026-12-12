@@ -1,198 +1,211 @@
-/* ===== Section « Ce que je peux faire pour vous » (components/sections/services.tsx) ===== */
-/* Inspirée des « états vides » : volume gris + volume en pointillés,
-   titre court en gras, texte gris clair. Touche de vert citron (--lime). */
+/* ===== Section « Services » (components/sections/services.tsx) ===== */
+/* Fond sombre, sculpture d'anneaux chromés en fond, cartes translucides. */
 
-.sv {
-  padding: 100px 0;
-}
-.sv-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 64px;
-  align-items: start;
+.sx {
+  --sx-bg: #0f0f11;
+  --fade: 0;
+  position: relative;
+  padding-bottom: 120px;
+  background: var(--sx-bg);
+  color: #f4f4f2;
+  isolation: isolate;
+  overflow: clip; /* la sculpture ne déborde pas sur la section suivante (et sticky reste actif) */
 }
 
-/* --- Colonne de gauche : titre et appel à l'action --- */
-.sv-intro {
+/* --- La sculpture : collée en fond pendant toute la section --- */
+.sx-stage {
   position: sticky;
-  top: 110px;
+  top: 0;
+  z-index: -1;
+  height: 100vh;
+  margin-bottom: -100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
 }
-.sv-eyebrow {
-  display: inline-flex;
+.sx-orb {
+  width: min(62vh, 78vw);
+  aspect-ratio: 1;
+  perspective: 1400px;
+  /* Elle se fond un peu quand les services passent devant. */
+  opacity: calc(1 - var(--fade) * 0.45);
+}
+.sx-orb-spin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: sx-spin 26s linear infinite;
+}
+/* Chaque anneau : un disque dégradé « métal », évidé au centre par un masque. */
+.sx-orb-spin span {
+  position: absolute;
+  inset: calc(var(--i) * 3%);
+  border-radius: 50%;
+  background: conic-gradient(from calc(var(--i) * 40deg), #fff, #6d6d74 18%, #f2f2f2 34%, #3a3a40 52%, #e9e9e9 70%, #55555b 86%, #fff);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8.5px));
+  transform: rotateY(calc(var(--i) * 38deg)) rotateX(calc(var(--i) * 24deg + 10deg));
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18));
+}
+@keyframes sx-spin {
+  from {
+    transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(18deg) rotateY(360deg) rotateZ(120deg);
+  }
+}
+
+/* --- Le titre, centré sur le premier écran --- */
+.sx-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 14px;
+  justify-content: center;
+  text-align: center;
+  opacity: calc(1 - var(--fade));
+  transform: translateY(calc(var(--fade) * -40px));
+}
+.sx-eyebrow {
+  margin: 0 0 18px;
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a9aa2;
 }
-.sv-eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 0 1px rgba(20, 20, 25, 0.12);
-}
-.sv h2 {
+.sx h2 {
   margin: 0;
-  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-size: clamp(2.4rem, 6.4vw, 5.4rem);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-shadow: 0 4px 40px rgba(15, 15, 17, 0.9);
 }
-.sv-lead {
-  max-width: 400px;
-  margin: 16px 0 0;
-  color: var(--muted);
-}
-.sv-promises {
+
+/* --- Les services : cartes translucides qui passent devant la sculpture --- */
+.sx-list {
   display: grid;
-  gap: 8px;
-  margin: 26px 0 0;
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
 }
-.sv-promises li {
-  display: flex;
+.sx-list > li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
   align-items: center;
-  gap: 10px;
+  padding: 30px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  background: rgba(30, 30, 34, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  transition: background 0.4s ease, border-color 0.4s ease;
 }
-.sv-promises svg {
-  flex-shrink: 0;
-  padding: 2px;
-  background: var(--lime);
-  border-radius: 50%;
-  color: var(--ink);
+.sx-list > li:hover {
+  background: rgba(40, 40, 46, 0.7);
+  border-color: rgba(213, 248, 44, 0.35);
 }
-.sv-cta {
+.sx-num {
+  font-size: 0.8rem;
+  color: #77777f;
+  font-variant-numeric: tabular-nums;
+}
+.sx h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.sx-tags {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--lime);
+  opacity: 0.85;
+}
+.sx-list p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #b4b4bb;
+}
+
+.sx-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: 48px;
+}
+.sx-foot p {
+  max-width: 520px;
+  margin: 0;
+  color: #b4b4bb;
+}
+.sx-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 28px;
   padding: 12px 22px;
-  background: var(--ink);
-  color: #fff;
-  border-radius: 14px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
   font-weight: 500;
-  transition: background 0.2s;
+  transition: background 0.3s ease;
 }
-.sv-cta svg {
-  color: var(--lime);
+.sx-cta:hover {
+  background: var(--lime);
 }
-.sv-cta:hover {
-  background: #2a2a33;
-}
-.sv-cta:focus-visible {
-  outline: 2px solid var(--ink);
+.sx-cta:focus-visible {
+  outline: 2px solid var(--lime);
   outline-offset: 3px;
 }
 
-/* --- Colonne de droite : les services --- */
-.sv-list {
-  display: grid;
-  gap: 56px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* --- L'apparition sobre : un léger glissé vers le haut, avec un fondu --- */
+.sx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.sv-list > li {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
+.sx-reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
-.sv-art svg {
-  display: block;
-  width: 120px;
-  height: 120px;
-  overflow: visible;
-}
-
-/* Animation légère : le volume en pointillés flotte au-dessus du volume plein,
-   et ses pointillés avancent lentement, comme un chantier en cours. */
-.sv-ghost {
-  animation: sv-float 4.2s ease-in-out infinite;
-}
-.sv-list > li:nth-child(2) .sv-ghost {
-  animation-delay: -1.4s;
-}
-.sv-list > li:nth-child(3) .sv-ghost {
-  animation-delay: -2.8s;
-}
-.sv-list > li:nth-child(4) .sv-ghost {
-  animation-delay: -0.7s;
-}
-.sv-dash {
-  animation: sv-dash 9s linear infinite;
-}
-@keyframes sv-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-@keyframes sv-dash {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-.sv h3 {
-  margin: 0;
-  font-size: 1.08rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-.sv-list p {
-  max-width: 440px;
-  margin: 6px 0 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #9b9aa3;
-}
-.sv-tags {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 0.78rem;
-  color: var(--muted);
+.sx-intro .sx-reveal:nth-child(2) {
+  transition-delay: 0.12s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sv-ghost,
-  .sv-dash {
+  .sx-orb-spin {
     animation: none;
+  }
+  .sx-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
 /* --- Tablette et mobile --- */
-@media (max-width: 900px) {
-  .sv-grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
+@media (max-width: 860px) {
+  .sx-list > li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 24px 20px;
   }
-  .sv-intro {
-    position: static;
+  .sx-list p {
+    grid-column: 2;
   }
-}
-@media (max-width: 560px) {
-  .sv {
-    padding: 64px 0;
-  }
-  .sv-list {
-    gap: 40px;
-  }
-  .sv-list > li {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-  }
-  .sv-art svg {
-    width: 84px;
-    height: 84px;
+  .sx-intro {
+    min-height: 80vh;
   }
 }

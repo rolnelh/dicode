@@ -37,7 +37,7 @@ function keys(obj,prefix='') { return Object.entries(obj).flatMap(([k,v])=>typeo
 assert.deepEqual(keys(copy.fr),keys(copy.en));
 const {LanguageProvider} = load('@/components/language-provider');
 const subjects = [
- ['@/components/sections/services','Services',{},'Ce que je peux faire pour vous'],
+ ['@/components/sections/services','Services',{},'Des services pour'],
  ['@/components/sections/projects','Projects',{},'Projets récents'],
  ['@/components/contact/contact-content','ContactContent',{deliveryEnabled:false},'Préparer mon message'],
  ['@/components/projects/project-detail','ProjectDetail',{project:projects[0]},'Tous les projets'],

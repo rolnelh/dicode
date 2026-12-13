@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dieudonné HOUNDAGNON – Développeur Frontend</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --accent:#4f46e5; --soft:#eef2ff; }
+  body { font-family: "Inter", "Poppins", sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.38; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
+
+  header { display: flex; align-items: center; gap: 18px; padding: 18px 30px 14px; border-bottom: 1px solid var(--line); }
+  header img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; }
+  header .id { flex: 1; }
+  header h1 { font-size: 22pt; font-weight: 700; letter-spacing: -.3px; line-height: 1.1; }
+  header .role { color: var(--accent); font-weight: 600; font-size: 10pt; letter-spacing: 1.6px; text-transform: uppercase; margin-top: 4px; }
+  header .tag { font-size: 9pt; font-weight: 500; margin-top: 4px; }
+  header .contact { text-align: right; font-size: 8.6pt; color: #374151; line-height: 1.75; }
+
+  .body { display: flex; flex: 1; }
+  aside { width: 31%; background: #f9fafb; border-right: 1px solid var(--line); padding: 14px 16px 12px 28px; }
+  main { width: 69%; padding: 14px 28px 12px 20px; }
+
+  h2 { font-size: 7.8pt; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin: 11px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  h3.sub { font-size: 7pt; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 8px 0 4px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 7.4pt; border: 1px solid #d1d5db; background: #fff; border-radius: 4px; padding: 1.5px 6px; }
+  .chip.p { background: var(--soft); border-color: #c7d2fe; color: #3730a3; font-weight: 500; }
+
+  .edu { margin-bottom: 8px; }
+  .edu b { display: block; font-size: 9.4pt; }
+  .edu span { display: block; font-size: 8.4pt; }
+  .edu small { color: var(--muted); font-size: 7.4pt; }
+  .row { display: flex; justify-content: space-between; font-size: 8.6pt; padding: 2px 0; }
+  .row small { color: var(--muted); font-size: 7.6pt; }
+  ul.plain { list-style: none; font-size: 8.4pt; }
+  ul.plain li { padding: 1.5px 0; }
+
+  .profile { font-size: 9pt; }
+  .job { margin-bottom: 7px; }
+  .job .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .job .top b { font-size: 10pt; }
+  .job .top small { color: var(--muted); font-size: 7.6pt; white-space: nowrap; }
+  .job .org { color: var(--accent); font-size: 8pt; font-weight: 500; }
+  .job ul { margin: 3px 0 0 15px; }
+  .job li { margin-bottom: 0; }
+
+  .proj { border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; margin-bottom: 4px; }
+  .proj .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .proj .top b { font-size: 8.8pt; }
+  .proj .top small { font-size: 7.2pt; font-weight: 600; white-space: nowrap; }
+  .proj p { font-size: 8pt; color: #374151; }
+  a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="photo.jpg" alt="">
+    <div class="id">
+      <h1>Dieudonné HOUNDAGNON</h1>
+      <div class="role">Développeur Frontend</div>
+      <div class="tag">React · Next.js · TypeScript · Tailwind CSS · UI/UX</div>
+    </div>
+    <div class="contact">
+      Cotonou, Bénin<br>
+      houndagnondieudonne4@gmail.com<br>
+      <a href="https://dieudonne-dev.vercel.app">dieudonne-dev.vercel.app</a><br>
+      <a href="https://github.com/rolnelh">github.com/rolnelh</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <h2>Stack technique</h2>
+      <h3 class="sub">Frontend</h3>
+      <div class="chips">
+        <span class="chip p">React.js</span><span class="chip p">Next.js 15</span><span class="chip p">TypeScript</span>
+        <span class="chip p">JavaScript ES6+</span><span class="chip p">Tailwind CSS</span>
+        <span class="chip">Shadcn/UI</span><span class="chip">Framer Motion</span><span class="chip">HTML5 / CSS3</span>
+      </div>
+      <h3 class="sub">Mobile</h3>
+      <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span></div>
+      <h3 class="sub">Qualité &amp; performance</h3>
+      <div class="chips">
+        <span class="chip">Responsive / mobile-first</span><span class="chip">Accessibilité</span>
+        <span class="chip">SEO</span><span class="chip">Lighthouse 90+</span>
+      </div>
+      <h3 class="sub">Intégration &amp; back-end</h3>
+      <div class="chips">
+        <span class="chip">API REST</span><span class="chip">Supabase</span><span class="chip">Laravel / PHP</span>
+        <span class="chip">MySQL</span><span class="chip">notions Nest.js / PostgreSQL</span>
+      </div>
+      <h3 class="sub">Design &amp; outils</h3>
+      <div class="chips">
+        <span class="chip">Figma</span><span class="chip">Git / GitHub</span><span class="chip">Vercel</span>
+        <span class="chip">Assistants IA (Claude, ChatGPT)</span>
+      </div>
+
+      <h2>Formation</h2>
+      <div class="edu"><b>Epitech Bénin</b><span>Future Studio – Programme Tech Entrepreneurial</span><small>Avr. 2026 — Sep. 2026</small></div>
+      <div class="edu"><b>EIG-Bénin</b><span>Formation professionnelle en Développement Web</span><small>2022 — 2024</small></div>
+      <div class="edu"><b>FASEG – UAC</b><span>Économie &amp; Gestion (L2)</span><small>2019 — 2021</small></div>
+
+      <h2>Langues</h2>
+      <div class="row"><span>Français</span><small>Natif</small></div>
+      <div class="row"><span>Anglais</span><small>Courant · B2</small></div>
+
+      <h2>Atouts</h2>
+      <ul class="plain">
+        <li>• Sens produit &amp; expérience utilisateur</li>
+        <li>• De la maquette Figma à la mise en ligne</li>
+        <li>• Culture entrepreneuriale (SaaS, go-to-market)</li>
+        <li>• Bases en économie &amp; gestion</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Profil</h2>
+      <p class="profile">
+        Développeur Frontend avec 3 ans de pratique, spécialisé en <b>React, Next.js et TypeScript</b>. Je conçois des
+        interfaces rapides, accessibles et pensées pour l’utilisateur, de la maquette Figma à la mise en production. Formé à l’entrepreneuriat tech chez Epitech (Future Studio), j’ai
+        co-construit plusieurs produits SaaS (Vibe&nbsp;&amp;&nbsp;Go, Rynva) et des plateformes pour l’économie
+        créative africaine (MeFolio, L’Expo). Je veux mettre ces compétences au service de solutions
+        numériques à impact.
+      </p>
+
+      <h2>Expérience professionnelle</h2>
+      <div class="job">
+        <div class="top"><b>Co-fondateur &amp; Développeur Frontend – Vibe &amp; Go</b><small>Avr. 2026 — Sep. 2026</small></div>
+        <div class="org">Future Studio, Programme Tech Entrepreneurial · Epitech Bénin, Cotonou</div>
+        <ul>
+          <li>Co-conception de Vibe &amp; Go, un SaaS qui exécute des tests d’assurance qualité (QA) sur les sites créés en « vibe coding ».</li>
+          <li>Développement de l’interface web du produit (Next.js, TypeScript, Tailwind CSS), pensée pour une prise en main rapide.</li>
+          <li>Participation à la stratégie de mise sur le marché et d’acquisition de clients (marchés américain et européen).</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><b>Développeur Frontend / Full-Stack &amp; IA – Rynva</b><small>Mai 2026 — Août 2026</small></div>
+        <div class="org">Projet SaaS · rynva.app</div>
+        <ul>
+          <li>Conception et développement from scratch d’une plateforme SaaS de génération d’images, de vidéos et d’audio par IA.</li>
+          <li>Création de l’interface de génération par prompt (Next.js, Supabase) et intégration des API d’IA, déploiement sur Vercel.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><b>Développeur Web – Produits numériques (projets indépendants)</b><small>2024 — 2025</small></div>
+        <ul>
+          <li><b>MeFolio</b> et <b>L’Expo</b> : conception et développement de deux plateformes pour créatifs et artisans africains ; optimisation des performances et du SEO, tests et documentation.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><b>Développeur Web Frontend (stage académique)</b><small>Août 2023 — Nov. 2023</small></div>
+        <div class="org">AJS Partner · Cotonou, Bénin</div>
+        <ul>
+          <li>Développement et refonte de sites web vitrines avec React.js, Tailwind CSS et Bootstrap.</li>
+          <li>Amélioration des scores Lighthouse (performance, accessibilité, SEO) et travail en équipe avec Git/GitHub.</li>
+        </ul>
+      </div>
+
+      <h2>Projets</h2>
+      <div class="proj"><div class="top"><b>Vibe &amp; Go – QA automatisée (vibeango.com)</b><small>Next.js · Nest.js · PostgreSQL · Gemini API</small></div>
+        <p>Tests d’assurance qualité automatisés pour les applications créées en « vibe coding ».</p></div>
+      <div class="proj"><div class="top"><b>Rynva – Plateforme de création par IA (rynva.app)</b><small>Next.js · Supabase · Vercel · API IA</small></div>
+        <p>Génération d’images, de vidéos et d’audio à partir de prompts grâce à des modèles d’IA avancés.</p></div>
+      <div class="proj"><div class="top"><b>MeFolio – Portfolios pour créatifs africains</b><small>Laravel · MySQL · Tailwind</small></div>
+        <p>Création de portfolios professionnels, partage de projets, communauté et intégration de paiements locaux.</p></div>
+      <div class="proj"><div class="top"><b>L’Expo – Marketplace pour artisans africains</b><small>React · TypeScript · Laravel · Tailwind</small></div>
+        <p>Vitrine digitale et marketplace pour artisans, avec tableau de bord de gestion centralisé.</p></div>
+      <div class="proj"><div class="top"><b>ANIP Bénin – Refonte des e-services publics</b><small>Next.js · TypeScript · Tailwind</small></div>
+        <p>Refonte UI/UX mobile-first du portail des e-services publics pour un parcours plus simple (projet personnel).</p></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

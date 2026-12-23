@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dieudonné HOUNDAGNON – Développeur Web Frontend</title>
+<style>
+  @page { size: A4; margin: 0; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf"); font-weight: 700; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Poppins", sans-serif; color: #111827; }
+  .page { width: 794px; height: 1123px; overflow: hidden; display: flex; flex-direction: column; }
+  a { color: inherit; text-decoration: none; }
+
+  header { height: 135px; display: flex; align-items: center; padding: 0 32px; border-bottom: 1px solid #e5e7eb; }
+  header img { width: 95px; height: 95px; object-fit: cover; border-radius: 7px; margin-right: 20px; }
+  header .id { flex: 1; }
+  header h1 { font-size: 27px; font-weight: 600; letter-spacing: -0.6px; line-height: 1.15; }
+  header .role { color: #4f46e5; font-size: 10px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; margin-top: 6px; }
+  header .contact { text-align: right; font-size: 10px; color: #374151; line-height: 18px; }
+
+  .body { display: flex; flex: 1; }
+  aside { width: 234px; border-right: 1.5px solid #e5e7eb; padding: 22px 15px 0 15px; }
+  main { flex: 1; padding: 22px 26px 0 26px; }
+
+  h2 { font-size: 9px; font-weight: 500; letter-spacing: 2.6px; text-transform: uppercase; color: #8b8fa3; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-bottom: 9px; }
+  .sub { font-size: 7.5px; letter-spacing: 1px; text-transform: uppercase; color: #8b8fa3; margin: 4px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .chip { font-size: 7.8px; font-weight: 500; letter-spacing: .3px; color: #4b5563; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 4px; padding: 2px 6px; }
+  .chip.i { color: #4f46e5; background: #eef2ff; border-color: #c7d2fe; }
+  .chip.g { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+  aside section { margin-bottom: 16px; }
+  .edu { margin-bottom: 10px; }
+  .edu b { display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .edu span { display: block; font-size: 9.6px; color: #374151; line-height: 1.35; }
+  .edu small { display: block; font-size: 7.5px; color: #8b8fa3; margin-top: 1px; }
+  .lang { display: flex; justify-content: space-between; font-size: 9.6px; color: #374151; margin-bottom: 4px; }
+  .lang small { font-size: 7.5px; color: #8b8fa3; }
+
+  main section { margin-bottom: 14px; }
+  .profile { font-size: 11.4px; line-height: 1.65; color: #374151; }
+  .job { margin-bottom: 11px; }
+  .job .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .job .top b { font-size: 11.6px; font-weight: 600; }
+  .job .top small { font-size: 7.8px; color: #8b8fa3; white-space: nowrap; }
+  .job .org { font-size: 8.4px; color: #4f46e5; margin-top: 1px; }
+  .job .org.grey { color: #8b8fa3; }
+  .job ul { list-style: none; margin-top: 4px; }
+  .job li { position: relative; padding-left: 10px; font-size: 11.4px; line-height: 1.55; color: #374151; margin-bottom: 2px; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 7px; width: 3.5px; height: 3.5px; border-radius: 50%; background: #9ca3af; }
+  .job li.cont { margin-top: -2px; }
+  .job li.cont::before { display: none; }
+  .job li b { font-weight: 600; color: #111827; }
+
+  .proj { border: 1.3px solid #e5e7eb; border-radius: 7px; padding: 9px 12px; margin-bottom: 8px; }
+  .proj .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+  .proj .top b { font-size: 11px; font-weight: 600; }
+  .proj .top small { font-size: 7px; font-weight: 600; }
+  .proj p { font-size: 9.6px; line-height: 1.6; color: #374151; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="photo.jpg" alt="">
+    <div class="id">
+      <h1>Dieudonné HOUNDAGNON</h1>
+      <div class="role">Développeur Web Frontend</div>
+    </div>
+    <div class="contact">
+      Cotonou, Bénin<br>
+      houndagnondieudonne4@gmail.com<br>
+      <a href="https://dicodee.vercel.app">dicodee.vercel.app</a><br>
+      <a href="https://github.com/rolnelh">github.com/rolnelh</a><br>
+      <a href="https://www.linkedin.com/in/dieudonn%C3%A9-houndagnon">linkedin.com/in/dieudonné-houndagnon</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <section>
+        <h2>Stack technique</h2>
+        <div class="sub">Frontend</div>
+        <div class="chips"><span class="chip i">React.js</span><span class="chip i">Next.js 15</span><span class="chip i">TypeScript</span><span class="chip">JavaScript ES6+</span><span class="chip">HTML5 / CSS3</span><span class="chip">Tailwind CSS</span><span class="chip">Shadcn/UI</span><span class="chip">Framer Motion</span></div>
+        <div class="sub">Mobile</div>
+        <div class="chips"><span class="chip g">React Native</span><span class="chip g">Expo</span></div>
+        <div class="sub">Backend</div>
+        <div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL (notions PostgreSQL)</span><span class="chip">API REST</span><span class="chip">Supabase</span></div>
+        <div class="sub">Design &amp; outils</div>
+        <div class="chips"><span class="chip">Figma</span><span class="chip">Git / GitHub</span><span class="chip">Vercel</span><span class="chip">SEO</span><span class="chip">Lighthouse 90+</span><span class="chip">Assistants de code IA</span></div>
+      </section>
+      <section>
+        <h2>Formation</h2>
+        <div class="edu"><b>Epitech Bénin</b><span>Programme Tech Entrepreneurial<br>Création de produits numériques</span><small>Avr. 2026 — Septembre 2026</small></div>
+        <div class="edu"><b>EIG-Bénin</b><span>Formation Professionnelle en Développement Web</span><small>2022 — 2024</small></div>
+        <div class="edu"><b>FASEG – UAC</b><span>Économie &amp; Gestion (L2)</span><small>2019 — 2021</small></div>
+      </section>
+      <section>
+        <h2>Langues</h2>
+        <div class="lang"><span>Français</span><small>Natif</small></div>
+        <div class="lang"><span>Anglais</span><small>Courant · B2</small></div>
+      </section>
+    </aside>
+
+    <main>
+      <section>
+        <h2>Profil</h2>
+        <p class="profile">Je construis des produits numériques, interfaces web et SaaS qui résolvent des problèmes concrets, avec une attention particulière à l’expérience utilisateur et à la qualité. J’aime le travail en équipe, relever de nouveaux défis, contribuer à des projets concrets et apprendre en continu.</p>
+      </section>
+
+      <section>
+        <h2>Expérience professionnelle</h2>
+        <div class="job">
+          <div class="top"><b>Future Studio - Programme Tech Entrepreneurial</b><small>Avr. 2026 - Sep. 2026</small></div>
+          <div class="org">Epitech Bénin · Cotonou</div>
+          <ul>
+            <li>Conception de VibenGo, une solution SaaS pour l'exécution de tests d'assurance qualité (QA) sur des sites et apps web.</li>
+            <li>Mise en œuvre de stratégies de mise sur le marché et d'acquisition de clients ciblant les marchés américain et européen.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="top"><b>Rynva | Développeur Full-Stack</b><small>Mai 2026 - Août 2026</small></div>
+          <ul>
+            <li>Conception et développement from scratch d'une plateforme SaaS intégrant des fonctionnalités d'IA pour la génération d'images, de vidéos et d'audio.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="top"><b>Conception de produits numériques &amp; Projets Full-Stack</b><small>2024 — 2025</small></div>
+          <ul>
+            <li><b>MeFolio</b>: plateforme de portfolios pour créatifs africains</li>
+            <li class="cont"><b>L'Expo</b> (marketplace pour artisans africains)</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="top"><b>Développeur Web Frontend (Stage Académique)</b><small>Août 2023 — Nov 2023</small></div>
+          <div class="org grey">AJS Partner · Cotonou, Bénin</div>
+          <ul>
+            <li>Développement et refonte de sites web, apprentissage continu (React Js, Tailwind CSS, Bootstrap, Git, Github, Lighthouse).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Portfolio</h2>
+        <div class="proj"><div class="top"><b>ANIP Bénin: Refonte E-services Publics (projet personnel)</b><small>Next.js · TypeScript · Tailwind</small></div>
+          <p>Refonte UI/UX mobile-first du portail des e-services publics.</p></div>
+        <div class="proj"><div class="top"><b>VibenGo: SaaS de QA automatisée (vibeango.com)</b></div>
+          <p>Une solution SaaS pour l'exécution de tests d'assurance qualité (QA) sur des sites et apps web.</p></div>
+        <div class="proj"><div class="top"><b>Rynva app, Plateforme AI (rynva.app)</b><small>(Next.js · Supabase · vercel · AI APIs)</small></div>
+          <p>Plateforme SaaS d'IA pour la génération d'images, de vidéos, d'audio.</p></div>
+        <div class="proj"><div class="top"><b>Mefolio: Portfolios pour Créatifs Africains</b><small>Laravel · MySQL · Tailwind</small></div>
+          <p>Plateforme africaine dédiée aux créatifs. Conception et développement complet from scratch d’une solution permettant aux utilisateurs de créer un portfolio professionnel, partager leurs projets et interagir avec la communauté.</p></div>
+        <div class="proj"><div class="top"><b>L'Expo: Marketplace pour Artisans Africains</b><small>Laravel · React · TypeScript · Tailwind</small></div>
+          <p>Marketplace et vitrine digitale pour artisans africains avec dashboard de gestion centralisé.</p></div>
+
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

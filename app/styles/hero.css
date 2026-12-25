@@ -74,6 +74,9 @@
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 .hero-v3-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--lime);
   color: var(--ink);
   box-shadow: 0 8px 18px rgba(213, 248, 44, 0.3);

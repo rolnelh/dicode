@@ -28,7 +28,8 @@ export function Process() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const targets = el.querySelectorAll(".pr-reveal");
+    // Quand la langue change, on surveille aussi les éléments pas encore apparus.
+    const targets = el.querySelectorAll(".pr-reveal:not(.is-in)");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       targets.forEach((t) => t.classList.add("is-in"));
       return;
@@ -36,7 +37,8 @@ export function Process() {
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          // Visible, ou déjà dépassé (page rechargée plus bas) : on l'affiche.
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             e.target.classList.add("is-in");
             io.unobserve(e.target);
           }
@@ -45,7 +47,7 @@ export function Process() {
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, []);
+  }, [language]);
 
   return (
     <section ref={root} className="pr section-anchor" id="methode" aria-labelledby="methode-title">
@@ -68,7 +70,7 @@ export function Process() {
             const [num, name] = step.label.split(" · ");
             return (
               <li
-                key={step.title}
+                key={i}
                 className={`pr-card pr-reveal tone-${TONES[i]}`}
                 style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
               >

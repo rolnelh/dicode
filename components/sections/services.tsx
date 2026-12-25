@@ -36,7 +36,8 @@ export function Services() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const targets = el.querySelectorAll(".sv-reveal");
+    // Quand la langue change, on surveille aussi les éléments pas encore apparus.
+    const targets = el.querySelectorAll(".sv-reveal:not(.is-in)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) {
       targets.forEach((t) => t.classList.add("is-in"));
@@ -45,7 +46,8 @@ export function Services() {
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (e.isIntersecting) {
+          // Visible, ou déjà dépassé (page rechargée plus bas) : on l'affiche.
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             e.target.classList.add("is-in");
             io.unobserve(e.target);
           }
@@ -54,7 +56,7 @@ export function Services() {
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, []);
+  }, [language]);
 
   return (
     <section id="services" ref={root} className="sv section-anchor" aria-labelledby="services-title">
@@ -71,7 +73,7 @@ export function Services() {
             const Icon = ICONS[i] ?? Code2;
             return (
             <li
-              key={service.title}
+              key={i}
               className="sv-card sv-reveal"
               style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
             >

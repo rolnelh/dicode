@@ -1,6 +1,6 @@
 "use client";
 // La barre de navigation : une "pilule" sombre avec le logo, les liens,
-// le choix de langue et le bouton de prise de rendez-vous.
+// le choix de langue et le bouton WhatsApp.
 // Les styles sont dans app/styles/header.css
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -8,6 +8,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
+import { BrandIcon } from "@/components/ui/brand-icon";
+import { site } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false); // menu mobile ouvert ou fermé
@@ -67,11 +69,12 @@ export function Header() {
               EN
             </button>
           </div>
-          <Link href="/contact" className="nav-cta">
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta">
+            <BrandIcon name="whatsapp" />
             {/* Libellé complet sur ordinateur, court sur tablette et mobile */}
-            <span className="nav-cta-long">{en ? "Let’s talk about your project" : "Parlons de votre projet"}</span>
-            <span className="nav-cta-short">{en ? "Let’s talk" : "Discutons"}</span>
-          </Link>
+            <span className="nav-cta-long">{en ? "Chat on WhatsApp" : "Discuter sur WhatsApp"}</span>
+            <span className="nav-cta-short">WhatsApp</span>
+          </a>
           <button
             type="button"
             className="nav-burger"
@@ -93,7 +96,9 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link href="/contact">{en ? "Let’s talk about your project ↗" : "Parlons de votre projet ↗"}</Link>
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            {en ? "Chat on WhatsApp ↗" : "Discuter sur WhatsApp ↗"}
+          </a>
         </nav>
       )}
     </header>

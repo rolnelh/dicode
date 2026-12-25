@@ -5,8 +5,8 @@
 // Les styles sont dans app/styles/hero.css
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
-import { Logo } from "@/components/ui/logo";
-import { BrandIcon } from "@/components/ui/brand-icon";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 
 // Les interfaces affichées côte à côte sous le titre, de gauche à droite.
@@ -25,28 +25,24 @@ export function Hero() {
     <section className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
-          {en ? "I help " : "J’aide les "}
-          <span className="hero-v3-icon" aria-hidden="true">
-            <Logo variant="mark" strokeWidth={14} />
-          </span>{" "}
-          <mark>{en ? "startups and entrepreneurs" : "startups et entrepreneurs"}</mark>{" "}
-          {en
-            ? "design, redesign and grow their digital products"
-            : "à concevoir, refondre et faire évoluer leurs produits numériques"}
+          {en ? "Websites designed for speed, clarity and " : "Des sites web pensés pour la rapidité, la clarté et la "}
+          <em>conversion.</em>
         </h1>
 
         <p className="hero-v3-subtitle">
           {en
-            ? "From the first mockup to the live product: clear interfaces your users understand, built on solid code that’s ready to grow."
-            : "De la première maquette au produit en ligne : des interfaces claires que vos utilisateurs comprennent, sur un code solide, prêt à évoluer."}
+            ? "From structure to launch, I handle everything: a website that’s simple to use, easy to trust and built to turn visitors into clients."
+            : "De la structure à la mise en ligne, je m’occupe de tout : un site simple à utiliser, qui inspire confiance et qui transforme vos visiteurs en clients."}
         </p>
 
-        {/* Le bouton du hero : WhatsApp en direct ("Parlons de votre projet" est déjà dans la nav) */}
+        {/* Deux boutons : réserver un appel (agenda) et voir les projets */}
         <div className="hero-v3-actions">
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="hero-v3-whatsapp">
-            <BrandIcon name="whatsapp" />
-            {en ? "Chat on WhatsApp" : "Discutons sur WhatsApp"}
+          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="hero-v3-book">
+            {en ? "Book a call" : "Réserver un appel"}
           </a>
+          <Link href="/#projets" className="hero-v3-projects">
+            {en ? "Recent projects" : "Projets récents"} <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

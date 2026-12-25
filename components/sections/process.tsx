@@ -6,7 +6,7 @@
 // Les textes sont dans lib/localized-content.ts (process).
 // Les styles sont dans app/styles/process.css
 import { useEffect, useRef } from "react";
-import { Sparkles, Lightbulb, PenTool, Rocket, type LucideIcon } from "lucide-react";
+import { Lightbulb, PenTool, Rocket, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { copy } from "@/lib/localized-content";
 
@@ -52,9 +52,6 @@ export function Process() {
       <div className="wrap">
         <div className="pr-head pr-reveal">
           <p className="pr-badge">
-            <b aria-hidden="true">
-              <Sparkles size={14} strokeWidth={1.8} />
-            </b>
             <span>{language === "en" ? "My process" : "Ma méthode"}</span>
           </p>
           <div>

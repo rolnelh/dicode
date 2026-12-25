@@ -5,7 +5,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { WhatsappOutline } from "@/components/ui/whatsapp-outline";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/lib/site";
@@ -69,7 +70,7 @@ export function Header() {
             </button>
           </div>
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta" aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}>
-            <MessageCircle size={17} strokeWidth={1.9} aria-hidden="true" />
+            <WhatsappOutline size={18} />
             {/* Libellé complet sur ordinateur, court sur tablette et mobile */}
             <span className="nav-cta-long">{en ? "Message me" : "Écrivez-moi"}</span>
             <span className="nav-cta-short">{en ? "Message" : "Écrire"}</span>
@@ -108,7 +109,7 @@ export function Header() {
         className="msg-widget"
         aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}
       >
-        <MessageCircle size={24} strokeWidth={1.9} aria-hidden="true" />
+        <WhatsappOutline size={25} />
       </a>
     </header>
   );

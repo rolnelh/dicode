@@ -157,7 +157,7 @@
   padding: 12px 22px;
   background: var(--ink);
   color: #fff;
-  border-radius: 14px;
+  border-radius: 99px; /* même arrondi que les boutons du header */
   font-weight: 500;
 }
 .ab-button svg {

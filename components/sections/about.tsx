@@ -10,7 +10,6 @@ import { ArrowUpRight, Check, Quote } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { BrandIcon, type BrandName } from "@/components/ui/brand-icon";
 import { site } from "@/lib/site";
-import { EbookButton } from "@/components/ebook-button";
 
 // Les langages et outils affichés avec leur icône (fichiers public/icons/<icon>.svg).
 const stack = [
@@ -138,8 +137,6 @@ export function About() {
               <Link href="/contact" className="ab-button">
                 {en ? "Let’s talk about your project" : "Parlons de votre projet"} <ArrowUpRight size={16} />
               </Link>
-              {/* Ouvre la fenêtre qui présente l'ebook */}
-              <EbookButton />
             </div>
           </div>
         </div>

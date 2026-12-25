@@ -100,6 +100,16 @@ export function Header() {
           </a>
         </nav>
       )}
+      {/* Sur mobile, le bouton message quitte le header et flotte en bas à droite */}
+      <a
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="msg-widget"
+        aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}
+      >
+        <MessageCircle size={24} strokeWidth={1.9} aria-hidden="true" />
+      </a>
     </header>
   );
 }

@@ -126,7 +126,7 @@ const englishServices = [
     accent: "websites",
     label: "Websites",
     text: "A tailor-made website to introduce your business, showcase what you offer and make it easy to get in touch.",
-    tags: "Business website · Landing page",
+    tags: "Business website · Landing page · Custom SaaS interfaces",
   },
   {
     title: "Redesign & user experience",

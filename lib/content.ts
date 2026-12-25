@@ -4,7 +4,7 @@ export const services = [
   {
     title: "Création de sites web",
     text: "Un site sur mesure pour présenter votre activité, mettre en valeur votre offre et faciliter la prise de contact.",
-    tags: "Site vitrine · Landing page",
+    tags: "Site vitrine · Landing page · Interfaces SaaS sur mesure",
     tone: "butter",
     accent: "sites web",
     label: "Sites web",

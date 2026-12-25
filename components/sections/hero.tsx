@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
 // Les interfaces affichées côte à côte sous le titre, de gauche à droite.
@@ -25,8 +26,14 @@ export function Hero() {
     <section className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
-          {en ? "Websites designed for speed, clarity and " : "Des sites web pensés pour la rapidité, la clarté et la "}
-          <em>conversion.</em>
+          {en ? "I help " : "J’aide les "}
+          <span className="hero-v3-icon" aria-hidden="true">
+            <Logo variant="mark" strokeWidth={14} />
+          </span>{" "}
+          <mark>{en ? "startups and entrepreneurs" : "startups et entrepreneurs"}</mark>{" "}
+          {en
+            ? "design, redesign and grow their digital products"
+            : "à concevoir, refondre et faire évoluer leurs produits numériques"}
         </h1>
 
         <p className="hero-v3-subtitle">

@@ -5,10 +5,9 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
-import { BrandIcon } from "@/components/ui/brand-icon";
 import { site } from "@/lib/site";
 
 export function Header() {
@@ -69,11 +68,11 @@ export function Header() {
               EN
             </button>
           </div>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta">
-            <BrandIcon name="whatsapp" />
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta" aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}>
+            <MessageCircle size={17} strokeWidth={1.9} aria-hidden="true" />
             {/* Libellé complet sur ordinateur, court sur tablette et mobile */}
-            <span className="nav-cta-long">{en ? "Chat on WhatsApp" : "Discuter sur WhatsApp"}</span>
-            <span className="nav-cta-short">WhatsApp</span>
+            <span className="nav-cta-long">{en ? "Message me" : "Écrivez-moi"}</span>
+            <span className="nav-cta-short">{en ? "Message" : "Écrire"}</span>
           </a>
           <button
             type="button"
@@ -97,7 +96,7 @@ export function Header() {
             </Link>
           ))}
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            {en ? "Chat on WhatsApp ↗" : "Discuter sur WhatsApp ↗"}
+            {en ? "Message me on WhatsApp ↗" : "Écrivez-moi sur WhatsApp ↗"}
           </a>
         </nav>
       )}

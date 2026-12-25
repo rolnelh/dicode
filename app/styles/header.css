@@ -103,20 +103,17 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  background: var(--ink);
-  color: #fff;
+  background: #f3f3f0;
+  color: var(--ink);
+  border: 1px solid var(--line);
   font-size: 0.85rem;
   font-weight: 500;
-  padding: 11px 26px;
+  padding: 10px 22px;
   border-radius: 99px;
-}
-.nav-cta .brand-icon {
-  width: 17px;
-  height: 17px;
-  filter: invert(1); /* icône en blanc sur le fond noir */
+  transition: background-color 0.2s ease;
 }
 .nav-cta:hover {
-  background: #2a2a33;
+  background: #e9e9e4;
 }
 
 .nav-cta-short {

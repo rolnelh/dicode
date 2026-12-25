@@ -25,13 +25,27 @@
   line-height: 1.22;
   text-wrap: balance;
 }
-/* Le dernier mot en italique, police à empattements */
-.hero-v3 h1 em {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  font-size: 1.1em;
+/* Le public visé, surligné en vert citron */
+.hero-v3 h1 mark {
+  color: var(--ink);
+  background: var(--lime);
+  padding: 0 0.14em;
+  border-radius: 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* L'icône du logo glissée dans le titre */
+.hero-v3-icon {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  vertical-align: -0.08em;
+  color: var(--ink);
+}
+.hero-v3-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .hero-v3-subtitle {
   max-width: 520px;

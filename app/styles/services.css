@@ -1,221 +1,252 @@
-/* ===== Section « Comment je travaille avec vous » (components/sections/services.tsx) ===== */
-/* Charte du logo : noir (--ink), blanc et vert citron (--lime). */
+/* Section « Services » : grille de cartes claires, 2 par ligne.
+   Badge numéroté dans une encoche en haut à droite de chaque carte. */
+.sv {
+  --sv-bg: var(--color-background, #fafaf7);
+  --sv-card: #f0f0ed;
+  background: var(--sv-bg);
+  padding: clamp(80px, 10vw, 130px) 0;
+}
 
-.wk {
-  padding: 90px 0;
+.sv em {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
-.wk-head {
-  max-width: 640px;
-  margin: 0 auto 48px;
-  text-align: center;
+
+.sv-head {
+  max-width: 720px;
+  margin-bottom: clamp(36px, 5vw, 56px);
 }
-.wk h2 {
-  font-size: clamp(1.9rem, 4vw, 2.8rem);
+.sv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: -0.04em;
-}
-.wk-head p {
-  margin-top: 12px;
   color: var(--muted);
 }
-
-/* --- 1. La piste : une pilule en dégradé blanc → citron --- */
-.wk-track {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  padding: 14px 0;
-  border-radius: 99px;
-  background: linear-gradient(90deg, #fafaf7 0%, #eef9b8 45%, var(--lime) 100%);
-  box-shadow: inset 0 0 0 1px rgba(20, 20, 25, 0.05);
+.sv-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(20, 20, 25, 0.25);
 }
-.wk-track span {
-  justify-self: center;
+.sv-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.sv-head h2 em {
+  font-size: 1.08em;
+}
+
+.sv-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sv-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(96px, 10vw, 136px) 1fr;
+  gap: clamp(18px, 2.2vw, 28px);
+  align-items: center;
+  padding: clamp(16px, 1.8vw, 22px);
+  padding-top: clamp(26px, 2.4vw, 30px);
+  border-radius: 22px;
+  background: var(--sv-card);
+  transition: background-color 0.3s ease;
+}
+.sv-card:hover {
+  background: #ebebe7;
+}
+
+/* Le badge, posé dans une encoche découpée dans le coin de la carte */
+.sv-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 8px 14px;
+  background: var(--sv-bg);
+  border-bottom-left-radius: 16px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.sv-badge b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+/* Petits arrondis inversés de chaque côté de l'encoche */
+.sv-badge::before,
+.sv-badge::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--sv-bg) 16px);
+}
+.sv-badge::before {
+  top: 0;
+  left: -16px;
+}
+.sv-badge::after {
+  bottom: -16px;
+  right: 0;
+}
+
+.sv-media {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 10px 24px -10px rgba(20, 20, 25, 0.25);
-}
-.wk-track span.last {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
   background: var(--ink);
   color: var(--lime);
 }
-
-/* --- 2. Les étapes, alignées sous les pastilles --- */
-.wk-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin: 34px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
+/* Léger quadrillage derrière l'icône */
+.sv-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
 }
-.wk-steps h3 {
-  font-size: 1.3rem;
+.sv-media svg {
+  position: relative;
+  width: 42%;
+  height: auto;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sv-card:hover .sv-media svg {
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+.sv-body h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.wk-label {
-  margin-top: 4px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
-  color: var(--muted);
+.sv-body h3 em {
+  font-size: 1.12em;
 }
-.wk-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.wk-tags li {
-  padding: 6px 14px;
-  background: #f1f1ee;
-  border-radius: 99px;
-  font-size: 0.8rem;
-}
-.wk-text {
-  max-width: 300px;
-  margin: 14px auto 0;
+.sv-body > p {
+  margin: 0 0 16px;
   font-size: 0.88rem;
+  line-height: 1.6;
   color: var(--muted);
 }
-
-/* --- 3. Les services --- */
-.wk-offer {
-  margin-top: 64px;
-  padding: 32px;
-  background: var(--ink);
-  color: #fff;
-  border-radius: 28px;
-}
-.wk-offer > h3 {
-  margin-bottom: 22px;
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-.wk-offer ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+.sv-tags {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
-}
-.wk-offer li {
-  display: flex;
-  gap: 14px;
-  padding: 20px;
-  background: #1f1f26;
-  border: 1px solid #2c2c35;
-  border-radius: 20px;
-}
-.wk-offer-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--lime);
-  color: var(--ink);
-}
-.wk-offer h4 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-.wk-offer p {
-  margin-top: 6px;
-  font-size: 0.85rem;
-  color: #b9b8c1;
-}
-.wk-offer-tags {
-  display: block;
-  margin-top: 10px;
-  font-size: 0.75rem;
-  color: var(--lime);
-}
-
-.wk-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 14px 28px;
-  margin-top: 30px;
-  font-size: 0.9rem;
+  gap: 6px;
 }
-.wk-footer > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.wk-footer svg {
+.sv-tags li {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 0.72rem;
   color: var(--ink);
 }
-.wk-footer > span svg {
-  padding: 2px;
-  background: var(--lime);
-  border-radius: 50%;
+
+.sv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 44px);
 }
-.wk-cta {
+.sv-foot p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+}
+.sv-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 22px;
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 99px;
   background: var(--ink);
   color: #fff;
-  border-radius: 14px;
+  font-size: 0.9rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease;
 }
-.wk-cta svg {
-  color: var(--lime);
-}
-.wk-cta:hover {
-  background: #2a2a33;
+.sv-cta:hover {
+  transform: translateY(-2px);
 }
 
-/* --- Tablette et mobile --- */
-@media (max-width: 900px) {
-  .wk-offer ul {
+/* Apparition au défilement */
+.sv-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    background-color 0.3s ease;
+}
+.sv-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .sv-grid {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 700px) {
-  .wk {
-    padding: 64px 0;
-  }
-  /* Sur mobile, la piste est masquée : chaque étape devient une carte */
-  .wk-track {
-    display: none;
-  }
-  .wk-steps {
+@media (max-width: 560px) {
+  .sv-card {
     grid-template-columns: 1fr;
-    gap: 22px;
-    text-align: left;
   }
-  .wk-steps > li {
-    padding: 20px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #fafaf7, #f3fbd0);
+  .sv-media {
+    width: 76px;
   }
-  .wk-tags {
-    justify-content: flex-start;
+  .sv-foot {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  .wk-text {
-    margin-left: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-  .wk-offer {
-    padding: 22px;
+  .sv-media svg {
+    transition: none;
   }
 }

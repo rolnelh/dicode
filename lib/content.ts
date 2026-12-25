@@ -6,18 +6,32 @@ export const services = [
     text: "Un site sur mesure pour présenter votre activité, mettre en valeur votre offre et faciliter la prise de contact.",
     tags: "Site vitrine · Landing page",
     tone: "butter",
+    accent: "sites web",
+    label: "Sites web",
   },
   {
     title: "Refonte & expérience utilisateur",
     text: "Une interface plus claire, une navigation simplifiée et un affichage soigné sur ordinateur comme sur mobile.",
     tags: "Design · Responsive",
     tone: "lavender",
+    accent: "Refonte",
+    label: "Refonte",
   },
   {
     title: "Reprise & finalisation",
     text: "Je reprends votre site ou votre interface SaaS pour corriger les bugs, intégrer vos API et préparer la mise en ligne.",
     tags: "Corrections · Intégration · Déploiement",
     tone: "ice",
+    accent: "finalisation",
+    label: "Reprise",
+  },
+  {
+    title: "Optimisation SEO & performance",
+    text: "Des pages bien structurées, rapides et lisibles par Google : balises, contenus, liens internes et vitesse de chargement pour être trouvé plus facilement.",
+    tags: "SEO technique · Core Web Vitals · Contenus",
+    tone: "mint",
+    accent: "SEO",
+    label: "SEO",
   },
 ];
 export type ProjectGalleryView = {

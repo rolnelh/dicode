@@ -20,7 +20,7 @@ export default function Home() {
       <Hero />
       <Projects />
       <Process />
-      <Services withSteps={false} />
+      <Services />
       <About />
       {/* Seuls les titres des articles partent dans le navigateur, pas leur texte complet. */}
       <ArticleList compact cards={articleCards()} />

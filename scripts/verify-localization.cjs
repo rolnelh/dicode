@@ -30,14 +30,14 @@ for(const p of projects) {
   for(const key of ['slug','name','url','image','imageWidth','imageHeight','kind']) assert.deepEqual(en[key],p[key]);
   for(const key of ['category','summary','description','imageAlt']) assert.notEqual(en[key],p[key]);
 }
-assert.equal(getLocalizedServices('en').length,3);
+assert.equal(getLocalizedServices('en').length,4);
 assert.deepEqual(getNeedOptions('en').map(x=>x.value),needs);
 assert.deepEqual(getBudgetOptions('en').map(x=>x.value),getBudgetOptions('fr').map(x=>x.value));
 function keys(obj,prefix='') { return Object.entries(obj).flatMap(([k,v])=>typeof v==='object' && v ? keys(v,prefix+k+'.') : [prefix+k]); }
 assert.deepEqual(keys(copy.fr),keys(copy.en));
 const {LanguageProvider} = load('@/components/language-provider');
 const subjects = [
- ['@/components/sections/services','Services',{},'Comment je travaille'],
+ ['@/components/sections/services','Services',{},'Des services pour'],
  ['@/components/sections/projects','Projects',{},'Projets récents'],
  ['@/components/contact/contact-content','ContactContent',{deliveryEnabled:false},'Préparer mon message'],
  ['@/components/projects/project-detail','ProjectDetail',{project:projects[0]},'Tous les projets'],

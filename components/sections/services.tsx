@@ -1,95 +1,107 @@
 "use client";
-// La section "Comment je travaille avec vous" : elle réunit le déroulé
-// d'un projet (les 3 étapes sur une piste en dégradé) et les services.
-// Les textes sont dans lib/localized-content.ts (services et process)
-// et lib/content.ts (services en français).
+// La section « Services » : un titre, puis une grille de cartes claires (2 par ligne).
+// Chaque carte a une icône à gauche, un titre dont un mot est en italique,
+// un texte, des étiquettes, et un petit badge numéroté logé dans une encoche en haut à droite.
+// Les cartes apparaissent une à une au défilement ; l'icône se soulève légèrement au survol.
+// Les textes sont dans lib/content.ts (FR) et lib/localized-content.ts (EN).
 // Les styles sont dans app/styles/services.css
 import Link from "next/link";
-import { Code2, Lightbulb, PenTool, Rocket, Wrench, Check, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, Code2, PenTool, Search, Wrench, type LucideIcon } from "lucide-react";
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
 
-// withSteps={false} : seulement les services (la maquette affiche les étapes autrement).
-export function Services({ withSteps = true }: { withSteps?: boolean } = {}) {
+// Une icône par service, dans l'ordre de lib/content.ts.
+const ICONS: LucideIcon[] = [Code2, PenTool, Wrench, Search];
+
+// Met en italique le mot « accent » à l'intérieur du titre.
+function Title({ title, accent }: { title: string; accent: string }) {
+  const at = title.indexOf(accent);
+  if (at < 0) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, at)}
+      <em>{accent}</em>
+      {title.slice(at + accent.length)}
+    </>
+  );
+}
+
+export function Services() {
   const { language } = useLanguage();
   const text = copy[language].services;
-  const steps = copy[language].process.steps;
   const services = getLocalizedServices(language);
-  const stepIcons = [Lightbulb, PenTool, Rocket]; // une icône par étape
-  const serviceIcons = [Code2, PenTool, Wrench]; // une icône par service
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const targets = el.querySelectorAll(".sv-reveal");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach((t) => t.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section id="services" className="wk section-anchor">
+    <section id="services" ref={root} className="sv section-anchor" aria-labelledby="services-title">
       <div className="wrap">
-        {withSteps && (
-          <>
-            <div className="wk-head">
-              <h2>
-                {text.title[0]} {text.title[1]}
-              </h2>
-              <p>
-                {text.intro[0]} {text.intro[1]}
-              </p>
-            </div>
-
-            {/* 1. La piste en dégradé, avec une pastille par étape */}
-            <div className="wk-track" aria-hidden="true">
-              {stepIcons.map((Icon, i) => (
-                <span key={i} className={i === stepIcons.length - 1 ? "last" : ""}>
-                  <Icon size={24} strokeWidth={1.7} />
-                </span>
-              ))}
-            </div>
-
-            {/* 2. Les étapes, chacune sous sa pastille */}
-            <ol className="wk-steps">
-              {steps.map((step) => (
-                <li key={step.title}>
-                  <h3>{step.title}</h3>
-                  <p className="wk-label">{step.label}</p>
-                  <ul className="wk-tags">
-                    {step.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <p className="wk-text">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-
-        {/* 3. Les services */}
-        <div className="wk-offer">
-          <h3>{text.offerTitle}</h3>
-          <ul>
-            {services.map((service, i) => {
-              const Icon = serviceIcons[i];
-              return (
-                <li key={service.title}>
-                  <span className="wk-offer-icon">
-                    <Icon size={20} strokeWidth={1.7} />
-                  </span>
-                  <div>
-                    <h4>{service.title}</h4>
-                    <p>{service.text}</p>
-                    <span className="wk-offer-tags">{service.tags}</span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="sv-head sv-reveal">
+          <p className="sv-eyebrow">{text.eyebrow}</p>
+          <h2 id="services-title">
+            {text.title[0]} <em>{text.title[1]}</em>
+          </h2>
         </div>
 
-        <div className="wk-footer">
-          <span>
-            <Check size={16} /> {text.scope}
-          </span>
-          <span>
-            <Check size={16} /> {text.communication}
-          </span>
-          <Link href="/contact" className="wk-cta">
-            {text.contact.replace(" ↗", "")} <ArrowUpRight size={16} />
+        <ul className="sv-grid">
+          {services.map((service, i) => {
+            const Icon = ICONS[i] ?? Code2;
+            return (
+            <li
+              key={service.title}
+              className="sv-card sv-reveal"
+              style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+            >
+              <span className="sv-badge">
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                {service.label}
+              </span>
+              <div className="sv-media" aria-hidden="true">
+                <Icon size={40} strokeWidth={1.6} />
+              </div>
+              <div className="sv-body">
+                <h3>
+                  <Title title={service.title} accent={service.accent} />
+                </h3>
+                <p>{service.text}</p>
+                <ul className="sv-tags" aria-label={language === "en" ? "Includes" : "Comprend"}>
+                  {service.tags.split(" · ").map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+            );
+          })}
+        </ul>
+
+        <div className="sv-foot sv-reveal">
+          <p>{text.intro}</p>
+          <Link href="/contact" className="sv-cta">
+            {text.contact.replace(" ↗", "")} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

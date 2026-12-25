@@ -123,18 +123,31 @@ export function getLocalizedProject(
 const englishServices = [
   {
     title: "Custom websites",
+    accent: "websites",
+    label: "Websites",
     text: "A tailor-made website to introduce your business, showcase what you offer and make it easy to get in touch.",
     tags: "Business website · Landing page",
   },
   {
     title: "Redesign & user experience",
+    accent: "Redesign",
+    label: "Redesign",
     text: "A clearer interface, simpler navigation and a polished experience on desktop and mobile.",
     tags: "Design · Responsive",
   },
   {
     title: "Rescue & completion",
+    accent: "completion",
+    label: "Rescue",
     text: "I pick up your website or SaaS interface to fix bugs, integrate your APIs and get it ready to launch.",
     tags: "Bug fixes · Integration · Deployment",
+  },
+  {
+    title: "SEO & performance optimisation",
+    accent: "SEO",
+    label: "SEO",
+    text: "Well-structured, fast pages that Google can read: tags, content, internal links and loading speed so people can find you more easily.",
+    tags: "Technical SEO · Core Web Vitals · Content",
   },
 ];
 export function getLocalizedServices(language: Language) {
@@ -181,13 +194,10 @@ export function getBudgetOptions(language: Language) {
 export const copy = {
   fr: {
     services: {
-      eyebrow: "MES SERVICES",
-      title: ["Comment je travaille", "avec vous."],
-      intro: [
-        "Trois étapes claires, des échanges à chaque moment clé,",
-        "et un accompagnement adapté à votre point de départ.",
-      ],
-      offerTitle: "Ce que je peux faire pour vous",
+      eyebrow: "Mes services",
+      title: ["Des services pour", "faire grandir votre projet"],
+      intro:
+        "Un site à créer, à repenser, à terminer ou à rendre plus visible : je vous accompagne de la maquette jusqu’à la mise en ligne.",
       scope: "Un périmètre défini ensemble",
       communication: "Des échanges à chaque étape",
       contact: "Parlons de votre projet ↗",
@@ -305,13 +315,10 @@ export const copy = {
   },
   en: {
     services: {
-      eyebrow: "MY SERVICES",
-      title: ["How I work", "with you."],
-      intro: [
-        "Three clear steps, a conversation at every key moment,",
-        "and support that meets you where you are.",
-      ],
-      offerTitle: "What I can do for you",
+      eyebrow: "My services",
+      title: ["Services to", "grow your project"],
+      intro:
+        "A website to build, rethink, finish or make easier to find: I’ll take you from the first mockup all the way to launch.",
       scope: "A scope we define together",
       communication: "A conversation at every step",
       contact: "Let’s talk about your project ↗",

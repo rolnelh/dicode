@@ -75,8 +75,8 @@ export function About() {
       <div className="wrap">
         <div className="ab-head">
           <h2>
-            {en ? "Building your product, " : "Développer votre produit, "}
-            <span>{en ? "understanding your business." : "comprendre votre activité."}</span>
+            {en ? "A web developer who listens, " : "Un développeur web à l’écoute, "}
+            <span>{en ? "for a website that feels like you." : "pour un site qui vous ressemble."}</span>
           </h2>
         </div>
 

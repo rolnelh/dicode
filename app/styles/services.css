@@ -57,7 +57,7 @@
 .sv-card {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(120px, 13vw, 170px) 1fr;
+  grid-template-columns: clamp(96px, 10vw, 136px) 1fr;
   gap: clamp(18px, 2.2vw, 28px);
   align-items: center;
   padding: clamp(16px, 1.8vw, 22px);
@@ -118,17 +118,33 @@
 
 .sv-media {
   position: relative;
-  aspect-ratio: 1 / 1.08;
-  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 16px;
   overflow: hidden;
-  background: #e2e2dd;
+  background: var(--ink);
+  color: var(--lime);
 }
-.sv-media img {
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* Léger quadrillage derrière l'icône */
+.sv-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
 }
-.sv-card:hover .sv-media img {
-  transform: scale(1.06);
+.sv-media svg {
+  position: relative;
+  width: 42%;
+  height: auto;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sv-card:hover .sv-media svg {
+  transform: translateY(-4px) rotate(-6deg);
 }
 
 .sv-body h3 {
@@ -217,7 +233,7 @@
     grid-template-columns: 1fr;
   }
   .sv-media {
-    aspect-ratio: 16 / 10;
+    width: 76px;
   }
   .sv-foot {
     flex-direction: column;
@@ -230,7 +246,7 @@
     transform: none;
     transition: none;
   }
-  .sv-media img {
+  .sv-media svg {
     transition: none;
   }
 }

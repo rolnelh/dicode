@@ -1,16 +1,18 @@
 "use client";
 // La section « Services » : un titre, puis une grille de cartes claires (2 par ligne).
-// Chaque carte a une image à gauche, un titre dont un mot est en italique,
+// Chaque carte a une icône à gauche, un titre dont un mot est en italique,
 // un texte, des étiquettes, et un petit badge numéroté logé dans une encoche en haut à droite.
-// Les cartes apparaissent une à une au défilement ; l'image zoome légèrement au survol.
+// Les cartes apparaissent une à une au défilement ; l'icône se soulève légèrement au survol.
 // Les textes sont dans lib/content.ts (FR) et lib/localized-content.ts (EN).
 // Les styles sont dans app/styles/services.css
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Code2, PenTool, Search, Wrench, type LucideIcon } from "lucide-react";
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
+
+// Une icône par service, dans l'ordre de lib/content.ts.
+const ICONS: LucideIcon[] = [Code2, PenTool, Wrench, Search];
 
 // Met en italique le mot « accent » à l'intérieur du titre.
 function Title({ title, accent }: { title: string; accent: string }) {
@@ -65,7 +67,9 @@ export function Services() {
         </div>
 
         <ul className="sv-grid">
-          {services.map((service, i) => (
+          {services.map((service, i) => {
+            const Icon = ICONS[i] ?? Code2;
+            return (
             <li
               key={service.title}
               className="sv-card sv-reveal"
@@ -75,8 +79,8 @@ export function Services() {
                 <b>{String(i + 1).padStart(2, "0")}</b>
                 {service.label}
               </span>
-              <div className="sv-media">
-                <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 40vw, 180px" />
+              <div className="sv-media" aria-hidden="true">
+                <Icon size={40} strokeWidth={1.6} />
               </div>
               <div className="sv-body">
                 <h3>
@@ -90,7 +94,8 @@ export function Services() {
                 </ul>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <div className="sv-foot sv-reveal">

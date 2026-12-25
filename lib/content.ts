@@ -8,8 +8,6 @@ export const services = [
     tone: "butter",
     accent: "sites web",
     label: "Sites web",
-    image: "/images/baobab-accueil.webp",
-    imageAlt: "Page d’accueil du site Baobab sur ordinateur",
   },
   {
     title: "Refonte & expérience utilisateur",
@@ -18,8 +16,6 @@ export const services = [
     tone: "lavender",
     accent: "Refonte",
     label: "Refonte",
-    image: "/images/gozem-after-hero.jpg",
-    imageAlt: "Refonte de la page d’accueil Gozem",
   },
   {
     title: "Reprise & finalisation",
@@ -28,8 +24,6 @@ export const services = [
     tone: "ice",
     accent: "finalisation",
     label: "Reprise",
-    image: "/images/rynva-dashboard.png",
-    imageAlt: "Tableau de bord d’une interface SaaS",
   },
   {
     title: "Optimisation SEO & performance",
@@ -38,8 +32,6 @@ export const services = [
     tone: "mint",
     accent: "SEO",
     label: "SEO",
-    image: "/images/dicode-macbook-presentation.png",
-    imageAlt: "Portfolio Dicode présenté sur un ordinateur portable",
   },
 ];
 export type ProjectGalleryView = {

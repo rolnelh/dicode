@@ -50,9 +50,6 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
-          <a href={site.ebook} target="_blank" rel="noopener noreferrer">
-            {en ? "The ebook" : "L’ebook"}
-          </a>
         </nav>
         <div className="ft-socials">
           {socials.map((s) => (

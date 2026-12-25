@@ -41,7 +41,7 @@ const showcase: Record<
 // L'ordre d'affichage sur l'accueil (les projets non listés suivent).
 const homeOrder = ["baobab", "mefolio", "lexpo", "gozem", "fiacre-studio", "baobab-app"];
 // Les projets qui ne s'affichent pas sur l'accueil.
-const hidden = ["dicode-portfolio"];
+const hidden = ["dicode-portfolio", "quebec-signature"];
 const rank = (slug: string) => {
   const i = homeOrder.indexOf(slug);
   return i === -1 ? homeOrder.length : i;

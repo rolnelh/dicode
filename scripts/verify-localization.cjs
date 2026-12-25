@@ -38,7 +38,7 @@ assert.deepEqual(keys(copy.fr),keys(copy.en));
 const {LanguageProvider} = load('@/components/language-provider');
 const subjects = [
  ['@/components/sections/services','Services',{},'Des services pour'],
- ['@/components/sections/projects','Projects',{},'Projets récents'],
+ ['@/components/sections/projects','Projects',{},'Encore curieux'],
  ['@/components/contact/contact-content','ContactContent',{deliveryEnabled:false},'Préparer mon message'],
  ['@/components/projects/project-detail','ProjectDetail',{project:projects[0]},'Tous les projets'],
  ['@/app/not-found','default',{},'Cette page n’existe pas.'],

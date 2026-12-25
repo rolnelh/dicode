@@ -1,211 +1,236 @@
-/* ===== Section « Services » (components/sections/services.tsx) ===== */
-/* Fond sombre, sculpture d'anneaux chromés en fond, cartes translucides. */
-
-.sx {
-  --sx-bg: #0f0f11;
-  --fade: 0;
-  position: relative;
-  padding-bottom: 120px;
-  background: var(--sx-bg);
-  color: #f4f4f2;
-  isolation: isolate;
-  overflow: clip; /* la sculpture ne déborde pas sur la section suivante (et sticky reste actif) */
+/* Section « Services » : grille de cartes claires, 2 par ligne.
+   Badge numéroté dans une encoche en haut à droite de chaque carte. */
+.sv {
+  --sv-bg: var(--color-background, #fafaf7);
+  --sv-card: #f0f0ed;
+  background: var(--sv-bg);
+  padding: clamp(80px, 10vw, 130px) 0;
 }
 
-/* --- La sculpture : collée en fond pendant toute la section --- */
-.sx-stage {
-  position: sticky;
-  top: 0;
-  z-index: -1;
-  height: 100vh;
-  margin-bottom: -100vh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  pointer-events: none;
-}
-.sx-orb {
-  width: min(62vh, 78vw);
-  aspect-ratio: 1;
-  perspective: 1400px;
-  /* Elle se fond un peu quand les services passent devant. */
-  opacity: calc(1 - var(--fade) * 0.45);
-}
-.sx-orb-spin {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  animation: sx-spin 26s linear infinite;
-}
-/* Chaque anneau : un disque dégradé « métal », évidé au centre par un masque. */
-.sx-orb-spin span {
-  position: absolute;
-  inset: calc(var(--i) * 3%);
-  border-radius: 50%;
-  background: conic-gradient(from calc(var(--i) * 40deg), #fff, #6d6d74 18%, #f2f2f2 34%, #3a3a40 52%, #e9e9e9 70%, #55555b 86%, #fff);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8.5px));
-  transform: rotateY(calc(var(--i) * 38deg)) rotateX(calc(var(--i) * 24deg + 10deg));
-  opacity: 0.9;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18));
-}
-@keyframes sx-spin {
-  from {
-    transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(18deg) rotateY(360deg) rotateZ(120deg);
-  }
+.sv em {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
-/* --- Le titre, centré sur le premier écran --- */
-.sx-intro {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  opacity: calc(1 - var(--fade));
-  transform: translateY(calc(var(--fade) * -40px));
+.sv-head {
+  max-width: 720px;
+  margin-bottom: clamp(36px, 5vw, 56px);
 }
-.sx-eyebrow {
-  margin: 0 0 18px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9a9aa2;
-}
-.sx h2 {
-  margin: 0;
-  font-size: clamp(2.4rem, 6.4vw, 5.4rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  text-shadow: 0 4px 40px rgba(15, 15, 17, 0.9);
-}
-
-/* --- Les services : cartes translucides qui passent devant la sculpture --- */
-.sx-list {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sx-list > li {
-  display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 24px;
-  align-items: center;
-  padding: 30px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
-  background: rgba(30, 30, 34, 0.55);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  transition: background 0.4s ease, border-color 0.4s ease;
-}
-.sx-list > li:hover {
-  background: rgba(40, 40, 46, 0.7);
-  border-color: rgba(213, 248, 44, 0.35);
-}
-.sx-num {
-  font-size: 0.8rem;
-  color: #77777f;
-  font-variant-numeric: tabular-nums;
-}
-.sx h3 {
-  margin: 0;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.sx-tags {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.78rem;
-  color: var(--lime);
-  opacity: 0.85;
-}
-.sx-list p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #b4b4bb;
-}
-
-.sx-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
-  margin-top: 48px;
-}
-.sx-foot p {
-  max-width: 520px;
-  margin: 0;
-  color: #b4b4bb;
-}
-.sx-cta {
+.sv-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 22px;
-  border-radius: 99px;
-  background: #fff;
-  color: var(--ink);
+  margin: 0 0 14px;
+  font-size: 0.85rem;
   font-weight: 500;
-  transition: background 0.3s ease;
+  color: var(--muted);
 }
-.sx-cta:hover {
+.sv-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: var(--lime);
+  box-shadow: 0 0 0 1px rgba(20, 20, 25, 0.25);
 }
-.sx-cta:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 3px;
+.sv-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.sv-head h2 em {
+  font-size: 1.08em;
 }
 
-/* --- L'apparition sobre : un léger glissé vers le haut, avec un fondu --- */
-.sx-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+.sv-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
-.sx-reveal.is-in {
+
+.sv-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(120px, 13vw, 170px) 1fr;
+  gap: clamp(18px, 2.2vw, 28px);
+  align-items: center;
+  padding: clamp(16px, 1.8vw, 22px);
+  padding-top: clamp(26px, 2.4vw, 30px);
+  border-radius: 22px;
+  background: var(--sv-card);
+  transition: background-color 0.3s ease;
+}
+.sv-card:hover {
+  background: #ebebe7;
+}
+
+/* Le badge, posé dans une encoche découpée dans le coin de la carte */
+.sv-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 8px 14px;
+  background: var(--sv-bg);
+  border-bottom-left-radius: 16px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.sv-badge b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+/* Petits arrondis inversés de chaque côté de l'encoche */
+.sv-badge::before,
+.sv-badge::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 0 100%, transparent 15.5px, var(--sv-bg) 16px);
+}
+.sv-badge::before {
+  top: 0;
+  left: -16px;
+}
+.sv-badge::after {
+  bottom: -16px;
+  right: 0;
+}
+
+.sv-media {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e2dd;
+}
+.sv-media img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sv-card:hover .sv-media img {
+  transform: scale(1.06);
+}
+
+.sv-body h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.sv-body h3 em {
+  font-size: 1.12em;
+}
+.sv-body > p {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sv-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sv-tags li {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.sv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.sv-foot p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+}
+.sv-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+.sv-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Apparition au défilement */
+.sv-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease var(--d, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    background-color 0.3s ease;
+}
+.sv-reveal.is-in {
   opacity: 1;
   transform: none;
 }
-.sx-intro .sx-reveal:nth-child(2) {
-  transition-delay: 0.12s;
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .sx-orb-spin {
-    animation: none;
+@media (max-width: 960px) {
+  .sv-grid {
+    grid-template-columns: 1fr;
   }
-  .sx-reveal {
+}
+@media (max-width: 560px) {
+  .sv-card {
+    grid-template-columns: 1fr;
+  }
+  .sv-media {
+    aspect-ratio: 16 / 10;
+  }
+  .sv-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-}
-
-/* --- Tablette et mobile --- */
-@media (max-width: 860px) {
-  .sx-list > li {
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: 10px 14px;
-    padding: 24px 20px;
-  }
-  .sx-list p {
-    grid-column: 2;
-  }
-  .sx-intro {
-    min-height: 80vh;
+  .sv-media img {
+    transition: none;
   }
 }

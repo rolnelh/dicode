@@ -1,18 +1,29 @@
 "use client";
-// La section « Services », sur fond sombre :
-// 1. un grand titre centré, devant une sculpture d'anneaux chromés qui tourne en 3D ;
-// 2. au défilement, la sculpture reste en fond (sticky) et le titre s'efface ;
-// 3. les services passent par-dessus, en cartes translucides et floutées
-//    (numéro, titre, texte à droite), qui apparaissent une à une.
-// Les textes sont dans lib/localized-content.ts et lib/content.ts.
+// La section « Services » : un titre, puis une grille de cartes claires (2 par ligne).
+// Chaque carte a une image à gauche, un titre dont un mot est en italique,
+// un texte, des étiquettes, et un petit badge numéroté logé dans une encoche en haut à droite.
+// Les cartes apparaissent une à une au défilement ; l'image zoome légèrement au survol.
+// Les textes sont dans lib/content.ts (FR) et lib/localized-content.ts (EN).
 // Les styles sont dans app/styles/services.css
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
 
-const RINGS = 5; // nombre d'anneaux de la sculpture
+// Met en italique le mot « accent » à l'intérieur du titre.
+function Title({ title, accent }: { title: string; accent: string }) {
+  const at = title.indexOf(accent);
+  if (at < 0) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, at)}
+      <em>{accent}</em>
+      {title.slice(at + accent.length)}
+    </>
+  );
+}
 
 export function Services() {
   const { language } = useLanguage();
@@ -23,83 +34,68 @@ export function Services() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
+    const targets = el.querySelectorAll(".sv-reveal");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Les éléments marqués .sx-reveal apparaissent quand ils entrent à l'écran.
-    const targets = el.querySelectorAll(".sx-reveal");
     if (reduce || !("IntersectionObserver" in window)) {
       targets.forEach((t) => t.classList.add("is-in"));
-    } else {
-      const io = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("is-in");
-              io.unobserve(e.target);
-            }
-          }),
-        { rootMargin: "0px 0px -12% 0px" },
-      );
-      targets.forEach((t) => io.observe(t));
-      // Le titre s'efface à mesure qu'on descend dans la section (--fade, de 0 à 1).
-      let frame = 0;
-      const update = () => {
-        frame = 0;
-        const top = el.getBoundingClientRect().top;
-        const fade = Math.min(Math.max(-top / (window.innerHeight * 0.6), 0), 1);
-        el.style.setProperty("--fade", fade.toFixed(3));
-      };
-      const onScroll = () => {
-        if (!frame) frame = requestAnimationFrame(update);
-      };
-      update();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => {
-        io.disconnect();
-        cancelAnimationFrame(frame);
-        window.removeEventListener("scroll", onScroll);
-      };
+      return;
     }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
   }, []);
 
   return (
-    <section id="services" ref={root} className="sx section-anchor" aria-labelledby="services-title">
-      {/* La sculpture, collée en fond pendant toute la section */}
-      <div className="sx-stage" aria-hidden="true">
-        <div className="sx-orb">
-          <div className="sx-orb-spin">
-            {Array.from({ length: RINGS }, (_, i) => (
-              <span key={i} style={{ "--i": i } as React.CSSProperties} />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="sx-intro wrap">
-        <p className="sx-eyebrow sx-reveal">{text.eyebrow}</p>
-        <h2 id="services-title" className="sx-reveal">
-          {text.title[0]} <br />
-          {text.title[1]}
-        </h2>
-      </div>
-
+    <section id="services" ref={root} className="sv section-anchor" aria-labelledby="services-title">
       <div className="wrap">
-        <ul className="sx-list">
+        <div className="sv-head sv-reveal">
+          <p className="sv-eyebrow">{text.eyebrow}</p>
+          <h2 id="services-title">
+            {text.title[0]} <em>{text.title[1]}</em>
+          </h2>
+        </div>
+
+        <ul className="sv-grid">
           {services.map((service, i) => (
-            <li key={service.title} className="sx-reveal">
-              <span className="sx-num">{String(i + 1).padStart(2, "0")}</span>
-              <div className="sx-name">
-                <h3>{service.title}</h3>
-                <span className="sx-tags">{service.tags}</span>
+            <li
+              key={service.title}
+              className="sv-card sv-reveal"
+              style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+            >
+              <span className="sv-badge">
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                {service.label}
+              </span>
+              <div className="sv-media">
+                <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 40vw, 180px" />
               </div>
-              <p>{service.text}</p>
+              <div className="sv-body">
+                <h3>
+                  <Title title={service.title} accent={service.accent} />
+                </h3>
+                <p>{service.text}</p>
+                <ul className="sv-tags" aria-label={language === "en" ? "Includes" : "Comprend"}>
+                  {service.tags.split(" · ").map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ul>
 
-        <div className="sx-foot sx-reveal">
+        <div className="sv-foot sv-reveal">
           <p>{text.intro}</p>
-          <Link href="/contact" className="sx-cta">
+          <Link href="/contact" className="sv-cta">
             {text.contact.replace(" ↗", "")} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>

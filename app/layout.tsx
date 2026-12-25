@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { socialImage } from "@/lib/social-image";
 import { Analytics } from "@vercel/analytics/next";
-import { Poppins, Caveat } from "next/font/google";
+import { Poppins, Caveat, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { site } from "@/lib/site";
@@ -29,6 +29,14 @@ const hand = Caveat({
   subsets: ["latin"],
   weight: "500",
   variable: "--font-hand",
+  display: "swap",
+});
+// Police à empattements, en italique, pour le mot mis en avant des titres de services.
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
   display: "swap",
 });
 // Texte affiché sous l'image quand le lien est partagé (WhatsApp, LinkedIn, X…).
@@ -77,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${sans.variable} ${hand.variable}`}>
+    <html lang="fr" className={`${sans.variable} ${hand.variable} ${serif.variable}`}>
       <body>
         <LanguageProvider>
           <SkipLink />

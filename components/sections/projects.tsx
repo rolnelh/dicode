@@ -8,16 +8,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ProjectMockup } from "@/components/projects/project-mockup";
 import { hiddenProjects, projects, type Project } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { useLanguage } from "@/components/language-provider";
 import { getLocalizedProject } from "@/lib/localized-content";
-
-// Utilisé par la page de détail d'un projet (app/projets/[slug]).
-export function ProjectImage({ project }: { project: Project }) {
-  return <ProjectMockup project={project} />;
-}
 
 // Les visuels des cartes : de préférence un mockup complet (écran, tablette…)
 // pour que le projet reste lisible en entier. "position" recadre si besoin,

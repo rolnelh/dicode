@@ -69,7 +69,7 @@ export function Hero() {
               alt={en ? `${shot.name} interface` : `Interface ${shot.name}`}
               width={shot.width}
               height={shot.height}
-              sizes="(max-width: 700px) 92vw, 26vw"
+              sizes="(max-width: 600px) 82vw, 26vw"
               priority={i < 2} /* la 1re image est l’élément principal (LCP) : chargée en priorité */
             />
           </li>

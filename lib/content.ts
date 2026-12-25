@@ -115,7 +115,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "dicode-portfolio",
-    cover: "/images/dicode-macbook-presentation.png",
+    cover: "/images/dicode-macbook-presentation.webp",
     name: "Dicode — Portfolio",
     category: "Portfolio personnel · Desktop & mobile",
     summary:
@@ -139,7 +139,7 @@ export const projects: readonly Project[] = [
       "Un espace central pour retrouver ses outils et ses projets créatifs.",
     description:
       "Le dashboard Rynva réunit l’accès aux outils image, vidéo, photo, design, audio et chat autour d’une recherche centrale. La présentation met en avant la hiérarchie du tableau de bord, les raccourcis et la continuité entre les projets récents.",
-    image: "/images/rynva-dashboard-full.png",
+    image: "/images/rynva-dashboard-full.webp",
     imageAlt:
       "Capture complète fournie du dashboard Rynva : menu déployé, outils créatifs et projets récents",
     imageWidth: 1920,
@@ -157,7 +157,7 @@ export const projects: readonly Project[] = [
     summary: "Mettre les projets et le talent des créatifs au premier plan.",
     description:
       "Une plateforme qui présente les portfolios, les projets et les opportunités pour les créatifs. Une interface claire, une hiérarchie lisible et un parcours adapté aux petits écrans.",
-    image: "/images/mefolio-dashboard.png",
+    image: "/images/mefolio-dashboard.webp",
     imageAlt:
       "Dashboard MeFolio : profil créatif, statistiques et liste des projets",
     imageWidth: 1366,
@@ -174,7 +174,7 @@ export const projects: readonly Project[] = [
       "Repenser un site de déménagement pour clarifier l’offre et la prise de contact.",
     description:
       "À partir du site Déménagement Québec Signature, j’ai repensé la hiérarchie de la page d’accueil, la navigation et la présentation des services.",
-    image: "/images/quebec-signature-hero.png",
+    image: "/images/quebec-signature-hero.webp",
     imageAlt:
       "Proposition de refonte Déménagement Québec Signature : hero bleu et jaune avec illustrations de déménagement",
     imageWidth: 1513,
@@ -185,7 +185,7 @@ export const projects: readonly Project[] = [
     note: "Proposition de refonte présentée à partir des visuels fournis. Aucune commande client ni mise en production n’est revendiquée ; les équipements illustrés restent à confirmer.",
     gallery: [
       {
-        image: "/images/quebec-signature-equipment.png",
+        image: "/images/quebec-signature-equipment.webp",
         imageAlt:
           "Section de présentation des équipements et véhicules, visuels d’illustration",
         imageAltEn: "Equipment and vehicle section of the redesign proposal",
@@ -195,7 +195,7 @@ export const projects: readonly Project[] = [
         imageHeight: 1024,
       },
       {
-        image: "/images/quebec-signature-footer.png",
+        image: "/images/quebec-signature-footer.webp",
         imageAlt:
           "Pied de page de la proposition Déménagement Québec Signature",
         imageAltEn: "Footer of the Déménagement Québec Signature redesign proposal",
@@ -240,7 +240,7 @@ export const projects: readonly Project[] = [
       "Une refonte de l’accueil Gozem centrée sur les usages, les services et les parcours proposés.",
     description:
       "Cette étude met en regard le site officiel Gozem Bénin et ma refonte disponible sur GitHub Pages. Les captures présentent la hiérarchie de l’accueil, les services et les choix de navigation de chaque version.",
-    image: "/images/gozem-sections-mosaic.png",
+    image: "/images/gozem-sections-mosaic.webp",
     imageAlt: "Mockup de présentation Gozem : accueil, services, pays, support et actualités",
     imageWidth: 1448,
     imageHeight: 1086,
@@ -341,7 +341,7 @@ export const projects: readonly Project[] = [
     "category": "Application mobile · Prototype en cours",
     "summary": "Explorer la création et la planification de contenus dans un prototype mobile.",
     "description": "Post explore la création et la planification de contenus pour les réseaux sociaux dans une interface mobile. Le prototype réunit un splashscreen, un onboarding en trois étapes et un accueil de démonstration. Les maquettes de création, de calendrier et de landing page prolongent cette direction visuelle.",
-    "image": "/images/post/onboarding.png",
+    "image": "/images/post/onboarding.webp",
     "imageAlt": "Maquette de présentation Post : trois écrans d’onboarding pour créer, planifier et diffuser des contenus",
     "imageWidth": 1536,
     "imageHeight": 1024,
@@ -356,7 +356,7 @@ export const projects: readonly Project[] = [
     "note": "Prototype mobile en cours. Les visuels sont des maquettes ; la création, le calendrier et la publication sur les réseaux ne sont pas encore fonctionnels.",
     "gallery": [
       {
-        "image": "/images/post/splash.png",
+        "image": "/images/post/splash.webp",
         "imageWidth": 1024,
         "imageHeight": 1536,
         "title": "Une entrée centrée sur la marque",
@@ -367,7 +367,7 @@ export const projects: readonly Project[] = [
         "captionEn": "Splash-screen mockup: blue logo, pencil and light lilac background."
       },
       {
-        "image": "/images/post/creation-calendrier.png",
+        "image": "/images/post/creation-calendrier.webp",
         "imageWidth": 1536,
         "imageHeight": 1024,
         "title": "Créer et planifier : la direction envisagée",
@@ -378,7 +378,7 @@ export const projects: readonly Project[] = [
         "captionEn": "Creation and calendar: static mockups with demonstration data."
       },
       {
-        "image": "/images/post/landing-maquette.png",
+        "image": "/images/post/landing-maquette.webp",
         "imageWidth": 941,
         "imageHeight": 1672,
         "title": "Présenter le concept sur le web",
@@ -398,3 +398,7 @@ export const needs = [
   "Reprise & finalisation",
   "Autre projet",
 ];
+
+// Projets retirés de l'accueil : ils gardent leur page, mais Google ne les indexe plus
+// (noindex dans app/projets/[slug]/page.tsx, absents du sitemap).
+export const hiddenProjects = ["dicode-portfolio", "quebec-signature"];

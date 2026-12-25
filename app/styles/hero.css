@@ -25,6 +25,30 @@
   line-height: 1.22;
   text-wrap: balance;
 }
+/* La petite ligne au-dessus du titre : métier + ville */
+.hero-v3-eyebrow {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 22px;
+  padding: 7px 14px;
+  border: 1px solid rgba(20, 20, 25, 0.1);
+  border-radius: 99px;
+  background: #f7f7f4;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: #4a4a52;
+}
+.hero-v3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ccc00;
+  box-shadow: 0 0 0 3px rgba(213, 248, 44, 0.45);
+}
 /* Le public visé, surligné en vert citron */
 .hero-v3 h1 mark {
   color: var(--ink);

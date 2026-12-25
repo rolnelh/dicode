@@ -17,6 +17,7 @@ import "./styles/project-detail.css";
 import "./styles/footer.css";
 import "./styles/about.css";
 import "./styles/articles.css";
+import "./styles/service-page.css";
 import { LanguageProvider } from "@/components/language-provider";
 import { SkipLink } from "@/components/skip-link";
 const sans = Poppins({

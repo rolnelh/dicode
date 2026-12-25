@@ -20,6 +20,9 @@ const ICONS = [
   "/images/services/seo.png",
 ];
 
+// La page détaillée de chaque service, quand elle existe (lib/service-pages.ts).
+const PAGES: (string | null)[] = ["/services/creation-site-web-cotonou", null, null, null];
+
 // Met en italique le mot « accent » à l'intérieur du titre.
 function Title({ title, accent }: { title: string; accent: string }) {
   const at = title.indexOf(accent);
@@ -99,6 +102,11 @@ export function Services() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
+                {PAGES[i] && (
+                  <Link href={PAGES[i]} className="sv-more">
+                    {language === "en" ? "Learn more" : "En savoir plus"} <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </li>
             );

@@ -4,9 +4,9 @@ for(const a of articles){assert.ok(a.fr.title&&a.en.title&&a.fr.title!==a.en.tit
 console.log('PASS: 3 bilingual articles, heading hierarchy, anchors, metadata, Article JSON-LD, source URLs and sitemap.');
 
 for (const [slug, file] of [
- ['checklist-qa-avant-mise-en-ligne', 'article-qa.png'],
- ['vibengo-tests-qa-produits-web', 'article-vibengo.png'],
- ['creation-web-ia-du-prototype-au-site-fiable', 'article-ai.png'],
+ ['checklist-qa-avant-mise-en-ligne', 'article-qa.webp'],
+ ['vibengo-tests-qa-produits-web', 'article-vibengo.webp'],
+ ['creation-web-ia-du-prototype-au-site-fiable', 'article-ai.webp'],
 ]) {
  const html = fs.readFileSync(buildPath(`articles/${slug}/index.html`), 'utf8');
  assert.ok(html.includes(`/images/${file}`) || html.includes(encodeURIComponent(`/images/${file}`)), 'Article has illustration');

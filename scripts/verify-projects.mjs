@@ -35,7 +35,7 @@ assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
 for (const slug of slugs) assert.ok(sitemap.includes(`/projets/${slug}`));
 console.log("10 projets, 10 fiches, images et liens, 16 URL sitemap vérifiés.");
 const mefolio = await readFile("out/projets/mefolio/index.html", "utf8");
-assert.ok(mefolio.includes("/images/mefolio-dashboard.png"));
+assert.ok(mefolio.includes("/images/mefolio-dashboard.webp"));
 const quebec = await readFile(
   "out/projets/quebec-signature/index.html",
   "utf8",
@@ -45,7 +45,7 @@ for (const name of ["hero", "equipment", "footer"])
 
 const rynva = await readFile("out/projets/rynva/index.html", "utf8");
 assert.ok(rynva.includes("https://rynva.app/dashboard"));
-assert.ok(rynva.includes("/images/rynva-dashboard-full.png"));
+assert.ok(rynva.includes("/images/rynva-dashboard-full.webp"));
 assert.ok(!home.includes("/projets/vidmake"));
 
 assert.ok(expo.includes("/images/lexpo-page.jpg"));
@@ -74,13 +74,13 @@ assert.ok(gozem.includes("https://gozem.co/bj/fr/"));
 assert.ok(gozem.includes("Ma refonte"));
 assert.ok(!gozem.includes("/images/gozem.webp"));
 
-assert.ok(mefolio.includes('/images/mefolio-pages-mosaic.png'));
-assert.ok(portfolio.includes('/images/dicode-macbook-presentation.png'));
-assert.ok(gozem.includes('/images/gozem-sections-mosaic.png'));
-assert.ok(home.includes('/images/gozem-sections-mosaic.png'));
-assert.ok(home.includes('/images/mefolio-dashboard.png'));
-assert.ok(!home.includes('/images/mefolio-pages-mosaic.png'));
-assert.ok(!home.includes('/images/dicode-macbook-presentation.png'));
+assert.ok(mefolio.includes('/images/mefolio-pages-mosaic.webp'));
+assert.ok(portfolio.includes('/images/dicode-macbook-presentation.webp'));
+assert.ok(gozem.includes('/images/gozem-sections-mosaic.webp'));
+assert.ok(home.includes('/images/gozem-sections-mosaic.webp'));
+assert.ok(home.includes('/images/mefolio-dashboard.webp'));
+assert.ok(!home.includes('/images/mefolio-pages-mosaic.webp'));
+assert.ok(!home.includes('/images/dicode-macbook-presentation.webp'));
 assert.ok(gozem.includes('presentation-mosaic'));
 assert.ok(gozem.includes('Mockup de présentation généré'));
 assert.ok(mefolio.includes('Mockup de présentation généré'));

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/content";
+import { hiddenProjects, projects } from "@/lib/content";
 import { ProjectDetail } from "@/components/projects/project-detail";
 import { breadcrumbSchema, jsonLd, projectSchema, projectSeo } from "@/lib/seo";
 export function generateStaticParams() {
@@ -20,6 +20,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/projets/${p.slug}` },
+    // Projet retiré de l'accueil : la page reste accessible mais n'est plus indexée.
+    ...(hiddenProjects.includes(p.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
       title: `${p.name} | Dicode`,

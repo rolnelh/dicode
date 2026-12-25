@@ -26,6 +26,12 @@ export function Hero() {
     <section className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
+          {/* Ce que je fais et où : les mots que les clients tapent dans Google */}
+          <span className="hero-v3-eyebrow">
+            <span className="hero-v3-dot" aria-hidden="true" />
+            {en ? "Freelance web developer in Cotonou, Benin" : "Développeur web freelance à Cotonou, Bénin"}
+            <span className="sr-only">{" — "}</span>
+          </span>
           {en ? "I help " : "J’aide les "}
           <span className="hero-v3-icon" aria-hidden="true">
             <Logo variant="mark" strokeWidth={14} />

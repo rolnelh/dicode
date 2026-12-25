@@ -16,15 +16,15 @@ console.log('PASS: laptop assets, available exported routes and responsive persp
 // Fingerprints lock the approved varied-section artwork, never the repeated-hero draft.
 const crypto = require('node:crypto');
 const artwork = {
- 'mefolio-pages-mosaic.png': 'deef8d6e7721b711bd5704c2380c87d34bf54fe19a88dbf82791871b0fe71d0a',
- 'gozem-sections-mosaic.png': '1f5b34343242e3ff76714a9cc017d5d0f64543f974cdf9859401d3ced33004ec',
- 'dicode-macbook-presentation.png': '288bf435b07dd7a7e5516b6003452fade64124c770b176706daed5bef630b79e',
+ 'mefolio-pages-mosaic.webp': 'cb20eb30d1ae2fa048e26ea58e6d37ce9c05a4360befd1a4d472365fe5521727',
+ 'gozem-sections-mosaic.webp': 'e6b9e14af5badffd03d33013cd2e76349a4072d7e57ddce6c93f7b8151770dc0',
+ 'dicode-macbook-presentation.webp': '72b9533640d944569f9258ff3dc56083eba7cb637c682d24ec3c8a38f0029aca',
 };
 for (const [filename, fingerprint] of Object.entries(artwork)) {
  const bytes = fs.readFileSync(path.join(root, 'public/images', filename));
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), fingerprint, `Approved artwork ${filename}`);
- assert.equal(bytes.readUInt32BE(16), 1448);
- assert.equal(bytes.readUInt32BE(20), 1086);
+ // WebP : le format est vérifié par l'en-tête RIFF ; l'empreinte fige l'image validée en 1448×1086.
+ assert.equal(bytes.toString('ascii', 0, 4) + bytes.toString('ascii', 8, 12), 'RIFFWEBP');
  const exported = path.join(root, 'out/images', filename);
  if (fs.existsSync(exported)) assert.deepEqual(fs.readFileSync(exported), bytes);
 }

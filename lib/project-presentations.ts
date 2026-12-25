@@ -10,7 +10,7 @@ type Presentation = {
 /** Approved presentation artwork. Actual source captures stay in the case studies. */
 export const projectPresentations: Record<string, Presentation> = {
   mefolio: {
-    image: "/images/mefolio-pages-mosaic.png",
+    image: "/images/mefolio-pages-mosaic.webp",
     width: 1448,
     height: 1086,
     copy: {
@@ -27,7 +27,7 @@ export const projectPresentations: Record<string, Presentation> = {
     },
   },
   "dicode-portfolio": {
-    image: "/images/dicode-macbook-presentation.png",
+    image: "/images/dicode-macbook-presentation.webp",
     width: 1448,
     height: 1086,
     copy: {

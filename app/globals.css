@@ -2828,3 +2828,16 @@ body:has([data-portfolio-preview]) *,body:has([data-portfolio-preview]) *:before
   .project-video { margin-top: 32px; }
   .project-video video { border-radius: 16px; }
 }
+
+/* Texte lu par Google et les lecteurs d'écran, mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -12,7 +12,7 @@ export const services = [
   {
     title: "Refonte & expérience utilisateur",
     text: "Une interface plus claire, une navigation simplifiée et un affichage soigné sur ordinateur comme sur mobile.",
-    tags: "Design · Responsive",
+    tags: "Design · Responsive · Arborescence",
     tone: "lavender",
     accent: "Refonte",
     label: "Refonte",
@@ -28,7 +28,7 @@ export const services = [
   {
     title: "Optimisation SEO & performance",
     text: "Des pages bien structurées, rapides et lisibles par Google : balises, contenus, liens internes et vitesse de chargement pour être trouvé plus facilement.",
-    tags: "SEO technique · Core Web Vitals · Contenus",
+    tags: "SEO technique · Core Web Vitals · Performances",
     tone: "mint",
     accent: "SEO",
     label: "SEO",

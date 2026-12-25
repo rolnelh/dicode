@@ -133,7 +133,7 @@ const englishServices = [
     accent: "Redesign",
     label: "Redesign",
     text: "A clearer interface, simpler navigation and a polished experience on desktop and mobile.",
-    tags: "Design · Responsive",
+    tags: "Design · Responsive · Site structure",
   },
   {
     title: "Rescue & completion",
@@ -147,7 +147,7 @@ const englishServices = [
     accent: "SEO",
     label: "SEO",
     text: "Well-structured, fast pages that Google can read: tags, content, internal links and loading speed so people can find you more easily.",
-    tags: "Technical SEO · Core Web Vitals · Content",
+    tags: "Technical SEO · Core Web Vitals · Performance",
   },
 ];
 export function getLocalizedServices(language: Language) {

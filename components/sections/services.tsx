@@ -7,12 +7,18 @@
 // Les styles sont dans app/styles/services.css
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Code2, PenTool, Search, Wrench, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { copy, getLocalizedServices } from "@/lib/localized-content";
 import { useLanguage } from "@/components/language-provider";
 
-// Une icône par service, dans l'ordre de lib/content.ts.
-const ICONS: LucideIcon[] = [Code2, PenTool, Wrench, Search];
+// Une icône par service, dans l'ordre de lib/content.ts (public/images/services).
+const ICONS = [
+  "/images/services/creation.png",
+  "/images/services/refonte.png",
+  "/images/services/reprise.png",
+  "/images/services/seo.png",
+];
 
 // Met en italique le mot « accent » à l'intérieur du titre.
 function Title({ title, accent }: { title: string; accent: string }) {
@@ -70,7 +76,6 @@ export function Services() {
 
         <ul className="sv-grid">
           {services.map((service, i) => {
-            const Icon = ICONS[i] ?? Code2;
             return (
             <li
               key={i}
@@ -82,7 +87,7 @@ export function Services() {
                 {service.label}
               </span>
               <div className="sv-media" aria-hidden="true">
-                <Icon size={40} strokeWidth={1.6} />
+                <Image src={ICONS[i]} alt="" width={256} height={256} />
               </div>
               <div className="sv-body">
                 <h3>

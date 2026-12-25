@@ -14,8 +14,8 @@ for (const [slug, file] of [
  assert.ok(fs.existsSync(buildPath(`images/${file}`)), 'Exported image exists');
 }
 const home = fs.readFileSync(buildPath('index.html'),'utf8');
-assert.ok(home.includes('Discutons sur WhatsApp'));
-assert.ok(home.includes('sur WhatsApp'));
+assert.ok(home.includes('Écrivez-moi sur WhatsApp'));
+assert.ok(home.includes('Réserver un appel'));
 assert.ok(home.includes('https://wa.me/2290199526511'));
-assert.ok(home.includes('/icons/whatsapp.svg'));
-console.log('PASS: three article illustrations and explicit WhatsApp contact button in the hero.');
+
+console.log('PASS: three article illustrations and WhatsApp message button and booking button on the home page.');

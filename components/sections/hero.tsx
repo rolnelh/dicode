@@ -38,8 +38,8 @@ export function Hero() {
 
         <p className="hero-v3-subtitle">
           {en
-            ? "From structure to launch, I handle everything: a website that’s simple to use, easy to trust and built to turn visitors into clients."
-            : "De la structure à la mise en ligne, je m’occupe de tout : un site simple à utiliser, qui inspire confiance et qui transforme vos visiteurs en clients."}
+            ? "From mockup to launch, I handle everything: a website that’s simple to use, easy to trust and built to turn visitors into clients."
+            : "De la maquette à la mise en ligne, je m’occupe de tout : un site simple à utiliser, qui inspire confiance et qui transforme vos visiteurs en clients."}
         </p>
 
         {/* Deux boutons : réserver un appel (agenda) et voir les projets */}

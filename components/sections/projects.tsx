@@ -2,7 +2,7 @@
 // La section "Projets" : un grand titre au trait, puis une grille de grandes cartes,
 // deux par ligne. Chaque carte montre la mise en scène du projet en plein cadre,
 // son nom et sa catégorie en haut à gauche, et un bouton flèche rond en haut à droite.
-// Une dernière carte invite à prendre contact.
+// Au survol, un panneau léger montre la description et un bouton vers le site.
 // Les projets eux-mêmes sont dans lib/content.ts
 // Les styles sont dans app/styles/projects.css
 import Image from "next/image";
@@ -11,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ProjectMockup } from "@/components/projects/project-mockup";
 import { projects, type Project } from "@/lib/content";
 import { useLanguage } from "@/components/language-provider";
-import { copy, getLocalizedProject } from "@/lib/localized-content";
+import { getLocalizedProject } from "@/lib/localized-content";
 
 // Utilisé par la page de détail d'un projet (app/projets/[slug]).
 export function ProjectImage({ project }: { project: Project }) {
@@ -21,18 +21,27 @@ export function ProjectImage({ project }: { project: Project }) {
 // Les visuels des cartes : de préférence un mockup complet (écran, tablette…)
 // pour que le projet reste lisible en entier. "position" recadre si besoin,
 // "dark" passe le texte en blanc sur les visuels sombres.
-const showcase: Record<string, { src: string; position?: string; dark?: boolean; bg: string }> = {
+const showcase: Record<
+  string,
+  { src: string; position?: string; dark?: boolean; bg: string; title?: { fr: string; en: string } }
+> = {
   baobab: { src: "/images/baobab-mockup-4x3.webp", bg: "#868262", dark: true },
   mefolio: { src: "/images/mefolio-macbook.webp", bg: "#f7f7f7" },
   lexpo: { src: "/images/lexpo.png", bg: "#faf0e5" },
   gozem: { src: "/images/gozem-sections-mosaic.png", bg: "#f5f5f6" },
-  "fiacre-studio": { src: "/images/fiacre/carte.jpg", bg: "#c0a28a" },
-  "dicode-portfolio": { src: "/images/dicode-macbook-presentation.png", bg: "#3d3d4b", dark: true },
+  "fiacre-studio": {
+    src: "/images/fiacre/presentation.webp",
+    position: "center top",
+    bg: "#d6cfcf",
+    title: { fr: "Studio de photographie", en: "Photography studio" },
+  },
   "baobab-app": { src: "/images/baobab-app/parcours.webp", bg: "#edeff1" },
 };
 
 // L'ordre d'affichage sur l'accueil (les projets non listés suivent).
-const homeOrder = ["baobab", "mefolio", "lexpo", "gozem", "fiacre-studio", "dicode-portfolio", "baobab-app"];
+const homeOrder = ["baobab", "mefolio", "lexpo", "gozem", "fiacre-studio", "baobab-app"];
+// Les projets qui ne s'affichent pas sur l'accueil.
+const hidden = ["dicode-portfolio"];
 const rank = (slug: string) => {
   const i = homeOrder.indexOf(slug);
   return i === -1 ? homeOrder.length : i;
@@ -41,8 +50,8 @@ const rank = (slug: string) => {
 export function Projects() {
   const { language } = useLanguage();
   const en = language === "en";
-  const text = copy[language].projects;
-  const list = [...projects]
+  const list = projects
+    .filter((project) => !hidden.includes(project.slug))
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((project) => getLocalizedProject(project, language));
   return (
@@ -55,6 +64,9 @@ export function Projects() {
         <ul className="pj-grid">
           {list.map((project) => {
             const look = showcase[project.slug];
+            const name = look?.title ? look.title[language] : project.name;
+            // Le site en ligne s'il existe, sinon la page du projet.
+            const live = project.url && project.url.startsWith("http") ? project.url : null;
             return (
               <li
                 key={project.slug}
@@ -65,36 +77,36 @@ export function Projects() {
                   <span className="pj-media">
                   <Image
                     src={look?.src ?? project.cover ?? project.image}
-                    alt={`${project.name} — ${project.category}`}
+                    alt={`${name} — ${project.category}`}
                     fill
                     sizes="(max-width: 760px) 92vw, 46vw"
                     style={{ objectPosition: look?.position }}
                   />
                   </span>
                   <div className="pj-text">
-                    <h3>{project.name}</h3>
+                    <h3>{name}</h3>
                     <span>{project.category}</span>
                   </div>
                   <span className="pj-go" aria-hidden="true">
                     <ArrowUpRight size={20} />
                   </span>
                 </Link>
+                {/* Au survol : la description et un bouton vers le site */}
+                <div className="pj-hover">
+                  <p>{project.summary}</p>
+                  {live ? (
+                    <a href={live} target="_blank" rel="noopener noreferrer" className="pj-visit">
+                      {en ? "Visit the website" : "Voir le site"} <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link href={`/projets/${project.slug}`} className="pj-visit">
+                      {en ? "View the project" : "Voir le projet"} <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
               </li>
             );
           })}
-          {/* La dernière carte : prendre contact */}
-          <li className="pj-card pj-more">
-            <Link href="/contact" className="pj-link">
-              <div className="pj-text">
-                <h3>{en ? "Still curious?" : "Encore curieux ?"}</h3>
-                <span>{text.question}</span>
-              </div>
-              <span className="pj-go" aria-hidden="true">
-                <ArrowUpRight size={20} />
-              </span>
-              <span className="pj-more-big">{text.talk.replace(" ↗", "")}</span>
-            </Link>
-          </li>
         </ul>
       </div>
     </section>

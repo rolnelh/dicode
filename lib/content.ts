@@ -265,7 +265,7 @@ export const projects: readonly Project[] = [
     imageHeight: 636,
     kind: "presentation",
     tags: ["Next.js", "Tailwind CSS", "UI/UX", "Responsive"],
-    url: null,
+    url: "https://fiacrestudio.vercel.app/",
     video: {
       src: "/images/fiacre/presentation.mp4",
       poster: "/images/fiacre/video-poster.jpg",

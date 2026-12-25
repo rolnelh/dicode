@@ -1,18 +1,24 @@
 "use client";
-// La section « Comment se passe votre projet ? » : trois étapes en quinconce,
-// chaque icône dans un cercle cerclé de citron, reliées par un pointillé
-// qui se dessine au défilement.
+// La section « Comment se passe votre projet ? » : un en-tête (badge, titre, phrase),
+// puis trois cartes pastel, une par étape. Dans chaque carte, une étiquette centrale
+// (icône + nom de l'étape) entourée d'étiquettes éparpillées et inclinées (les tâches),
+// qui se resserrent au survol. Le texte de l'étape est en bas de la carte.
 // Les textes sont dans lib/localized-content.ts (process).
 // Les styles sont dans app/styles/process.css
-import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Sparkles, Lightbulb, PenTool, Rocket, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { copy } from "@/lib/localized-content";
 
-// Les icônes des étapes (public/images/process, voir ATTRIBUTION.md).
-const stepIcons = ["/images/process/idee.png", "/images/process/conception.png", "/images/process/lancement.png"];
+const ICONS: LucideIcon[] = [Lightbulb, PenTool, Rocket]; // une icône par étape
+const TONES = ["sky", "butter", "mint"]; // couleur de fond de chaque carte
+// Position (en %) et inclinaison des étiquettes éparpillées autour du centre.
+const SPOTS = [
+  { x: 24, y: 22, r: -12 },
+  { x: 74, y: 26, r: 10 },
+  { x: 66, y: 80, r: -8 },
+  { x: 28, y: 76, r: 9 },
+];
 
 export function Process() {
   const root = useRef<HTMLElement>(null);
@@ -21,70 +27,79 @@ export function Process() {
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    // Le pointillé se dessine, les cercles apparaissent un par un, puis les icônes flottent.
-    const ctx = gsap.context(() => {
-      const q = gsap.utils.selector(el);
-      const wrap = q(".pr-wrap")[0];
-      gsap.fromTo(
-        q(".pr-line"),
-        { clipPath: "inset(0% 100% 0% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          ease: "none",
-          scrollTrigger: { trigger: wrap, start: "top 75%", end: "top 30%", scrub: true },
-        },
-      );
-      gsap.from(q(".pr-step"), {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: "expo.out",
-        scrollTrigger: { trigger: wrap, start: "top 80%" },
-      });
-      gsap.from(q(".pr-ring"), {
-        scale: 0.4,
-        duration: 1,
-        stagger: 0.2,
-        ease: "back.out(2.2)",
-        scrollTrigger: { trigger: wrap, start: "top 80%" },
-      });
-      q(".pr-ring img").forEach((img, i) => {
-        gsap.to(img, { y: -6, rotate: i % 2 ? 4 : -4, duration: 2 + i * 0.3, ease: "sine.inOut", repeat: -1, yoyo: true });
-      });
-    }, el);
-    return () => ctx.revert();
-  }, [language]);
+    if (!el) return;
+    const targets = el.querySelectorAll(".pr-reveal");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      targets.forEach((t) => t.classList.add("is-in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section ref={root} className="pr section-anchor" id="methode">
+    <section ref={root} className="pr section-anchor" id="methode" aria-labelledby="methode-title">
       <div className="wrap">
-        <div className="pr-head">
-          <h2>
-            {text.title[0]} <span className="pr-hl">{text.title[1]}</span>
-          </h2>
-          <p>{text.intro}</p>
+        <div className="pr-head pr-reveal">
+          <p className="pr-badge">
+            <b aria-hidden="true">
+              <Sparkles size={14} strokeWidth={1.8} />
+            </b>
+            <span>{language === "en" ? "My process" : "Ma méthode"}</span>
+          </p>
+          <div>
+            <h2 id="methode-title">
+              {text.title[0]} <span className="pr-hl">{text.title[1]}</span>
+            </h2>
+            <p>{text.intro}</p>
+          </div>
         </div>
 
-        <div className="pr-wrap">
-          <svg className="pr-line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M155 48 C 300 48 360 148 500 148 S 700 48 845 48" />
-          </svg>
-          <ol className="pr-steps">
-            {text.steps.map((step, i) => (
-              <li key={step.title} className="pr-step">
-                <span className="pr-ring">
-                  <Image src={stepIcons[i]} alt="" width={64} height={64} />
-                </span>
-                <span className="pr-label">{step.label}</span>
+        <ol className="pr-cards">
+          {text.steps.map((step, i) => {
+            const Icon = ICONS[i];
+            const [num, name] = step.label.split(" · ");
+            return (
+              <li
+                key={step.title}
+                className={`pr-card pr-reveal tone-${TONES[i]}`}
+                style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
+              >
+                <span className="pr-num">{num}</span>
                 <h3>{step.title}</h3>
+                <div className="pr-cloud">
+                  {step.tags.map((tag, j) => {
+                    const s = SPOTS[j % SPOTS.length];
+                    return (
+                      <span
+                        key={tag}
+                        className="pr-chip"
+                        style={{ "--x": `${s.x}%`, "--y": `${s.y}%`, "--r": `${s.r}deg` } as React.CSSProperties}
+                      >
+                        {tag}
+                      </span>
+                    );
+                  })}
+                  <span className="pr-chip pr-chip-main">
+                    <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                    {name}
+                  </span>
+                </div>
                 <p>{step.text}</p>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

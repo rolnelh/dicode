@@ -6,7 +6,7 @@
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarCheck } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
@@ -51,6 +51,7 @@ export function Hero() {
         {/* Deux boutons : réserver un appel (agenda) et voir les projets */}
         <div className="hero-v3-actions">
           <a href={site.booking} target="_blank" rel="noopener noreferrer" className="hero-v3-book">
+            <CalendarCheck size={17} strokeWidth={2} aria-hidden="true" />
             {en ? "Book a call" : "Réserver un appel"}
           </a>
           <Link href="/#projets" className="hero-v3-projects">

@@ -5,7 +5,7 @@
 //   Ligne 3 : copyright + e-mail
 // Les styles sont dans app/styles/footer.css
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/components/language-provider";
 import { BrandIcon, type BrandName } from "@/components/ui/brand-icon";
@@ -39,7 +39,7 @@ export function Footer() {
           <p>{en ? "A website to create, rethink or finish." : "Un site à créer, repenser ou finaliser."}</p>
         </div>
         <a href={site.booking} className="ft-button">
-          {en ? "Book a call" : "Réserver un appel"} <ArrowUpRight size={16} />
+          <CalendarCheck size={17} aria-hidden="true" /> {en ? "Book a call" : "Réserver un appel"}
         </a>
       </div>
 

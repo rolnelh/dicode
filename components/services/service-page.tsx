@@ -3,7 +3,7 @@
 // Styles : app/styles/service-page.css
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
@@ -43,7 +43,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         <p className="spg-intro">{page.intro}</p>
         <div className="spg-actions">
           <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-lime">
-            Réserver un appel gratuit
+            <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel gratuit
           </a>
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-light">
             Écrire sur WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
@@ -146,7 +146,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           <p>Un premier appel gratuit pour comprendre votre projet et vous proposer la bonne solution.</p>
         </div>
         <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-dark">
-          Réserver un appel <ArrowUpRight size={16} aria-hidden="true" />
+          <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel
         </a>
       </section>
     </article>

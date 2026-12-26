@@ -60,6 +60,16 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         </div>
       </header>
 
+      {/* Les chiffres */}
+      <ul className="spg-stats wrap" aria-label="En quelques chiffres">
+        {page.stats.map((stat) => (
+          <li key={stat.value}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+
       {/* 2. Pour qui */}
       <section className="spg-block wrap" aria-labelledby="spg-pour-qui">
         <h2 id="spg-pour-qui">Pour qui est ce service ?</h2>

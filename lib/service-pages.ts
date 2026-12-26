@@ -17,6 +17,8 @@ export type ServicePage = {
   lead: string;
   /** Le texte d'introduction ; **mot** = en gras */
   intro: string;
+  /** Les chiffres sous le hero */
+  stats: { value: string; label: string }[];
   /** Pour qui est ce service */
   audience: { title: string; text: string }[];
   /** Ce qui est inclus */
@@ -40,6 +42,11 @@ export const servicePages: ServicePage[] = [
     lead: "Vous cherchez un développeur pour créer le site internet de votre entreprise à Cotonou, ailleurs au Bénin ou à distance ?",
     intro:
       "Développeur web freelance basé à Cotonou, j’accompagne les entrepreneurs, les startups et les petites entreprises dans la **création de leur site web** : conception du design, développement sur mesure, adaptation au mobile, référencement naturel (SEO) et mise en ligne. **Un seul interlocuteur**, de la première idée à la mise en ligne, et pour faire évoluer votre site dans la durée.",
+    stats: [
+      { value: "+30 clients", label: "accompagnés" },
+      { value: "+3 ans", label: "d’expérience" },
+      { value: "Remote", label: "Bénin, Suisse, France, Malaisie…" },
+    ],
     audience: [
       {
         title: "Vous lancez votre activité",
@@ -118,7 +125,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Travaillez-vous uniquement à Cotonou ?",
-        a: "Je suis basé à Cotonou et je peux vous rencontrer sur place, mais je travaille aussi à distance avec des clients partout au Bénin et à l’étranger, par appel vidéo et WhatsApp.",
+        a: "Non. Je suis basé à Cotonou et je peux vous rencontrer sur place, mais je travaille aussi à distance, partout dans le monde : j’ai déjà accompagné des clients au Bénin, en Suisse, en France et en Malaisie, par appel vidéo et WhatsApp.",
       },
       {
         q: "Pourrai-je modifier mon site moi-même ?",

@@ -150,6 +150,33 @@
   color: #fff;
 }
 
+/* Les chiffres sous le hero */
+.spg-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: clamp(56px, 7vw, 84px);
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.spg-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+.spg-stats strong {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.spg-stats span {
+  font-size: 0.95rem;
+  color: #4a4a52;
+}
+
 /* Les blocs de contenu */
 .spg-block {
   margin-top: clamp(70px, 9vw, 110px);
@@ -346,6 +373,10 @@
   }
 }
 @media (max-width: 760px) {
+  .spg-stats {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
   .spg {
     padding-top: 110px;
   }

@@ -3,11 +3,12 @@
 // Styles : app/styles/service-page.css
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { site } from "@/lib/site";
+import { Flag } from "@/components/ui/flags";
 
 // Surligne en vert citron les mots choisis du titre.
 function Highlighted({ text, words }: { text: string; words: string[] }) {
@@ -51,11 +52,11 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           <Rich text={page.intro} />
         </p>
         <div className="spg-actions">
-          <Link href="/contact" className="spg-btn spg-btn-light">
-            Demander un devis <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-lime">
+            <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel gratuit
+          </a>
           <a href="#spg-projets" className="spg-link">
-            Découvrir les projets
+            Voir mes réalisations
           </a>
         </div>
       </header>
@@ -63,9 +64,17 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       {/* Les chiffres */}
       <ul className="spg-stats wrap" aria-label="En quelques chiffres">
         {page.stats.map((stat) => (
-          <li key={stat.value}>
+          <li key={stat.value} className={stat.flags ? "has-flags" : undefined}>
             <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
+            {stat.flags ? (
+              <span className="spg-flags">
+                {stat.flags.map((code) => (
+                  <Flag key={code} code={code} />
+                ))}
+              </span>
+            ) : (
+              <span>{stat.label}</span>
+            )}
           </li>
         ))}
       </ul>

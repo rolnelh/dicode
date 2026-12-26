@@ -18,7 +18,8 @@ export type ServicePage = {
   /** Le texte d'introduction ; **mot** = en gras */
   intro: string;
   /** Les chiffres sous le hero */
-  stats: { value: string; label: string }[];
+  /** flags : drapeaux affichés à la place du texte (codes de components/ui/flags.tsx) */
+  stats: { value: string; label: string; flags?: ("bj" | "ch" | "fr" | "my")[] }[];
   /** Pour qui est ce service */
   audience: { title: string; text: string }[];
   /** Ce qui est inclus */
@@ -39,13 +40,13 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Création de site web · Cotonou, Bénin",
     title: "Création de sites web professionnels sur mesure à Cotonou, Bénin",
     highlights: ["Création", "sites web"],
-    lead: "Vous cherchez un développeur pour créer le site internet de votre entreprise à Cotonou, ailleurs au Bénin ou à distance ?",
+    lead: "Votre site est souvent le premier contact avec un client : en quelques secondes, il doit rassurer et donner envie de vous écrire.",
     intro:
-      "Développeur web freelance basé à Cotonou, j’accompagne les entrepreneurs, les startups et les petites entreprises dans la **création de leur site web** : conception du design, développement sur mesure, adaptation au mobile, référencement naturel (SEO) et mise en ligne. **Un seul interlocuteur**, de la première idée à la mise en ligne, et pour faire évoluer votre site dans la durée.",
+      "Je m’appelle Dieudonné et je développe des sites depuis Cotonou, pour des clients au Bénin, en Suisse, en France ou en Malaisie. Ma méthode est simple : **comprendre votre métier avant de dessiner la moindre page**, puis construire un site rapide, lisible sur téléphone et préparé pour Google. Vous échangez directement avec moi, sans intermédiaire, et vous suivez chaque étape **par WhatsApp ou en appel vidéo**.",
     stats: [
       { value: "+30 clients", label: "accompagnés" },
       { value: "+3 ans", label: "d’expérience" },
-      { value: "Remote", label: "Bénin, Suisse, France, Malaisie…" },
+      { value: "Collaborations & Freelance", label: "Bénin, Suisse, France, Malaisie", flags: ["bj", "ch", "fr", "my"] },
     ],
     audience: [
       {

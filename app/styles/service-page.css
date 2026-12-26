@@ -176,6 +176,29 @@
   font-size: 0.95rem;
   color: #4a4a52;
 }
+/* La case « Collaborations & Freelance » : texte plus long, puis les drapeaux */
+.spg-stats .has-flags strong {
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.spg-flags {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.flag {
+  display: block;
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(20, 20, 25, 0.12);
+  overflow: hidden;
+}
+.spg-stats li {
+  justify-content: center;
+}
 
 /* Les blocs de contenu */
 .spg-block {

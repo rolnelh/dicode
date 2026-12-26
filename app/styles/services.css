@@ -237,3 +237,42 @@
     transition: none;
   }
 }
+
+/* Carte avec une page détaillée : le lien du titre couvre toute la carte */
+.sv-card.has-page {
+  position: relative;
+  cursor: pointer;
+}
+.sv-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.sv-title-link:focus-visible {
+  outline: none;
+}
+.sv-card.has-page:has(.sv-title-link:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.sv-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+  transition: gap 0.25s ease;
+}
+.sv-card.has-page:hover .sv-more {
+  gap: 9px;
+}
+.sv-card.has-page:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}

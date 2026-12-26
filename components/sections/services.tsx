@@ -20,6 +20,10 @@ const ICONS = [
   "/images/services/seo.png",
 ];
 
+// La page détaillée de chaque service, quand elle existe (lib/service-pages.ts).
+// Le titre de la carte devient un lien, et toute la carte est cliquable : bon pour le maillage interne.
+const PAGES: (string | null)[] = ["/services/creation-site-web-cotonou", null, null, null];
+
 // Met en italique le mot « accent » à l'intérieur du titre.
 function Title({ title, accent }: { title: string; accent: string }) {
   const at = title.indexOf(accent);
@@ -79,7 +83,7 @@ export function Services() {
             return (
             <li
               key={i}
-              className="sv-card sv-reveal"
+              className={`sv-card sv-reveal${PAGES[i] ? " has-page" : ""}`}
               style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
             >
               <span className="sv-badge">
@@ -91,7 +95,13 @@ export function Services() {
               </div>
               <div className="sv-body">
                 <h3>
-                  <Title title={service.title} accent={service.accent} />
+                  {PAGES[i] ? (
+                    <Link href={PAGES[i]} className="sv-title-link">
+                      <Title title={service.title} accent={service.accent} />
+                    </Link>
+                  ) : (
+                    <Title title={service.title} accent={service.accent} />
+                  )}
                 </h3>
                 <p>{service.text}</p>
                 <ul className="sv-tags" aria-label={language === "en" ? "Includes" : "Comprend"}>
@@ -99,6 +109,11 @@ export function Services() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
+                {PAGES[i] && (
+                  <span className="sv-more" aria-hidden="true">
+                    {language === "en" ? "Learn more" : "En savoir plus"} <ArrowUpRight size={15} />
+                  </span>
+                )}
               </div>
             </li>
             );

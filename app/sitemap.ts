@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/content";
 import { articles } from "@/lib/articles";
+import { servicePages } from "@/lib/service-pages";
 export const dynamic = "force-static";
 
 const abs = (path: string) => (path.startsWith("http") ? path : `${site.url}${path}`);
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: ["/images/hero/forma.webp", "/images/hero/milka.webp", "/images/hero/essor.webp"].map(abs),
     },
     { url: `${site.url}/contact` },
+    // Les pages de service : celles qui visent les recherches des clients.
+    ...servicePages.map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
     { url: `${site.url}/articles`, lastModified: latestArticle },
     // Chaque projet avec ses visuels : ils peuvent apparaître dans Google Images.
     ...projects.map((p) => ({

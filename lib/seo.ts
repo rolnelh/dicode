@@ -165,3 +165,33 @@ export function articleSchema(a: Article) {
 export function jsonLd(...nodes: object[]) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
 }
+
+/** Une page de service : le service proposé, par qui, et où. */
+export function serviceSchema(p: { slug: string; title: string; seoDescription: string; eyebrow: string }) {
+  return {
+    "@type": "Service",
+    "@id": `${site.url}/services/${p.slug}#service`,
+    name: p.eyebrow.split(" · ")[0],
+    description: p.seoDescription,
+    url: `${site.url}/services/${p.slug}`,
+    provider: { "@id": PERSON_ID },
+    // Cotonou et tout le Bénin, plus le travail à distance.
+    areaServed: [
+      { "@type": "City", name: "Cotonou" },
+      { "@type": "Country", name: "Bénin" },
+    ],
+    availableLanguage: ["fr", "en"],
+  };
+}
+
+/** Les questions fréquentes d'une page. */
+export function faqSchema(faq: { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}

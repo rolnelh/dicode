@@ -3,23 +3,22 @@
 // Styles : app/styles/service-page.css
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { site } from "@/lib/site";
 
-// Met en italique le mot « accent » à l'intérieur du titre.
-function Title({ title, accent }: { title: string; accent: string }) {
-  const at = title.indexOf(accent);
-  if (at < 0) return <>{title}</>;
-  return (
-    <>
-      {title.slice(0, at)}
-      <em>{accent}</em>
-      {title.slice(at + accent.length)}
-    </>
-  );
+// Surligne en vert citron les mots choisis du titre.
+function Highlighted({ text, words }: { text: string; words: string[] }) {
+  if (!words.length) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`));
+  return <>{parts.map((part, i) => (words.includes(part) ? <mark key={i}>{part}</mark> : part))}</>;
+}
+
+// Met en gras les passages entourés de **…**.
+function Rich({ text }: { text: string }) {
+  return <>{text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
 }
 
 export function ServicePageView({ page }: { page: ServicePage }) {
@@ -34,19 +33,29 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         <nav className="spg-crumbs" aria-label="Fil d’Ariane">
           <Link href="/">Accueil</Link> <span aria-hidden="true">/</span> <Link href="/#services">Services</Link>
         </nav>
-        <p className="spg-eyebrow">
-          <span aria-hidden="true" /> {page.eyebrow}
-        </p>
         <h1>
-          <Title title={page.title} accent={page.accent} />
+          <Highlighted text={page.title} words={page.highlights} />
         </h1>
-        <p className="spg-intro">{page.intro}</p>
+
+        {/* L'auteur : une vraie personne derrière la page */}
+        <div className="spg-author">
+          <Image src="/images/dieudonne-avatar.webp" alt="Dieudonné Houndagnon" width={64} height={64} />
+          <div>
+            <strong>Dieudonné Houndagnon</strong>
+            <span>Développeur web freelance · Dicode</span>
+          </div>
+        </div>
+
+        <p className="spg-lead">{page.lead}</p>
+        <p className="spg-intro">
+          <Rich text={page.intro} />
+        </p>
         <div className="spg-actions">
-          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-lime">
-            <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel gratuit
-          </a>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-light">
-            Écrire sur WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
+          <Link href="/contact" className="spg-btn spg-btn-light">
+            Demander un devis <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a href="#spg-projets" className="spg-link">
+            Découvrir les projets
           </a>
         </div>
       </header>

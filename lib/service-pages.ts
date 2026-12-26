@@ -11,8 +11,11 @@ export type ServicePage = {
   /** Petite ligne au-dessus du titre */
   eyebrow: string;
   title: string;
-  /** Mot du titre mis en italique */
-  accent: string;
+  /** Mots du titre surlignés en vert citron */
+  highlights: string[];
+  /** La question en gras sous l'auteur */
+  lead: string;
+  /** Le texte d'introduction ; **mot** = en gras */
   intro: string;
   /** Pour qui est ce service */
   audience: { title: string; text: string }[];
@@ -32,10 +35,11 @@ export const servicePages: ServicePage[] = [
     seoDescription:
       "Création de site web sur mesure à Cotonou : site vitrine, landing page ou interface SaaS, rapide, adapté au mobile et bien référencé sur Google. Devis gratuit.",
     eyebrow: "Création de site web · Cotonou, Bénin",
-    title: "Création de site web à Cotonou, pensé pour vous trouver des clients",
-    accent: "pensé pour vous trouver des clients",
+    title: "Création de sites web professionnels sur mesure à Cotonou, Bénin",
+    highlights: ["Création", "sites web"],
+    lead: "Vous cherchez un développeur pour créer le site internet de votre entreprise à Cotonou, ailleurs au Bénin ou à distance ?",
     intro:
-      "Je suis Dieudonné Houndagnon, développeur web freelance basé à Cotonou. Je conçois et développe des sites sur mesure pour les entrepreneurs, les startups et les petites entreprises du Bénin et d’ailleurs : un site clair, rapide sur mobile, facile à trouver sur Google et qui donne envie de vous contacter.",
+      "Développeur web freelance basé à Cotonou, j’accompagne les entrepreneurs, les startups et les petites entreprises dans la **création de leur site web** : conception du design, développement sur mesure, adaptation au mobile, référencement naturel (SEO) et mise en ligne. **Un seul interlocuteur**, de la première idée à la mise en ligne, et pour faire évoluer votre site dans la durée.",
     audience: [
       {
         title: "Vous lancez votre activité",

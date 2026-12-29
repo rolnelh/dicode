@@ -7,9 +7,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
-  ChevronDown,
   Gauge,
   LifeBuoy,
+  MessagesSquare,
   MessageCircle,
   Palette,
   SearchCheck,
@@ -114,19 +114,35 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       <section className="spg-block wrap" aria-labelledby="spg-inclus">
         <h2 id="spg-inclus">Ce qui est inclus dans votre site</h2>
         <ul className="spg-included">
-          {page.included.map((item) => {
+          {page.included.map((item, i) => {
             const Icon = INCLUDED_ICONS[item.icon];
             return (
-              <li key={item.title}>
-                <span className="spg-included-icon" aria-hidden="true">
-                  <Icon size={19} strokeWidth={1.8} />
-                </span>
+              <li key={item.title} className={`tone-${i % 6}`}>
+                <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
             );
           })}
         </ul>
+        {/* Le bandeau sous les cartes : une phrase et deux boutons */}
+        <div className="spg-band">
+          <p>Votre site, pensé pour votre activité, du premier croquis à la mise en ligne.</p>
+          <div className="spg-band-actions">
+            <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-band-main">
+              Réserver un appel
+              <span aria-hidden="true">
+                <ArrowUpRight size={14} />
+              </span>
+            </a>
+            <a href="#spg-projets" className="spg-band-alt">
+              Voir mes réalisations
+              <span aria-hidden="true">
+                <ArrowUpRight size={14} />
+              </span>
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* 4. Les étapes */}
@@ -172,19 +188,35 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         </ul>
       </section>
 
-      {/* 6. Les questions fréquentes : des volets qui s'ouvrent */}
-      <section className="spg-block wrap" aria-labelledby="spg-faq">
-        <h2 id="spg-faq">Questions fréquentes</h2>
-        <div className="spg-faq">
-          {page.faq.map((f) => (
-            <details key={f.q}>
-              <summary>
-                <h3>{f.q}</h3>
-                <ChevronDown size={20} aria-hidden="true" />
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+      {/* 6. Les questions fréquentes : un titre centré, une carte de contact à gauche,
+          les questions à droite (la première est ouverte). */}
+      <section className="spg-block spg-faq-block wrap" aria-labelledby="spg-faq">
+        <div className="spg-faq-head">
+          <h2 id="spg-faq">Questions fréquentes</h2>
+          <p>Les réponses aux questions qu’on me pose le plus souvent avant de lancer un site.</p>
+        </div>
+        <div className="spg-faq-layout">
+          <aside className="spg-faq-card">
+            <span className="spg-faq-card-icon" aria-hidden="true">
+              <MessagesSquare size={30} strokeWidth={1.6} />
+            </span>
+            <h3>Votre question n’est pas dans la liste ?</h3>
+            <p>Écrivez-moi directement : je vous réponds en général dans la journée.</p>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="spg-faq-card-btn">
+              Écrire sur WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </aside>
+          <div className="spg-faq">
+            {page.faq.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>
+                  <h3>{f.q}</h3>
+                  <span className="spg-faq-sign" aria-hidden="true" />
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -34,7 +34,7 @@ export const testimonials: Testimonial[] = [
     name: "Fiacre",
     initials: "FS",
     role: { fr: "Fiacre Studio · Studio de photographie", en: "Fiacre Studio · Photography studio" },
-    text: "C’est exactement le site que je voulais.",
+    text: "Je voulais un site pour mon studio de photographie, qui présente bien mes services et mon portfolio, et c’est exactement ce que Dieudonné m’a livré. Un très beau site, exactement ce que je voulais.",
     lang: "fr",
     source: "Client",
     site: { label: "fiacrestudio.vercel.app", url: "https://fiacrestudio.vercel.app/" },

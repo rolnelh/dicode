@@ -58,11 +58,6 @@ function Highlighted({ text, words }: { text: string; words: string[] }) {
   return <>{parts.map((part, i) => (words.includes(part) ? <mark key={i}>{part}</mark> : part))}</>;
 }
 
-// Met en gras les passages entourés de **…**.
-function Rich({ text }: { text: string }) {
-  return <>{text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
-}
-
 export function ServicePageView({ page }: { page: ServicePage }) {
   const shown = page.projects
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -112,20 +107,6 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           </div>
         </div>
       </section>
-
-      {/* L'auteur et la présentation : une vraie personne derrière la page */}
-      <div className="spg-hero">
-        <div className="spg-author">
-          <Image src="/images/dieudonne-avatar.webp" alt="Dieudonné Houndagnon" width={64} height={64} />
-          <div>
-            <strong>Dieudonné Houndagnon</strong>
-            <span>Développeur web freelance · Dicode</span>
-          </div>
-        </div>
-        <p className="spg-intro">
-          <Rich text={page.intro} />
-        </p>
-      </div>
 
       {/* Les chiffres */}
       <ul className="spg-stats wrap" aria-label="En quelques chiffres">

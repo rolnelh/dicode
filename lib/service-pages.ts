@@ -69,7 +69,7 @@ export const servicePages: ServicePage[] = [
       {
         tag: "Développement",
         title: "Je développe le site",
-        text: "Le site est construit avec Next.js et React, testé sur mobile, tablette et ordinateur.",
+        text: "Je construis le site page par page, puis je le teste sur mobile, tablette et ordinateur.",
       },
       {
         tag: "Lancement",

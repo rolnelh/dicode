@@ -105,19 +105,6 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         ))}
       </ul>
 
-      {/* 2. Pour qui */}
-      <section className="spg-block wrap" aria-labelledby="spg-pour-qui">
-        <h2 id="spg-pour-qui">Pour qui est ce service ?</h2>
-        <ul className="spg-grid spg-grid-3">
-          {page.audience.map((a) => (
-            <li key={a.title} className="spg-card">
-              <h3>{a.title}</h3>
-              <p>{a.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* 3. Ce qui est inclus */}
       <section className="spg-block spg-included-block wrap" aria-labelledby="spg-inclus">
         <h2 id="spg-inclus">

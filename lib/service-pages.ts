@@ -20,8 +20,6 @@ export type ServicePage = {
   /** Les chiffres sous le hero */
   /** flags : drapeaux affichés à la place du texte (codes de components/ui/flags.tsx) */
   stats: { value: string; label: string; flags?: ("bj" | "ch" | "fr" | "my")[] }[];
-  /** Pour qui est ce service */
-  audience: { title: string; text: string }[];
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
   /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
   included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; sub: string }[];
@@ -48,20 +46,6 @@ export const servicePages: ServicePage[] = [
       { value: "+30 clients", label: "accompagnés" },
       { value: "+3 ans", label: "d’expérience" },
       { value: "Collaborations & Freelance", label: "Bénin, Suisse, France, Malaisie", flags: ["bj", "ch", "fr", "my"] },
-    ],
-    audience: [
-      {
-        title: "Vous lancez votre activité",
-        text: "Vous avez besoin d’un site vitrine professionnel pour présenter vos services, rassurer vos futurs clients et être joignable facilement, par WhatsApp, téléphone ou formulaire.",
-      },
-      {
-        title: "Vous lancez une offre ou un produit",
-        text: "Une landing page dédiée, avec un message clair et un seul objectif : une inscription, une prise de rendez-vous ou une commande.",
-      },
-      {
-        title: "Vous construisez une application",
-        text: "Des interfaces SaaS sur mesure, en React et Next.js : tableau de bord, espace client, parcours d’inscription, connectés à votre API.",
-      },
     ],
     included: [
       { icon: "palette", title: "Design", sub: "sur mesure" },

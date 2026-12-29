@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Accessibility,
+  Sparkles,
   ArrowUpRight,
   CalendarCheck,
   Gauge,
@@ -41,6 +42,7 @@ const INCLUDED_ICONS = {
 // Les étiquettes autour du titre du hero.
 const HERO_TAGS = [
   { label: "Interfaces SaaS", icon: LayoutDashboard, tone: "lime", pos: "tl" },
+  { label: "App web sur mesure", icon: Sparkles, tone: "pink", pos: "tr" },
   { label: "Accessibilité", icon: Accessibility, tone: "blue", pos: "bl" },
   { label: "Performances", icon: Gauge, tone: "cream", pos: "br" },
   { label: "SEO", icon: SearchCheck, tone: "lavender", pos: "bm" },

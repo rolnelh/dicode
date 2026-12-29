@@ -22,7 +22,8 @@ const ICONS = [
 
 // La page détaillée de chaque service, quand elle existe (lib/service-pages.ts).
 // Le titre de la carte devient un lien, et toute la carte est cliquable : bon pour le maillage interne.
-const PAGES: (string | null)[] = ["/services/creation-site-web-cotonou", null, null, null];
+// La page « Création de site web » n'est pas encore prête : elle est sur la branche claude/page-creation-site.
+const PAGES: (string | null)[] = [null, null, null, null];
 
 // Met en italique le mot « accent » à l'intérieur du titre.
 function Title({ title, accent }: { title: string; accent: string }) {

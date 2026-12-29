@@ -23,7 +23,7 @@ export const testimonials: Testimonial[] = [
   {
     name: "Jean-Claude Haymoz",
     initials: "JH",
-    role: { fr: "Avis Google · décembre 2026", en: "Google review · December 2026" },
+    role: { fr: "Suisse · Avis Google · décembre 2026", en: "Switzerland · Google review · December 2026" },
     text: "M. Dieudonné Houndagnon est intervenu avec succès et avec une très grande réactivité sur différents problèmes techniques liés à mon site internet. Je recommande chaleureusement ses compétences techniques et son grand sérieux professionnel. Je me réjouis de pouvoir faire appel à ses services prochainement.",
     lang: "fr",
     rating: 5,

@@ -3,17 +3,26 @@
 // des étiquettes de clients posées autour, puis un court texte et deux boutons.
 // Les styles sont dans app/styles/hero.css
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import {
+  Accessibility,
+  ArrowUpRight,
+  CalendarCheck,
+  Gauge,
+  LayoutDashboard,
+  SearchCheck,
+  Sparkles,
+} from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
-// Les étiquettes autour du titre : des clients et projets réels.
+// Les étiquettes autour du titre : ce que j'apporte sur chaque site.
 const tags = [
-  { label: "Jean-Claude · Suisse", initials: "JC", tone: "lime", pos: "tl" },
-  { label: "Fiacre Studio", initials: "FS", tone: "pink", pos: "tr" },
-  { label: "Baobab", initials: "BB", tone: "blue", pos: "bl" },
-  { label: "Lexpo", initials: "LX", tone: "cream", pos: "br" },
+  { fr: "Interfaces SaaS", en: "SaaS interfaces", icon: LayoutDashboard, tone: "lime", pos: "tl" },
+  { fr: "Sur mesure", en: "Custom-built", icon: Sparkles, tone: "pink", pos: "tr" },
+  { fr: "Accessibilité", en: "Accessibility", icon: Accessibility, tone: "blue", pos: "bl" },
+  { fr: "Performances", en: "Performance", icon: Gauge, tone: "cream", pos: "br" },
+  { fr: "SEO", en: "SEO", icon: SearchCheck, tone: "lavender", pos: "bm" },
 ];
 
 export function Hero() {
@@ -23,11 +32,13 @@ export function Hero() {
   return (
     <section className="hx">
       <div className="hx-inner wrap">
-        <ul className="hx-tags" aria-hidden="true">
+        <ul className="hx-tags" aria-label={en ? "What every website includes" : "Ce que chaque site inclut"}>
           {tags.map((t) => (
-            <li key={t.label} className={`hx-tag is-${t.pos} tone-${t.tone}`}>
-              <span className="hx-tag-avatar">{t.initials}</span>
-              <span className="hx-tag-label">{t.label}</span>
+            <li key={t.fr} className={`hx-tag is-${t.pos} tone-${t.tone}`}>
+              <span className="hx-tag-avatar">
+                <t.icon size={15} strokeWidth={2} />
+              </span>
+              <span className="hx-tag-label">{en ? t.en : t.fr}</span>
             </li>
           ))}
         </ul>

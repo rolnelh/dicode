@@ -89,6 +89,16 @@
   border-radius: 50%;
   background: var(--lime);
 }
+.ft-col .ft-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+}
 .ft-socials {
   display: flex;
   gap: 8px;

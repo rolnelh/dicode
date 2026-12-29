@@ -5,7 +5,7 @@
 //   Ligne 3 : copyright + réseaux sociaux
 // Les styles sont dans app/styles/footer.css
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
+import { CalendarCheck, Mail } from "lucide-react";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/components/language-provider";
 import { BrandIcon, type BrandName } from "@/components/ui/brand-icon";
@@ -23,7 +23,7 @@ export function Footer() {
   const en = language === "en";
 
   // Les colonnes de liens du pied de page
-  const columns: { title: string; links: { href: string; label: string; external?: boolean; icon?: BrandName }[] }[] = [
+  const columns: { title: string; links: { href: string; label: string; external?: boolean; icon?: BrandName | "mail" }[] }[] = [
     {
       title: "Navigation",
       links: [
@@ -44,8 +44,8 @@ export function Footer() {
       title: "Contact",
       links: [
         { href: site.whatsapp, label: "WhatsApp", external: true, icon: "whatsapp" },
-        { href: `mailto:${site.email}`, label: site.email, external: true },
-        { href: "/contact", label: en ? "Contact form" : "Formulaire de contact" },
+        { href: `mailto:${site.email}`, label: site.email, external: true, icon: "mail" },
+        { href: "/contact", label: "Contact" },
       ],
     },
   ];
@@ -70,7 +70,13 @@ export function Footer() {
                 <li key={link.href}>
                   {link.external ? (
                     <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                      {link.icon && <BrandIcon name={link.icon} />}
+                      {link.icon === "mail" ? (
+                        <span className="ft-icon" aria-hidden="true">
+                          <Mail size={14} strokeWidth={2} />
+                        </span>
+                      ) : (
+                        link.icon && <BrandIcon name={link.icon} />
+                      )}
                       {link.label}
                     </a>
                   ) : (

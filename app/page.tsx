@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Process } from "@/components/sections/process";
+import { Testimonials } from "@/components/sections/testimonials";
 import { Services } from "@/components/sections/services";
 import { About } from "@/components/sections/about";
 import { ArticleList } from "@/components/articles/article-list";
@@ -19,6 +20,7 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
+      <Testimonials />
       <Process />
       <Services />
       <About />

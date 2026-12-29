@@ -1,8 +1,7 @@
 "use client";
-// La section "Projets" : un grand titre au trait, puis une grille de grandes cartes,
-// deux par ligne. Chaque carte montre la mise en scène du projet en plein cadre,
-// son nom et sa catégorie en haut à gauche, et un bouton flèche rond en haut à droite.
-// Au survol, un panneau léger montre la description et un bouton vers le site.
+// La section "Projets" : un grand titre au trait, puis une grille de cartes, deux par ligne.
+// Chaque carte : l'image du projet en haut (avec un bouton flèche rond),
+// puis le titre et la description en dessous.
 // Les projets eux-mêmes sont dans lib/content.ts
 // Les styles sont dans app/styles/projects.css
 import Image from "next/image";
@@ -51,45 +50,26 @@ export function Projects() {
           {list.map((project) => {
             const look = showcase[project.slug];
             const name = look?.title ? look.title[language] : project.name;
-            // Le site en ligne s'il existe, sinon la page du projet.
-            const live = project.url && project.url.startsWith("http") ? project.url : null;
             return (
-              <li
-                key={project.slug}
-                className={`pj-card${look?.dark ? " is-dark" : ""}${look ? "" : " is-shot"}`}
-                style={{ background: look?.bg }}
-              >
+              <li key={project.slug} className="pj-card">
                 <Link href={`/projets/${project.slug}`} className="pj-link">
-                  <span className="pj-media">
-                  <Image
-                    src={look?.src ?? project.cover ?? project.image}
-                    alt={`${name} — ${project.category}`}
-                    fill
-                    sizes="(max-width: 760px) 92vw, 46vw"
-                    style={{ objectPosition: look?.position }}
-                  />
+                  <span className={`pj-media${look ? "" : " is-shot"}`} style={{ background: look?.bg }}>
+                    <Image
+                      src={look?.src ?? project.cover ?? project.image}
+                      alt={`${name} — ${project.category}`}
+                      fill
+                      sizes="(max-width: 760px) 92vw, 46vw"
+                      style={{ objectPosition: look?.position }}
+                    />
+                    <span className="pj-go" aria-hidden="true">
+                      <ArrowUpRight size={20} />
+                    </span>
                   </span>
-                  <div className="pj-text">
+                  <span className="pj-text">
                     <h3>{name}</h3>
-                    <span>{project.category}</span>
-                  </div>
-                  <span className="pj-go" aria-hidden="true">
-                    <ArrowUpRight size={20} />
+                    <span>{project.summary}</span>
                   </span>
                 </Link>
-                {/* Au survol : la description et un bouton vers le site */}
-                <div className="pj-hover">
-                  <p>{project.summary}</p>
-                  {live ? (
-                    <a href={live} target="_blank" rel="noopener noreferrer" className="pj-visit">
-                      {en ? "Visit the website" : "Voir le site"} <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <Link href={`/projets/${project.slug}`} className="pj-visit">
-                      {en ? "View the project" : "Voir le projet"} <ArrowUpRight size={15} aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
               </li>
             );
           })}

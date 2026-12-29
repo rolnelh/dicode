@@ -11,8 +11,11 @@ export type Testimonial = {
   text: string;
   /** Langue de l'avis original */
   lang: "fr" | "en";
-  rating: number;
-  source: "Google";
+  /** Note sur 5, seulement si le client l'a donnée (avis Google) */
+  rating?: number;
+  source: "Google" | "Client";
+  /** Le site réalisé pour ce client, affiché sous forme de lien */
+  site?: { label: string; url: string };
   date: string;
 };
 
@@ -25,6 +28,16 @@ export const testimonials: Testimonial[] = [
     lang: "fr",
     rating: 5,
     source: "Google",
+    date: "2026-12",
+  },
+  {
+    name: "Fiacre",
+    initials: "FS",
+    role: { fr: "Fiacre Studio · Studio de photographie", en: "Fiacre Studio · Photography studio" },
+    text: "C’est exactement le site que je voulais.",
+    lang: "fr",
+    source: "Client",
+    site: { label: "fiacrestudio.vercel.app", url: "https://fiacrestudio.vercel.app/" },
     date: "2026-12",
   },
 ];

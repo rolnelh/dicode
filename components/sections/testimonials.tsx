@@ -5,7 +5,7 @@
 // Styles : app/styles/testimonials.css
 import Image from "next/image";
 import { useState } from "react";
-import { Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { testimonials, type Testimonial } from "@/lib/testimonials";
 
@@ -36,15 +36,22 @@ export function Testimonials() {
             “
           </span>
           <div>
-            <div className="ts-stars" aria-label={en ? `${t.rating} out of 5` : `${t.rating} sur 5`}>
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} size={17} fill={i < t.rating ? "currentColor" : "none"} aria-hidden="true" />
-              ))}
-            </div>
-            <blockquote lang={t.lang} key={active}>
+            {t.rating ? (
+              <div className="ts-stars" aria-label={en ? `${t.rating} out of 5` : `${t.rating} sur 5`}>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star key={i} size={17} fill={i < (t.rating ?? 0) ? "currentColor" : "none"} aria-hidden="true" />
+                ))}
+              </div>
+            ) : null}
+            <blockquote lang={t.lang} key={active} className={t.text.length < 90 ? "is-short" : undefined}>
               <p>{t.text}</p>
             </blockquote>
             {en && t.lang === "fr" && <p className="ts-note">Original review in French.</p>}
+            {t.site && (
+              <a href={t.site.url} target="_blank" rel="noopener noreferrer" className="ts-site">
+                {en ? "See the website" : "Voir le site"} : {t.site.label} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            )}
 
             <figcaption className="ts-people">
               <span className="ts-pill">

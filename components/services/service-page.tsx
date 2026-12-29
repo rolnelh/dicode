@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Accessibility,
-  Sparkles,
   ArrowUpRight,
   CalendarCheck,
   Gauge,
@@ -42,7 +41,7 @@ const INCLUDED_ICONS = {
 // Les étiquettes autour du titre du hero.
 const HERO_TAGS = [
   { label: "Interfaces SaaS", icon: LayoutDashboard, tone: "lime", pos: "tl" },
-  { label: "App web sur mesure", icon: Sparkles, tone: "pink", pos: "tr" },
+  { label: "App web sur mesure", icon: null, tone: "pink", pos: "tr" },
   { label: "Accessibilité", icon: Accessibility, tone: "blue", pos: "bl" },
   { label: "Performances", icon: Gauge, tone: "cream", pos: "br" },
   { label: "SEO", icon: SearchCheck, tone: "lavender", pos: "bm" },
@@ -70,10 +69,12 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         <div className="hx-inner wrap">
           <ul className="hx-tags" aria-label="Ce que chaque site inclut">
             {HERO_TAGS.map((t) => (
-              <li key={t.label} className={`hx-tag is-${t.pos} tone-${t.tone}`}>
-                <span className="hx-tag-avatar">
-                  <t.icon size={15} strokeWidth={2} aria-hidden="true" />
-                </span>
+              <li key={t.label} className={`hx-tag is-${t.pos} tone-${t.tone}${t.icon ? "" : " no-icon"}`}>
+                {t.icon && (
+                  <span className="hx-tag-avatar">
+                    <t.icon size={15} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                )}
                 <span className="hx-tag-label">{t.label}</span>
               </li>
             ))}

@@ -267,3 +267,8 @@
     display: none;
   }
 }
+
+/* Une étiquette sans icône : marges égales */
+.hx-tag.no-icon {
+  padding: 10px 16px;
+}

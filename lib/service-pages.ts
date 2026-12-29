@@ -39,7 +39,7 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Création de sites web sur mesure à Cotonou, Bénin",
     title: "Création de sites web professionnels sur mesure à Cotonou, Bénin",
     highlights: ["Création", "sites web"],
-    lead: "Votre site est souvent le premier contact avec un client : en quelques secondes, il doit rassurer et donner envie de vous écrire.",
+    lead: "Votre site est souvent le premier contact avec un client : en quelques secondes, il doit rassurer et donner envie de vous écrire.",
     intro:
       "Je m’appelle Dieudonné et je développe des sites depuis Cotonou, pour des clients au Bénin, en Suisse, en France ou en Malaisie. Ma méthode est simple : **comprendre votre métier avant de dessiner la moindre page**, puis construire un site rapide, lisible sur téléphone et préparé pour Google. Vous échangez directement avec moi, sans intermédiaire, et vous suivez chaque étape **par WhatsApp ou en appel vidéo**.",
     stats: [

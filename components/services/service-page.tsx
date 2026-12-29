@@ -19,7 +19,6 @@ import {
   Code2,
   SearchCheck,
   Smartphone,
-  Sparkles,
 } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
@@ -42,7 +41,6 @@ const INCLUDED_ICONS = {
 // Les étiquettes autour du titre du hero.
 const HERO_TAGS = [
   { label: "Interfaces SaaS", icon: LayoutDashboard, tone: "lime", pos: "tl" },
-  { label: "Sur mesure", icon: Sparkles, tone: "pink", pos: "tr" },
   { label: "Accessibilité", icon: Accessibility, tone: "blue", pos: "bl" },
   { label: "Performances", icon: Gauge, tone: "cream", pos: "br" },
   { label: "SEO", icon: SearchCheck, tone: "lavender", pos: "bm" },
@@ -80,7 +78,8 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           </ul>
 
           <h1>
-            <span className="hx-eyebrow">{page.eyebrow}</span>
+            {/* Lu par Google (mots-clés du H1), invisible à l'écran */}
+            <span className="sr-only">{page.eyebrow} : </span>
             <span className="hx-line">
               <span className="hx-block is-outline">Des sites</span>
               <span className="hx-block is-dark">pensés</span>

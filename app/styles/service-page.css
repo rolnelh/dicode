@@ -182,18 +182,18 @@
   padding: 10px;
 }
 .spg-stats strong {
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
-  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 .spg-stats span {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: #4a4a52;
 }
 /* La case « Collaborations & Freelance » : texte plus long, puis les drapeaux */
 .spg-stats .has-flags strong {
-  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
   letter-spacing: -0.03em;
   line-height: 1.15;
 }

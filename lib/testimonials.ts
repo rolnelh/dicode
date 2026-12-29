@@ -13,7 +13,7 @@ export type Testimonial = {
   lang: "fr" | "en";
   /** Note sur 5, seulement si le client l'a donnée (avis Google) */
   rating?: number;
-  source: "Google" | "Client";
+  source: "Google" | "Client" | "LinkedIn";
   /** Le site réalisé pour ce client, affiché sous forme de lien */
   site?: { label: string; url: string };
   date: string;
@@ -39,5 +39,18 @@ export const testimonials: Testimonial[] = [
     source: "Client",
     site: { label: "fiacrestudio.vercel.app", url: "https://fiacrestudio.vercel.app/" },
     date: "2026-12",
+  },
+  {
+    // Commentaire public sur LinkedIn, à propos d'une refonte faite à titre personnel (pas une commande de l'ANIP).
+    name: "Anziz Adéyèmi Adehan",
+    initials: "AA",
+    role: {
+      fr: "LinkedIn · sur ma refonte personnelle de la plateforme ANIP",
+      en: "LinkedIn · on my personal redesign of the ANIP platform",
+    },
+    text: "Félicitations pour cette belle initiative. C’est rafraîchissant de voir un jeune développeur béninois s’emparer d’un sujet aussi important que l’expérience utilisateur des services publics numériques. Le travail est propre, les scores PageSpeed parlent d’eux-mêmes, et le choix de la bottom nav pour le mobile montre que tu penses utilisateur avant de penser technologie. C’est la bonne approche.",
+    lang: "fr",
+    source: "LinkedIn",
+    date: "2026-04",
   },
 ];

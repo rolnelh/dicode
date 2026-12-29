@@ -1,11 +1,11 @@
 "use client";
 // La section « Ce que disent mes clients » : un grand titre, puis l'avis choisi
-// (guillemets, texte, pastille noire avec le nom) et les autres clients en petits ronds.
-// Cliquer sur un rond affiche son avis. Données : lib/testimonials.ts
+// (guillemets, texte, pastille noire avec le nom) et un bouton « suivant » qui fait défiler les avis
+// en boucle. Données : lib/testimonials.ts
 // Styles : app/styles/testimonials.css
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { testimonials, type Testimonial } from "@/lib/testimonials";
 
@@ -28,7 +28,7 @@ export function Testimonials() {
 
   return (
     <section id="avis" className="ts section-anchor" aria-labelledby="avis-title">
-      <div className="wrap">
+      <div className="wrap" aria-live="polite">
         <h2 id="avis-title">{en ? "What my clients say" : "Ce que disent mes clients"}</h2>
 
         <figure className="ts-body">
@@ -61,19 +61,16 @@ export function Testimonials() {
                   <span>{t.role[language]}</span>
                 </span>
               </span>
-              {/* Les autres clients : un clic affiche leur avis */}
-              {testimonials.map((other, i) =>
-                i === active ? null : (
-                  <button
-                    key={other.name}
-                    type="button"
-                    className="ts-other"
-                    onClick={() => setActive(i)}
-                    aria-label={en ? `Show ${other.name}'s review` : `Voir l’avis de ${other.name}`}
-                  >
-                    <Avatar t={other} size={48} />
-                  </button>
-                ),
+              {/* Un seul bouton : l'avis suivant, puis retour au premier après le dernier */}
+              {testimonials.length > 1 && (
+                <button
+                  type="button"
+                  className="ts-next"
+                  onClick={() => setActive((active + 1) % testimonials.length)}
+                  aria-label={en ? "Next review" : "Avis suivant"}
+                >
+                  <ArrowRight size={20} aria-hidden="true" />
+                </button>
               )}
             </figcaption>
           </div>

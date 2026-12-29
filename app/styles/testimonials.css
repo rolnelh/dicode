@@ -107,19 +107,29 @@
   font-size: 0.95rem;
   font-weight: 600;
 }
-.ts-other {
+/* Le bouton « suivant » */
+.ts-next {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(20, 20, 25, 0.14);
   border-radius: 50%;
-  background: none;
+  background: #fff;
+  color: var(--ink);
   cursor: pointer;
-  transition: transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
-.ts-other:hover {
-  transform: scale(1.08);
+.ts-next:hover {
+  background: #d5f82c;
+  transform: translateX(3px);
 }
-.ts-other .ts-initials {
-  background: #ecece6;
+.ts-next:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 @keyframes ts-in {
@@ -142,7 +152,7 @@
   .ts blockquote {
     animation: none;
   }
-  .ts-other {
+  .ts-next {
     transition: none;
   }
 }

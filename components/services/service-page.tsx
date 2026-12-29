@@ -24,6 +24,7 @@ import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { site } from "@/lib/site";
 import { Flag } from "@/components/ui/flags";
+import { LighthouseScores } from "@/components/services/lighthouse-scores";
 
 // L'icône de chaque élément de « Ce qui est inclus ».
 const INCLUDED_ICONS = {
@@ -223,6 +224,9 @@ export function ServicePageView({ page }: { page: ServicePage }) {
 
       {/* 6. Les questions fréquentes : un titre centré, une carte de contact à gauche,
           les questions à droite (la première est ouverte). */}
+      {/* Les scores Lighthouse de la page */}
+      <LighthouseScores />
+
       <section className="spg-block spg-faq-block wrap" aria-labelledby="spg-faq">
         <div className="spg-faq-head">
           <h2 id="spg-faq">Questions fréquentes</h2>

@@ -305,7 +305,7 @@
 }
 .spg-included h3 span {
   display: block;
-  color: #8a8a92;
+  color: #5f5f68;
   font-weight: 400;
 }
 
@@ -830,6 +830,172 @@
   .spg-faq-sign::after,
   .spg-faq details,
   .spg-faq-card-btn {
+    transition: none;
+  }
+}
+
+/* Les scores Lighthouse : le titre à gauche, la carte des scores à droite */
+.lh {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+.lh .lh-head h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.lh-head p {
+  max-width: 440px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #4a4a52;
+}
+.lh-switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 4px;
+  border-radius: 99px;
+  background: #f0f0ed;
+}
+.lh-switch button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: #4a4a52;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lh-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.lh-card {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(20, 20, 25, 0.08);
+  border-radius: 24px;
+  background: #fbfbfa;
+}
+/* La grande jauge */
+.lh-main {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-bottom: 18px;
+}
+.lh-main-text {
+  position: absolute;
+  top: 62px;
+  display: grid;
+  justify-items: center;
+}
+.lh-main-text strong {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.lh-main-text span {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #5f5f68;
+}
+.lh-main .lh-badge {
+  margin-top: -34px;
+}
+.lh-gauge .lh-track {
+  stroke: #ececea;
+}
+.lh-gauge .lh-value {
+  transition: stroke-dasharray 0.6s ease;
+}
+.lh-gauge.is-good .lh-value { stroke: #0cce6b; }
+.lh-gauge.is-mid .lh-value { stroke: #ffa400; }
+.lh-gauge.is-low .lh-value { stroke: #ff4e42; }
+.lh-badge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lh-badge.is-good { background: #e3f8ec; color: #08753d; }
+.lh-badge.is-mid { background: #fff1d6; color: #8a5800; }
+.lh-badge.is-low { background: #ffe3e1; color: #a3231a; }
+/* La liste des 4 scores */
+.lh-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lh-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(20, 20, 25, 0.07);
+  border-radius: 14px;
+  background: #fff;
+}
+.lh-mini {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.lh-mini svg {
+  transform: rotate(-90deg);
+}
+.lh-mini .lh-gauge g {
+  transform: none;
+}
+.lh-mini b {
+  position: absolute;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.lh-list-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.lh-list-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.lh-list-text span {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5f5f68;
+}
+.lh-note {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #6a6a72;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .lh {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .lh-list li .lh-badge {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-gauge .lh-value {
     transition: none;
   }
 }

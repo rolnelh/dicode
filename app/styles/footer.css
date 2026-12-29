@@ -67,8 +67,15 @@
 .ft-middle nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 0 12px;
   font-size: 0.88rem;
+}
+/* Des liens assez grands pour le doigt (au moins 24 px de haut) */
+.ft-middle nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 6px;
 }
 .ft-socials {
   display: flex;

@@ -25,6 +25,7 @@ export function Footer() {
   const links = [
     { href: "/#projets", label: en ? "Projects" : "Projets" },
     { href: "/#services", label: "Services" },
+    { href: "/services/creation-site-web", label: en ? "Website creation" : "Création de site web" },
     { href: "/articles", label: "Articles" },
     { href: "/contact", label: "Contact" },
   ];

@@ -25,8 +25,8 @@ export type ServicePage = {
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
   /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
   included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; sub: string }[];
-  /** Les étapes */
-  steps: { title: string; text: string }[];
+  /** Les étapes ; tag = le mot écrit dans la pastille verticale de la carte */
+  steps: { tag: string; title: string; text: string }[];
   /** Les projets à montrer (slugs de lib/content.ts) */
   projects: string[];
   faq: { q: string; a: string }[];
@@ -73,18 +73,22 @@ export const servicePages: ServicePage[] = [
     ],
     steps: [
       {
+        tag: "Échange",
         title: "On clarifie votre besoin",
         text: "Un premier appel pour comprendre votre activité, vos clients et l’objectif du site. Vous recevez ensuite un devis détaillé.",
       },
       {
+        tag: "Maquette",
         title: "Je conçois la maquette",
         text: "L’arborescence, puis le design des pages principales. Vous donnez votre avis et on ajuste ensemble.",
       },
       {
+        tag: "Développement",
         title: "Je développe le site",
         text: "Le site est construit avec Next.js et React, testé sur mobile, tablette et ordinateur.",
       },
       {
+        tag: "Lancement",
         title: "On met en ligne",
         text: "Vérifications finales, mise en ligne, inscription sur Google Search Console, et je vous montre comment le faire vivre.",
       },

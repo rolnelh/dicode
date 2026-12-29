@@ -12,6 +12,10 @@ import {
   MessagesSquare,
   MessageCircle,
   Palette,
+  PenTool,
+  PhoneCall,
+  Rocket,
+  Code2,
   SearchCheck,
   Smartphone,
 } from "lucide-react";
@@ -30,6 +34,9 @@ const INCLUDED_ICONS = {
   message: MessageCircle,
   support: LifeBuoy,
 };
+
+// L'icône de chaque étape, dans l'ordre.
+const STEP_ICONS = [PhoneCall, PenTool, Code2, Rocket];
 
 // Surligne en vert citron les mots choisis du titre.
 function Highlighted({ text, words }: { text: string; words: string[] }) {
@@ -152,32 +159,36 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </section>
 
       {/* 4. Les étapes */}
-      <section className="spg-block spg-steps-block wrap" aria-labelledby="spg-etapes">
-        <div className="spg-steps-head">
+      <section className="spg-block spg-flow-block wrap" aria-labelledby="spg-etapes">
+        <span className="spg-flow-tag">Ma méthode</span>
+        <div className="spg-flow-head">
           <h2 id="spg-etapes">Comment se passe la création de votre site</h2>
           <p>Quatre étapes, du premier appel à la mise en ligne. Vous savez toujours où en est votre projet.</p>
         </div>
-        {/* Un indicateur d'étapes vertical : un repère numéroté par étape, reliés par une ligne */}
-        <ol className="spg-stepper">
-          {page.steps.map((step, i) => (
-            <li key={step.title} className={i === 0 ? "is-first" : undefined}>
-              <span className="spg-step-mark" aria-hidden="true">
-                {i + 1}
-              </span>
-              <div>
-                <h3>
-                  <span className="sr-only">Étape {i + 1} : </span>
-                  {step.title}
-                </h3>
-                <p>{step.text}</p>
-                {i === 0 && (
-                  <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-step-btn">
-                    <CalendarCheck size={15} aria-hidden="true" /> Réserver ce premier appel
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
+        {/* Les étapes en zigzag, reliées par des flèches en pointillés */}
+        <ol className="spg-flow">
+          {page.steps.map((step, i) => {
+            const Icon = STEP_ICONS[i] ?? Rocket;
+            return (
+              <li key={step.title} className={i === 0 || i === 3 ? "is-lime" : undefined}>
+                <span className="spg-flow-pill" aria-hidden="true">
+                  {step.tag}
+                </span>
+                <div className="spg-flow-body">
+                  <h3>
+                    <span className="spg-flow-icon" aria-hidden="true">
+                      <Icon size={19} strokeWidth={1.7} />
+                    </span>
+                    <span>
+                      {i + 1} {step.title}
+                    </span>
+                  </h3>
+                  <p>{step.text}</p>
+                </div>
+                {i < page.steps.length - 1 && <span className="spg-flow-link" aria-hidden="true" />}
+              </li>
+            );
+          })}
         </ol>
       </section>
 

@@ -1,5 +1,5 @@
 "use client";
-// La section « Ce que disent mes clients » : un grand titre, puis l'avis choisi
+// La section « Ce qu’on dit de mon travail » : un grand titre, puis l'avis choisi
 // (guillemets, texte, pastille noire avec le nom) et un bouton « suivant » qui fait défiler les avis
 // en boucle. Données : lib/testimonials.ts
 // Styles : app/styles/testimonials.css
@@ -29,7 +29,7 @@ export function Testimonials() {
   return (
     <section id="avis" className="ts section-anchor" aria-labelledby="avis-title">
       <div className="wrap" aria-live="polite">
-        <h2 id="avis-title">{en ? "What my clients say" : "Ce que disent mes clients"}</h2>
+        <h2 id="avis-title">{en ? "What people say about my work" : "Ce qu’on dit de mon travail"}</h2>
 
         <figure className="ts-body">
           <span className="ts-quote" aria-hidden="true">

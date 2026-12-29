@@ -2,7 +2,12 @@
 
 .spg {
   --lime: #d5f82c;
-  padding: 130px 0 90px;
+  padding: 120px 0 90px;
+}
+/* Le haut de page : une colonne centrée, comme une page d'article */
+.spg-hero {
+  width: min(1000px, calc(100% - 40px));
+  margin: 0 auto;
 }
 .spg em {
   font-family: var(--font-serif), Georgia, serif;
@@ -45,9 +50,9 @@
   box-shadow: 0 0 0 3px rgba(213, 248, 44, 0.45);
 }
 .spg h1 {
-  max-width: 900px;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 500;
+  max-width: 940px;
+  font-size: clamp(2rem, 3.7vw, 2.9rem);
+  font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.15;
   text-wrap: balance;
@@ -56,7 +61,7 @@
 .spg h1 mark {
   color: var(--ink);
   background: var(--lime);
-  padding: 0 0.08em;
+  padding: 0 0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -128,6 +133,16 @@
 .spg-btn-lime {
   background: var(--lime);
   color: var(--ink);
+}
+/* Le bouton du haut : une pastille claire avec une flèche */
+.spg-btn-pill {
+  border: 1px solid rgba(20, 20, 25, 0.14);
+  background: #f6f6f3;
+  color: var(--ink);
+  font-weight: 400;
+}
+.spg-btn-pill:hover {
+  background: #ececE6;
 }
 .spg-btn-light {
   border: 1px solid rgba(20, 20, 25, 0.12);

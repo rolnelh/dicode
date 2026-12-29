@@ -3,7 +3,7 @@
 // Styles : app/styles/service-page.css
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
@@ -30,10 +30,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
   return (
     <article className="spg">
       {/* 1. Le titre et l'appel à l'action */}
-      <header className="spg-hero wrap">
-        <nav className="spg-crumbs" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> <span aria-hidden="true">/</span> <Link href="/#services">Services</Link>
-        </nav>
+      <header className="spg-hero">
         <h1>
           <Highlighted text={page.title} words={page.highlights} />
         </h1>
@@ -52,8 +49,8 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           <Rich text={page.intro} />
         </p>
         <div className="spg-actions">
-          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-lime">
-            <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel gratuit
+          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-pill">
+            Réserver un appel gratuit <ArrowRight size={16} aria-hidden="true" />
           </a>
           <a href="#spg-projets" className="spg-link">
             Voir mes réalisations

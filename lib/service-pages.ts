@@ -23,7 +23,8 @@ export type ServicePage = {
   /** Pour qui est ce service */
   audience: { title: string; text: string }[];
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
-  included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; text: string }[];
+  /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
+  included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; sub: string }[];
   /** Les étapes */
   steps: { title: string; text: string }[];
   /** Les projets à montrer (slugs de lib/content.ts) */
@@ -63,36 +64,12 @@ export const servicePages: ServicePage[] = [
       },
     ],
     included: [
-      {
-        icon: "palette",
-        title: "Une identité qui vous ressemble",
-        text: "Couleurs, typographie, ton des textes : la maquette part de votre marque et de vos clients, pas d’un thème acheté en ligne.",
-      },
-      {
-        icon: "phone",
-        title: "Pensé d’abord pour le téléphone",
-        text: "Chaque page est conçue sur un petit écran avant d’être agrandie : menus, boutons et textes restent faciles à utiliser d’une seule main.",
-      },
-      {
-        icon: "search",
-        title: "Visible sur Google dès le lancement",
-        text: "Titres, descriptions, sitemap et balisage sont prêts le jour de la mise en ligne, et je déclare votre site dans Google Search Console.",
-      },
-      {
-        icon: "gauge",
-        title: "Léger et rapide",
-        text: "Images compressées et code écrit sur mesure : votre site s’ouvre vite, même sur une connexion mobile moyenne.",
-      },
-      {
-        icon: "message",
-        title: "Vos clients vous écrivent en un geste",
-        text: "Un bouton WhatsApp toujours visible, un formulaire court ou un agenda en ligne : vous choisissez comment on vous contacte.",
-      },
-      {
-        icon: "support",
-        title: "Un suivi après la mise en ligne",
-        text: "Hébergement, nom de domaine, petites mises à jour : je reste votre contact après le lancement pour faire évoluer le site.",
-      },
+      { icon: "palette", title: "Design", sub: "sur mesure" },
+      { icon: "phone", title: "Mobile", sub: "en priorité" },
+      { icon: "search", title: "Visible", sub: "sur Google" },
+      { icon: "gauge", title: "Chargement", sub: "rapide" },
+      { icon: "message", title: "Contact", sub: "en un clic" },
+      { icon: "support", title: "Suivi", sub: "après lancement" },
     ],
     steps: [
       {

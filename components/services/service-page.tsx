@@ -111,16 +111,22 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </section>
 
       {/* 3. Ce qui est inclus */}
-      <section className="spg-block wrap" aria-labelledby="spg-inclus">
-        <h2 id="spg-inclus">Ce qui est inclus dans votre site</h2>
+      <section className="spg-block spg-included-block wrap" aria-labelledby="spg-inclus">
+        <h2 id="spg-inclus">
+          Ce qui est inclus
+          <br />
+          dans <em>votre site</em>
+        </h2>
         <ul className="spg-included">
           {page.included.map((item, i) => {
             const Icon = INCLUDED_ICONS[item.icon];
             return (
               <li key={item.title} className={`tone-${i % 6}`}>
-                <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+                <h3>
+                  {item.title}
+                  <span>{item.sub}</span>
+                </h3>
               </li>
             );
           })}
@@ -146,14 +152,30 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </section>
 
       {/* 4. Les étapes */}
-      <section className="spg-block wrap" aria-labelledby="spg-etapes">
-        <h2 id="spg-etapes">Comment se passe la création de votre site</h2>
-        <ol className="spg-steps">
+      <section className="spg-block spg-steps-block wrap" aria-labelledby="spg-etapes">
+        <div className="spg-steps-head">
+          <h2 id="spg-etapes">Comment se passe la création de votre site</h2>
+          <p>Quatre étapes, du premier appel à la mise en ligne. Vous savez toujours où en est votre projet.</p>
+        </div>
+        {/* Un indicateur d'étapes vertical : un repère numéroté par étape, reliés par une ligne */}
+        <ol className="spg-stepper">
           {page.steps.map((step, i) => (
-            <li key={step.title}>
-              <span className="spg-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+            <li key={step.title} className={i === 0 ? "is-first" : undefined}>
+              <span className="spg-step-mark" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div>
+                <h3>
+                  <span className="sr-only">Étape {i + 1} : </span>
+                  {step.title}
+                </h3>
+                <p>{step.text}</p>
+                {i === 0 && (
+                  <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-step-btn">
+                    <CalendarCheck size={15} aria-hidden="true" /> Réserver ce premier appel
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ol>

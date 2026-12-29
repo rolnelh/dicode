@@ -123,6 +123,12 @@ export function ArticleContent({ slug }: { slug: string }) {
           </section>
         ))}
         <p className="article-conclusion">{t.conclusion}</p>
+        {t.service && (
+          <p className="article-service">
+            {t.service.before}{" "}
+            <Link href="/services/creation-site-web">{t.service.label} →</Link>
+          </p>
+        )}
         <aside className="article-sources">
           <h2>
             {en

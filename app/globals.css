@@ -2074,6 +2074,18 @@ p {
   margin: 35px 0 !important;
   font-weight: 500;
 }
+/* La phrase avec le lien vers la page de service */
+.article-service {
+  margin: 0 0 35px !important;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #f3fae2;
+}
+.article-service a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .article-sources {
   border-top: 1px solid #e6ddea;
   padding-top: 10px;

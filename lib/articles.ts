@@ -13,6 +13,8 @@ export type ArticleTranslation = {
   intro: string;
   sections: ArticleSection[];
   conclusion: string;
+  /** Une phrase et un lien vers la page de service, après la conclusion (maillage interne) */
+  service?: { before: string; label: string };
   sources: ArticleSource[];
 };
 export type Article = {
@@ -94,6 +96,7 @@ export const articles: Article[] = [
       ],
       conclusion:
         "Avant de publier, rassemblez trois éléments : les parcours vérifiés, les problèmes encore ouverts et les limites connues du test. Cette trace donne une base concrète pour décider, corriger et vérifier à nouveau lors de la prochaine évolution.",
+      service: { before: "Ces vérifications font partie de chaque site que je livre.", label: "Voir comment je crée un site web" },
       sources: [
         {
           label: "Playwright : bonnes pratiques de test",
@@ -174,6 +177,7 @@ export const articles: Article[] = [
       ],
       conclusion:
         "Before publishing, gather three things: the journeys checked, the issues still open and the known limits of testing. This record provides a concrete basis for deciding, fixing and testing again when the product next changes.",
+      service: { before: "These checks are part of every website I deliver.", label: "See how I build a website (page in French)" },
       sources: [
         {
           label: "Playwright: testing best practices",
@@ -379,6 +383,7 @@ export const articles: Article[] = [
         }
       ],
       "conclusion": "La démarche que je veux défendre est simple : partir d’une idée claire, lui donner une forme, utiliser l’IA pour explorer et avancer, puis prendre le temps de comprendre et de vérifier. Apprendre plus vite, c’est pouvoir réutiliser ce qu’on vient de découvrir sur le problème suivant. C’est cette autonomie que je cherche à développer en même temps que mes sites.",
+      "service": { "before": "C’est avec cette démarche que je construis les sites de mes clients.", "label": "Découvrir ma création de sites web" },
       "sources": [
         {
           "label": "MDN : les bases pour apprendre le développement web",
@@ -448,6 +453,7 @@ export const articles: Article[] = [
         }
       ],
       "conclusion": "The approach I want to advocate is straightforward: start with a clear idea, give it a shape, use AI to explore and move forward, then take time to understand and verify. Learning faster means being able to reuse what you have just discovered on the next problem. That is the independence I aim to develop alongside my websites.",
+      "service": { "before": "This is the approach I use to build my clients’ websites.", "label": "Discover my website creation service (page in French)" },
       "sources": [
         {
           "label": "MDN: getting started with web development",

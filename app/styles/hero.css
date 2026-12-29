@@ -1,202 +1,148 @@
 /* ===== Section d'accueil (components/sections/hero.tsx) ===== */
+/* Charte du logo : noir (--ink), blanc et vert citron (--lime). */
 
-.hx {
-  padding: 130px 0 80px;
-}
-.hx-inner {
+.hero-v3 {
+  --lime: #d5f82c;
   position: relative;
-  min-width: 0;
-  display: grid;
-  justify-items: center;
+  margin-top: -76px; /* le fond passe sous la nav */
+  padding-top: 150px;
+  overflow: hidden;
+  background: #fff; /* fond blanc uni */
 }
 
-/* Le titre en blocs */
-.hx h1 {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  font-size: clamp(2.3rem, 7.4vw, 6rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-.hx-eyebrow {
-  margin-bottom: 22px;
-  padding: 7px 16px;
-  border-radius: 99px;
-  background: var(--lavender);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.hx-line {
+/* --- 1. Le titre et le bouton --- */
+.hero-v3-inner {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  text-align: center;
 }
-.hx-block {
-  padding: 0.1em 0.32em 0.16em;
-  border-radius: 0.3em;
-  white-space: nowrap;
+.hero-v3 h1 {
+  max-width: 1080px;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.22;
+  text-wrap: balance;
 }
-.hx-block.is-outline {
-  border: 2px solid var(--ink);
-  border-radius: 0.3em 0.1em 0.1em 0.3em;
-}
-.hx-block.is-dark {
-  background: var(--ink);
-  color: #fff;
-}
-.hx-line:first-of-type .hx-block.is-dark {
-  border-radius: 0.1em 99px 99px 0.1em;
-}
-.hx-line + .hx-line .hx-block.is-dark {
-  border-radius: 0.3em 0.1em 0.1em 0.3em;
-}
-/* La pastille ronde avec le logo, au bout de la 2e ligne */
-.hx-badge {
-  display: grid;
-  place-items: center;
-  width: 1.15em;
-  height: 1.15em;
-  border-radius: 50%;
-  background: var(--lime);
+/* Le public visé, surligné en vert citron */
+.hero-v3 h1 mark {
   color: var(--ink);
-  animation: hx-spin 14s linear infinite;
+  background: var(--lime);
+  padding: 0 0.14em;
+  border-radius: 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-.hx-badge svg {
-  width: 52%;
-  height: auto;
+/* L'icône du logo glissée dans le titre */
+.hero-v3-icon {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  vertical-align: -0.08em;
+  color: var(--ink);
 }
-@keyframes hx-spin {
-  to { transform: rotate(360deg); }
+.hero-v3-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-
-/* Les étiquettes de clients autour du titre */
-.hx-tags {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hx-tag {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px 5px 5px;
-  border-radius: 99px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  box-shadow: 0 8px 20px rgba(20, 20, 25, 0.06);
-  animation: hx-float 6s ease-in-out infinite;
-}
-.hx-tag-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-}
-.hx-tag.tone-lime { background: #eef9c4; }
-.hx-tag.tone-pink { background: #fde9ec; }
-.hx-tag.tone-blue { background: #e4effd; }
-.hx-tag.tone-cream { background: #f8f4d8; }
-.hx-tag.tone-lavender { background: #efeafb; }
-.hx-tag.is-tl { top: 40px; left: 4%; }
-.hx-tag.is-tr { top: 10px; right: 6%; animation-delay: -1.5s; }
-.hx-tag.is-bl { top: 290px; left: 0; animation-delay: -3s; }
-.hx-tag.is-br { top: 220px; right: 0; animation-delay: -4.5s; }
-.hx-tag.is-bm { top: -6px; left: 22%; animation-delay: -2.2s; }
-@keyframes hx-float {
-  50% { transform: translateY(-8px); }
+.hero-v3-subtitle {
+  max-width: 520px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
-/* Le texte et les boutons */
-.hx-bottom {
+.hero-v3-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  width: min(880px, 100%);
-  margin-top: 56px;
-}
-.hx-bottom p {
-  max-width: 440px;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #4a4a52;
-}
-.hx-actions {
-  display: grid;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
-  min-width: 240px;
+  margin-top: 26px;
 }
-.hx-btn {
+.hero-v3-book,
+.hero-v3-projects {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
-  border-radius: 99px;
-  font-size: 0.9rem;
+  padding: 11px 22px;
+  border-radius: 99px; /* même arrondi que les boutons du header */
   font-weight: 500;
-  transition: transform 0.2s ease, background 0.2s ease;
+  font-size: 0.88rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
-.hx-btn.is-main {
-  background: var(--ink);
-  color: #fff;
-}
-.hx-btn.is-main:hover {
-  background: #2a2a33;
-}
-.hx-btn.is-alt {
-  border: 1.5px solid var(--ink);
+.hero-v3-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--lime);
   color: var(--ink);
+  box-shadow: 0 8px 18px rgba(213, 248, 44, 0.3);
 }
-.hx-btn.is-alt:hover {
-  background: var(--lavender);
+.hero-v3-projects {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
-.hx-btn:hover {
+.hero-v3-book:hover,
+.hero-v3-projects:hover {
   transform: translateY(-2px);
 }
+.hero-v3-projects:hover {
+  background: #f3f3f0;
+}
 
-@media (max-width: 980px) {
-  .hx-tags {
+/* --- 2. Les interfaces côte à côte --- */
+.hero-v3-shots {
+  display: flex;
+  gap: 12px;
+  width: min(1400px, calc(100% - 32px));
+  margin: 64px auto 0;
+  padding: 0 0 72px;
+  list-style: none;
+}
+.hero-v3-shots li {
+  position: relative;
+  flex-basis: 0; /* flex-grow (dans le composant) = format de l'image */
+  min-width: 0;
+}
+.hero-v3-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+
+/* --- Tablette et mobile --- */
+@media (max-width: 900px) {
+  .hero-v3 {
+    padding-top: 130px;
+  }
+  .hero-v3-shots {
+    margin-top: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-v3-subtitle {
+    font-size: 0.92rem;
+  }
+  /* sur mobile, la rangée défile au doigt */
+  .hero-v3-shots {
+    width: 100%;
+    gap: 10px;
+    padding: 0 16px 56px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hero-v3-shots::-webkit-scrollbar {
     display: none;
   }
-}
-@media (max-width: 700px) {
-  .hx {
-    padding: 120px 0 56px;
-  }
-  .hx h1 {
-    font-size: min(8.2vw, 3rem);
-    gap: 4px;
-  }
-  .hx-line {
-    gap: 4px;
-  }
-  .hx-block.is-outline {
-    border-width: 1.5px;
-  }
-  .hx-eyebrow {
-    font-size: 0.75rem;
-  }
-  .hx-bottom {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    margin-top: 36px;
-  }
-  .hx-bottom p {
-    margin: 0 auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hx-badge,
-  .hx-tag {
-    animation: none;
+  .hero-v3-shots li {
+    flex: 0 0 82vw !important;
+    scroll-snap-align: center;
   }
 }

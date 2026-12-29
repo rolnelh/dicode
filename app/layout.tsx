@@ -10,6 +10,7 @@ import "./globals.css";
 // Les styles des sections refaites, un fichier par section :
 import "./styles/header.css";
 import "./styles/hero.css";
+import "./styles/block-hero.css";
 import "./styles/projects.css";
 import "./styles/process.css";
 import "./styles/services.css";

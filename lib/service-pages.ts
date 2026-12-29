@@ -36,7 +36,7 @@ export const servicePages: ServicePage[] = [
     seoTitle: "Création de site web à Cotonou, Bénin · Développeur freelance",
     seoDescription:
       "Création de site web sur mesure à Cotonou : site vitrine, landing page ou interface SaaS, rapide, adapté au mobile et bien référencé sur Google. Devis gratuit.",
-    eyebrow: "Création de site web · Cotonou, Bénin",
+    eyebrow: "Création de sites web sur mesure à Cotonou, Bénin",
     title: "Création de sites web professionnels sur mesure à Cotonou, Bénin",
     highlights: ["Création", "sites web"],
     lead: "Votre site est souvent le premier contact avec un client : en quelques secondes, il doit rassurer et donner envie de vous écrire.",

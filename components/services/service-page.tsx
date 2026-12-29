@@ -4,10 +4,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
+  Accessibility,
   ArrowUpRight,
   CalendarCheck,
   Gauge,
+  LayoutDashboard,
   LifeBuoy,
   MessagesSquare,
   MessageCircle,
@@ -18,12 +19,14 @@ import {
   Code2,
   SearchCheck,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { site } from "@/lib/site";
 import { Flag } from "@/components/ui/flags";
+import { Logo } from "@/components/ui/logo";
 import { LighthouseScores } from "@/components/services/lighthouse-scores";
 
 // L'icône de chaque élément de « Ce qui est inclus ».
@@ -35,6 +38,15 @@ const INCLUDED_ICONS = {
   message: MessageCircle,
   support: LifeBuoy,
 };
+
+// Les étiquettes autour du titre du hero.
+const HERO_TAGS = [
+  { label: "Interfaces SaaS", icon: LayoutDashboard, tone: "lime", pos: "tl" },
+  { label: "Sur mesure", icon: Sparkles, tone: "pink", pos: "tr" },
+  { label: "Accessibilité", icon: Accessibility, tone: "blue", pos: "bl" },
+  { label: "Performances", icon: Gauge, tone: "cream", pos: "br" },
+  { label: "SEO", icon: SearchCheck, tone: "lavender", pos: "bm" },
+];
 
 // L'icône de chaque étape, dans l'ordre.
 const STEP_ICONS = [PhoneCall, PenTool, Code2, Rocket];
@@ -58,13 +70,51 @@ export function ServicePageView({ page }: { page: ServicePage }) {
 
   return (
     <article className="spg">
-      {/* 1. Le titre et l'appel à l'action */}
-      <header className="spg-hero">
-        <h1>
-          <Highlighted text={page.title} words={page.highlights} />
-        </h1>
+      {/* 1. Le hero : un grand titre en blocs, des étiquettes autour, un texte et deux boutons */}
+      <section className="hx">
+        <div className="hx-inner wrap">
+          <ul className="hx-tags" aria-label="Ce que chaque site inclut">
+            {HERO_TAGS.map((t) => (
+              <li key={t.label} className={`hx-tag is-${t.pos} tone-${t.tone}`}>
+                <span className="hx-tag-avatar">
+                  <t.icon size={15} strokeWidth={2} aria-hidden="true" />
+                </span>
+                <span className="hx-tag-label">{t.label}</span>
+              </li>
+            ))}
+          </ul>
 
-        {/* L'auteur : une vraie personne derrière la page */}
+          <h1>
+            <span className="hx-eyebrow">{page.eyebrow}</span>
+            <span className="hx-line">
+              <span className="hx-block is-outline">Des sites</span>
+              <span className="hx-block is-dark">pensés</span>
+            </span>
+            <span className="hx-line">
+              <span className="hx-block is-dark">pour vos clients.</span>
+              <span className="hx-badge" aria-hidden="true">
+                <Logo variant="mark" strokeWidth={14} />
+              </span>
+            </span>
+          </h1>
+
+          <div className="hx-bottom">
+            <p>{page.lead}</p>
+            <div className="hx-actions">
+              <a href={site.booking} target="_blank" rel="noopener noreferrer" className="hx-btn is-main">
+                <CalendarCheck size={17} strokeWidth={2} aria-hidden="true" />
+                Réserver un appel gratuit
+              </a>
+              <a href="#spg-projets" className="hx-btn is-alt">
+                Voir mes réalisations <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* L'auteur et la présentation : une vraie personne derrière la page */}
+      <div className="spg-hero">
         <div className="spg-author">
           <Image src="/images/dieudonne-avatar.webp" alt="Dieudonné Houndagnon" width={64} height={64} />
           <div>
@@ -72,20 +122,10 @@ export function ServicePageView({ page }: { page: ServicePage }) {
             <span>Développeur web freelance · Dicode</span>
           </div>
         </div>
-
-        <p className="spg-lead">{page.lead}</p>
         <p className="spg-intro">
           <Rich text={page.intro} />
         </p>
-        <div className="spg-actions">
-          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="spg-btn spg-btn-pill">
-            Réserver un appel gratuit <ArrowRight size={16} aria-hidden="true" />
-          </a>
-          <a href="#spg-projets" className="spg-link">
-            Voir mes réalisations
-          </a>
-        </div>
-      </header>
+      </div>
 
       {/* Les chiffres */}
       <ul className="spg-stats wrap" aria-label="En quelques chiffres">

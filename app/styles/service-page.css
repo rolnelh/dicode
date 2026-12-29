@@ -262,6 +262,50 @@
   color: var(--ink);
 }
 
+/* Ce qui est inclus : une grille sombre de 6 cases séparées par de fines lignes */
+.spg-included {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  padding: 0;
+  list-style: none;
+  border-radius: 24px;
+  background: #151517;
+}
+.spg-included li {
+  padding: clamp(26px, 3vw, 36px);
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.spg-included li:nth-child(3n) {
+  border-right: 0;
+}
+.spg-included li:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+.spg-included-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 26px;
+  border-radius: 11px;
+  background: rgba(213, 248, 44, 0.12);
+  color: var(--lime);
+}
+.spg-included h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.spg-included p {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #a9a9b1;
+}
+
 /* Les étapes */
 .spg-steps {
   display: grid;
@@ -403,11 +447,41 @@
 }
 
 @media (max-width: 980px) {
+  .spg-included {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .spg-included li:nth-child(3n) {
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .spg-included li:nth-child(2n) {
+    border-right: 0;
+  }
+  .spg-included li:nth-last-child(-n + 3) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .spg-included li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
   .spg-grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
   .spg-steps {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .spg-included {
+    grid-template-columns: 1fr;
+  }
+  .spg-included li,
+  .spg-included li:nth-child(3n) {
+    border-right: 0;
+  }
+  .spg-included li:nth-last-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .spg-included li:last-child {
+    border-bottom: 0;
   }
 }
 @media (max-width: 760px) {

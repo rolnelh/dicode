@@ -3,12 +3,33 @@
 // Styles : app/styles/service-page.css
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CalendarCheck, Check, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarCheck,
+  ChevronDown,
+  Gauge,
+  LifeBuoy,
+  MessageCircle,
+  Palette,
+  SearchCheck,
+  Smartphone,
+} from "lucide-react";
 import type { ServicePage } from "@/lib/service-pages";
 import { projects } from "@/lib/content";
 import { showcase } from "@/lib/project-showcase";
 import { site } from "@/lib/site";
 import { Flag } from "@/components/ui/flags";
+
+// L'icône de chaque élément de « Ce qui est inclus ».
+const INCLUDED_ICONS = {
+  palette: Palette,
+  phone: Smartphone,
+  search: SearchCheck,
+  gauge: Gauge,
+  message: MessageCircle,
+  support: LifeBuoy,
+};
 
 // Surligne en vert citron les mots choisis du titre.
 function Highlighted({ text, words }: { text: string; words: string[] }) {
@@ -92,16 +113,19 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       {/* 3. Ce qui est inclus */}
       <section className="spg-block wrap" aria-labelledby="spg-inclus">
         <h2 id="spg-inclus">Ce qui est inclus dans votre site</h2>
-        <ul className="spg-grid spg-grid-3">
-          {page.included.map((item) => (
-            <li key={item.title} className="spg-card spg-card-check">
-              <span className="spg-check" aria-hidden="true">
-                <Check size={16} strokeWidth={2.4} />
-              </span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
+        <ul className="spg-included">
+          {page.included.map((item) => {
+            const Icon = INCLUDED_ICONS[item.icon];
+            return (
+              <li key={item.title}>
+                <span className="spg-included-icon" aria-hidden="true">
+                  <Icon size={19} strokeWidth={1.8} />
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

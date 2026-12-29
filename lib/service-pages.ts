@@ -22,8 +22,8 @@ export type ServicePage = {
   stats: { value: string; label: string; flags?: ("bj" | "ch" | "fr" | "my")[] }[];
   /** Pour qui est ce service */
   audience: { title: string; text: string }[];
-  /** Ce qui est inclus */
-  included: { title: string; text: string }[];
+  /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
+  included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; text: string }[];
   /** Les étapes */
   steps: { title: string; text: string }[];
   /** Les projets à montrer (slugs de lib/content.ts) */
@@ -64,28 +64,34 @@ export const servicePages: ServicePage[] = [
     ],
     included: [
       {
-        title: "Un design sur mesure",
-        text: "Une maquette créée pour votre activité, sans thème générique, que vous validez avant le développement.",
+        icon: "palette",
+        title: "Une identité qui vous ressemble",
+        text: "Couleurs, typographie, ton des textes : la maquette part de votre marque et de vos clients, pas d’un thème acheté en ligne.",
       },
       {
-        title: "Adapté au mobile",
-        text: "La plupart de vos visiteurs arrivent depuis un téléphone : chaque page est pensée et testée d’abord sur mobile.",
+        icon: "phone",
+        title: "Pensé d’abord pour le téléphone",
+        text: "Chaque page est conçue sur un petit écran avant d’être agrandie : menus, boutons et textes restent faciles à utiliser d’une seule main.",
       },
       {
-        title: "Rapide à charger",
-        text: "Des images optimisées et un code léger, pour un site qui s’affiche vite, même avec une connexion moyenne.",
+        icon: "search",
+        title: "Visible sur Google dès le lancement",
+        text: "Titres, descriptions, sitemap et balisage sont prêts le jour de la mise en ligne, et je déclare votre site dans Google Search Console.",
       },
       {
-        title: "Prêt pour Google",
-        text: "Titres, descriptions, structure des pages, sitemap et données structurées : les bases du référencement sont en place dès la mise en ligne.",
+        icon: "gauge",
+        title: "Léger et rapide",
+        text: "Images compressées et code écrit sur mesure : votre site s’ouvre vite, même sur une connexion mobile moyenne.",
       },
       {
-        title: "Le contact en un clic",
-        text: "Bouton WhatsApp, formulaire, prise de rendez-vous : vos visiteurs vous joignent sans chercher.",
+        icon: "message",
+        title: "Vos clients vous écrivent en un geste",
+        text: "Un bouton WhatsApp toujours visible, un formulaire court ou un agenda en ligne : vous choisissez comment on vous contacte.",
       },
       {
-        title: "Mise en ligne et suivi",
-        text: "Je m’occupe de l’hébergement, du nom de domaine et de la mise en ligne, puis je reste disponible pour les ajustements.",
+        icon: "support",
+        title: "Un suivi après la mise en ligne",
+        text: "Hébergement, nom de domaine, petites mises à jour : je reste votre contact après le lancement pour faire évoluer le site.",
       },
     ],
     steps: [

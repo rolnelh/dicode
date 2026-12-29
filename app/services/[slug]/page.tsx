@@ -1,4 +1,4 @@
-// Une page de service (ex. /services/creation-site-web-cotonou).
+// Une page de service (ex. /services/creation-site-web).
 // Le contenu vient de lib/service-pages.ts ; la mise en page de components/services/service-page.tsx.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

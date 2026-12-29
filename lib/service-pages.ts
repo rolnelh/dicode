@@ -34,7 +34,7 @@ export type ServicePage = {
 
 export const servicePages: ServicePage[] = [
   {
-    slug: "creation-site-web-cotonou",
+    slug: "creation-site-web",
     seoTitle: "Création de site web à Cotonou, Bénin · Développeur freelance",
     seoDescription:
       "Création de site web sur mesure à Cotonou : site vitrine, landing page ou interface SaaS, rapide, adapté au mobile et bien référencé sur Google. Devis gratuit.",

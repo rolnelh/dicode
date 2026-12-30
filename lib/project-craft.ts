@@ -1,25 +1,45 @@
+// Les coulisses de chaque projet, affichées en bas de sa page (/projets/…) :
+// les technologies, les polices, les couleurs, mon rôle et les étapes du design.
+// Composant qui les affiche : components/projects/project-craft.tsx
+//
+// Les projets sont rangés par adresse (slug), la même que dans lib/content.ts.
+// Les valeurs (couleurs, polices…) viennent du code des projets ou de ce qu'on observe sur leur site.
 import type { Language } from "@/components/language-provider";
 
+// Un texte en deux langues : { fr: "…", en: "…" }
 type Localized = Record<Language, string>;
+
+// Les textes d'un projet dans une langue
 type CraftCopy = {
+  /** Mon rôle sur le projet */
   role: string;
+  /** Une précision sur ce rôle (facultatif) */
   roleNote?: string;
+  /** Les étapes du design : un titre et un texte pour chacune */
   design: { title: string; text: string }[];
+  /** La phrase sous la liste des technologies */
   stackNote: string;
+  /** Le titre de la liste des technologies (facultatif) */
   stackTitle?: string;
+  /** La phrase sous les polices */
   fontNote: string;
+  /** La phrase sous les couleurs */
   paletteNote: string;
 };
 
+// Tout ce qu'on sait d'un projet
 export type ProjectCraftDetails = {
   technologies: string[];
+  /** Les polices : leur nom et à quoi elles servent */
   fonts: { name: string; usage: Localized }[];
+  /** Les couleurs : leur code (#…) et leur nom */
   palette: { hex: string; name: Localized }[];
+  /** Les liens vers les sources (site, dépôt GitHub…) */
   sources: { url: string; label: Localized }[];
+  /** Les textes, en français (fr) et en anglais (en) */
   copy: Record<Language, CraftCopy>;
 };
 
-/** Scope and exact values are grounded in project source or qualified observations. */
 export const projectCraft: Record<string, ProjectCraftDetails> = {
   "fiacre-studio": {
     technologies: ["Next.js", "React", "Tailwind CSS"],

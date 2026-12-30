@@ -1,11 +1,20 @@
+// Les contenus en français du site : les services, les projets et les besoins du formulaire.
+//
+// Où modifier quoi :
+// - « services » : les 4 cartes de la section Services de l'accueil ;
+// - « projects » : tous les projets (cartes de l'accueil et pages /projets/…) ;
+// - « needs » : la liste « Votre besoin » du formulaire de contact.
+// La version anglaise de ces textes est dans lib/localized-content.ts.
 import { lexpoGallery } from "./lexpo-gallery";
 
+// Les 4 services, dans l'ordre d'affichage.
+// title = le titre ; accent = le mot du titre mis en italique ; label = le texte du petit badge ;
+// tags = les étiquettes, séparées par « · ».
 export const services = [
   {
     title: "Création de sites web",
     text: "Un site sur mesure pour présenter votre activité, mettre en valeur votre offre et faciliter la prise de contact.",
     tags: "Site vitrine · Landing page · Interfaces SaaS sur mesure",
-    tone: "butter",
     accent: "sites web",
     label: "Sites web",
   },
@@ -13,7 +22,6 @@ export const services = [
     title: "Refonte & expérience utilisateur",
     text: "Une interface plus claire, une navigation simplifiée et un affichage soigné sur ordinateur comme sur mobile.",
     tags: "Design · Responsive · Arborescence",
-    tone: "lavender",
     accent: "Refonte",
     label: "Refonte",
   },
@@ -21,7 +29,6 @@ export const services = [
     title: "Reprise & finalisation",
     text: "Je reprends votre site ou votre interface SaaS pour corriger les bugs, intégrer vos API et préparer la mise en ligne.",
     tags: "Corrections · Intégration · Déploiement",
-    tone: "ice",
     accent: "finalisation",
     label: "Reprise",
   },
@@ -29,11 +36,12 @@ export const services = [
     title: "Optimisation SEO & performance",
     text: "Des pages bien structurées, rapides et lisibles par Google : balises, contenus, liens internes et vitesse de chargement pour être trouvé plus facilement.",
     tags: "SEO technique · Core Web Vitals · Performances",
-    tone: "mint",
     accent: "SEO",
     label: "SEO",
   },
 ];
+// Une image de la galerie d'un projet (page /projets/…).
+// Les champs « En » sont la version anglaise. sourceUrl : lien vers la page d'origine de la capture.
 export type ProjectGalleryView = {
   image: string;
   fullImage?: string;
@@ -48,8 +56,11 @@ export type ProjectGalleryView = {
   sourceUrl?: string;
 };
 
+// Un projet. Seuls les champs avec « ? » sont facultatifs.
 export type Project = {
+  /** L'adresse de la page : /projets/<slug> */
   slug: string;
+  /** "mobile" pour une application mobile (affichage différent) */
   platform?: "web" | "mobile";
   name: string;
   category: string;
@@ -61,10 +72,14 @@ export type Project = {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
+  /** concept = maquette, screenshot = capture du site, presentation = image de présentation */
   kind: "concept" | "screenshot" | "presentation";
   tags: readonly string[];
+  /** Le lien vers le site en ligne, ou null s'il n'y en a pas */
   url: string | null;
+  /** Une précision affichée sur la page du projet (ex. « refonte personnelle ») */
   note?: string;
+  /** Une deuxième image, affichée sous la première */
   secondaryImage?: {
     image: string;
     imageAlt: string;
@@ -72,6 +87,7 @@ export type Project = {
     imageHeight: number;
   };
   gallery?: readonly ProjectGalleryView[];
+  /** Une vidéo de présentation (fichier dans public/) */
   video?: {
     src: string;
     poster: string;
@@ -81,6 +97,7 @@ export type Project = {
     captionEn: string;
   };
 };
+// La liste des projets. L'ordre ici est l'ordre d'affichage.
 export const projects: readonly Project[] = [
   {
     slug: "baobab",
@@ -391,6 +408,8 @@ export const projects: readonly Project[] = [
     ]
   },
 ];
+// Les choix de la liste « Votre besoin » du formulaire de contact.
+// Attention : ces valeurs sont aussi vérifiées par le serveur (app/api/contact/route.ts).
 export const needs = [
   "Création de site web",
   "Refonte de site",

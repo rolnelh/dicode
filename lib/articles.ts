@@ -1,10 +1,19 @@
+// Les articles du blog (/articles), en français et en anglais.
+//
+// Pour ajouter un article : copiez un bloc { slug: …, fr: {…}, en: {…} } dans « articles »,
+// puis changez l'adresse (slug), la date et les textes.
+// Chaque article est fait d'une introduction, de sections (titre + paragraphes, et parfois
+// une liste à puces et des sources), d'une conclusion et de ses sources.
+// Une source citée : le texte du lien et son adresse
 export type ArticleSource = { label: string; url: string };
+// Une partie de l'article, avec son intertitre
 export type ArticleSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   sources?: ArticleSource[];
 };
+// Le contenu d'un article dans une langue
 export type ArticleTranslation = {
   title: string;
   description: string;
@@ -13,14 +22,18 @@ export type ArticleTranslation = {
   intro: string;
   sections: ArticleSection[];
   conclusion: string;
-  /** Une phrase et un lien vers la page de service, après la conclusion (maillage interne) */
-  /** Lien vers une page de service (par défaut : création de site web) */
+  /** Une phrase et un lien vers une page de service, après la conclusion (maillage interne).
+   *  href : la page visée (par défaut : la création de site web) */
   service?: { before: string; label: string; href?: string };
   sources: ArticleSource[];
 };
+// Un article complet
 export type Article = {
+  /** L'adresse de la page : /articles/<slug> */
   slug: string;
+  /** Date de publication, au format AAAA-MM-JJ */
   publishedAt: string;
+  /** Date de mise à jour, au même format (facultatif) */
   updatedAt?: string;
   author: string;
   fr: ArticleTranslation;
@@ -469,6 +482,7 @@ export const articles: Article[] = [
   },
 ];
 
+// Retrouve un article à partir de son adresse (renvoie undefined s'il n'existe pas)
 export function getArticle(slug: string): Article | undefined {
   return articles.find((article) => article.slug === slug);
 }
@@ -481,9 +495,9 @@ export type ArticleCard = {
   en: { title: string; category: string };
 };
 export function articleCards(): ArticleCard[] {
-  return articles.map((a) => ({
-    slug: a.slug,
-    fr: { title: a.fr.title, category: a.fr.category },
-    en: { title: a.en.title, category: a.en.category },
+  return articles.map((article) => ({
+    slug: article.slug,
+    fr: { title: article.fr.title, category: article.fr.category },
+    en: { title: article.en.title, category: article.en.category },
   }));
 }

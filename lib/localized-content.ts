@@ -1,12 +1,21 @@
+// La version anglaise du site, et tous les petits textes de l'interface.
+//
+// Comment ça marche :
+// - les projets et les services sont écrits en français dans lib/content.ts ;
+//   ici, on ne garde que leur traduction anglaise (englishProjects, englishServices, englishNeeds) ;
+// - les fonctions getLocalized…() renvoient la bonne version selon la langue choisie ;
+// - « copy » contient les textes de l'interface (titres de sections, formulaire…) en FR et en EN.
+//   Pour changer un texte, modifiez-le dans copy.fr ET dans copy.en.
 import { needs, services, type Project } from "@/lib/content";
 import type { Language } from "@/components/language-provider";
 
-// Overlay only copy. Project URLs, images, dimensions and provenance remain
-// owned by lib/content.ts, so changing a visual never changes its translation.
+// Les textes d'un projet qui ont une traduction. Les images, liens et tailles restent dans
+// lib/content.ts : changer une image ne demande donc pas de toucher à la traduction.
 type ProjectCopy = Pick<
   Project,
   "category" | "summary" | "description" | "imageAlt" | "tags" | "note"
 >;
+// La traduction anglaise de chaque projet, rangée par adresse (slug).
 const englishProjects: Record<string, ProjectCopy> = {
   "fiacre-studio": {
     category: "Photographer portfolio · Mockup & development",
@@ -110,16 +119,17 @@ const englishProjects: Record<string, ProjectCopy> = {
   },
 };
 
-export function getLocalizedProject(
-  project: Project,
-  language: Language,
-): Project {
+// Renvoie le projet dans la langue choisie.
+// En anglais, on remplace les textes français par leur traduction (s'il y en a une).
+export function getLocalizedProject(project: Project, language: Language): Project {
   const translation = englishProjects[project.slug];
-  return language === "en" && translation
-    ? { ...project, ...translation }
-    : project;
+  if (language === "en" && translation) {
+    return { ...project, ...translation };
+  }
+  return project;
 }
 
+// La traduction des 4 services, dans le même ordre que lib/content.ts.
 const englishServices = [
   {
     title: "Custom websites",
@@ -150,12 +160,13 @@ const englishServices = [
     tags: "Technical SEO · Core Web Vitals · Performance",
   },
 ];
+// Renvoie les services dans la langue choisie.
 export function getLocalizedServices(language: Language) {
-  return services.map((service, index) =>
-    language === "en" ? { ...service, ...englishServices[index] } : service,
-  );
+  if (language === "fr") return services;
+  return services.map((service, index) => ({ ...service, ...englishServices[index] }));
 }
 
+// La traduction des choix « Votre besoin », dans le même ordre que lib/content.ts.
 const englishNeeds = [
   "New website",
   "Website redesign",
@@ -163,34 +174,28 @@ const englishNeeds = [
   "Rescue & completion",
   "Another project",
 ];
+// Les choix « Votre besoin » du formulaire.
+// value = ce qui est envoyé au serveur (toujours en français) ; label = ce qu'on affiche.
 export function getNeedOptions(language: Language) {
-  // Values remain compatible with the existing contact endpoint in either language.
-  return needs.map((value, index) => ({
-    value,
-    label: language === "en" ? englishNeeds[index] || value : value,
-  }));
-}
-export function getBudgetOptions(language: Language) {
-  const values = [
-    "À définir ensemble",
-    "Moins de 500 €",
-    "500 à 1 500 €",
-    "1 500 à 3 000 €",
-    "Plus de 3 000 €",
-  ];
-  const labels =
-    language === "en"
-      ? [
-          "Let’s work it out together",
-          "Under €500",
-          "€500–€1,500",
-          "€1,500–€3,000",
-          "Over €3,000",
-        ]
-      : values;
-  return values.map((value, index) => ({ value, label: labels[index] }));
+  return needs.map((value, index) => {
+    const label = language === "en" ? englishNeeds[index] : value;
+    return { value, label };
+  });
 }
 
+// Les choix « Budget » du formulaire, avec le même principe que ci-dessus.
+const budgetValues = ["À définir ensemble", "Moins de 500 €", "500 à 1 500 €", "1 500 à 3 000 €", "Plus de 3 000 €"];
+const budgetLabelsEn = ["Let’s work it out together", "Under €500", "€500–€1,500", "€1,500–€3,000", "Over €3,000"];
+
+export function getBudgetOptions(language: Language) {
+  return budgetValues.map((value, index) => {
+    const label = language === "en" ? budgetLabelsEn[index] : value;
+    return { value, label };
+  });
+}
+
+// Les textes de l'interface : copy.fr pour le français, copy.en pour l'anglais.
+// Les deux doivent avoir exactement les mêmes clés.
 export const copy = {
   fr: {
     services: {

@@ -1,62 +1,36 @@
 // Section 3 de la page Reprise : les 5 étapes d'intervention.
 // Au centre, une carte noire empilée = le projet terminé (étape 05, mise en ligne) avec une
-// barre d'avancement à 100 %. Autour, les étapes 01 à 04, chacune avec son livrable et un
-// petit anneau d'avancement. Styles : app/styles/reprise-page.css (.rp-steps…)
-import { ArrowUpRight, Check } from "lucide-react";
+// barre d'avancement à 100 %. Autour, les étapes 01 à 04 : numéro, titre, une phrase, le livrable. Styles : app/styles/reprise-page.css (.rp-steps…)
+import { Check } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 
 const steps = [
   {
     title: "Audit technique & UX",
-    text: "J’analyse votre dépôt GitHub, l’architecture du code généré et les parcours utilisateurs pour identifier ce qui bloque, ce qui est réutilisable et établir un plan d’action clair avant toute modification.",
-    deliverable: "Compte-rendu d’audit + devis fixe sans surprise.",
+    text: "J’analyse le code et les parcours pour savoir ce qui bloque et ce qu’on garde.",
+    deliverable: "Rapport d’audit + devis fixe",
   },
   {
-    title: "Reprise du design & Responsive",
-    text: "J’affine la hiérarchie visuelle, les espacements, les animations et l’ergonomie mobile pour supprimer l’effet « template IA » et donner à votre produit une image professionnelle qui inspire confiance.",
-    deliverable: "Interface soignée, cohérente et fluide sur mobile, tablette et ordinateur.",
+    title: "Design & responsive",
+    text: "J’efface l’effet « template IA » et je soigne l’affichage sur tous les écrans.",
+    deliverable: "Interface soignée et fluide",
   },
   {
-    title: "Correction des bugs & stabilisation",
-    text: "Je nettoie le code mort, résous les erreurs TypeScript/React, sécurise la gestion des états et élimine les comportements imprévisibles pour que chaque bouton et chaque page fonctionnent à 100 %.",
-    deliverable: "Code propre, maintenable et sans erreur console.",
+    title: "Bugs & stabilisation",
+    text: "Je corrige les erreurs et je nettoie le code pour que tout fonctionne.",
+    deliverable: "Code propre, zéro erreur console",
   },
   {
-    title: "Intégration des API & logique métier",
-    text: "Je connecte votre interface à votre écosystème réel : base de données (Supabase, MySQL), authentification, paiements (Stripe), envoi d’emails ou API externes, avec une validation stricte des données.",
-    deliverable: "Fonctionnalités complètes et sécurisées côté serveur.",
+    title: "API & logique métier",
+    text: "Je branche base de données, authentification, paiements et e-mails.",
+    deliverable: "Fonctionnalités complètes et sécurisées",
   },
   {
-    title: "QA, SEO technique & mise en ligne",
-    text: "Avant le lancement, je passe votre site au crible (tests multi-écrans, vitesse de chargement Core Web Vitals, balises SEO, nom de domaine et certificat SSL) pour une mise en production sereine.",
-    deliverable: "Site en ligne, rapide et prêt à accueillir vos premiers utilisateurs.",
+    title: "QA, SEO & mise en ligne",
+    text: "Tests multi-écrans, vitesse, SEO, domaine et SSL, puis lancement.",
+    deliverable: "Site en ligne, prêt pour vos clients",
   },
 ];
-
-// Un petit anneau rempli selon l'avancement (0 à 100).
-function Ring({ value }: { value: number }) {
-  const r = 15;
-  const c = 2 * Math.PI * r;
-  return (
-    <span className="rp-ring" aria-hidden="true">
-      <svg width="38" height="38" viewBox="0 0 38 38">
-        <circle cx="19" cy="19" r={r} fill="none" strokeWidth="4" className="rp-ring-track" />
-        <circle
-          cx="19"
-          cy="19"
-          r={r}
-          fill="none"
-          strokeWidth="4"
-          strokeLinecap="round"
-          className="rp-ring-value"
-          strokeDasharray={`${(c * value) / 100} ${c}`}
-          transform="rotate(-90 19 19)"
-        />
-      </svg>
-      <b>{value}%</b>
-    </span>
-  );
-}
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -72,28 +46,18 @@ export function RepriseSteps() {
       <ol className="rp-steps-grid">
         {steps.slice(0, 4).map((step, i) => (
           <li key={step.title} className={`rp-step is-${i + 1}`}>
-            <div className="rp-step-top">
-              <h3>
-                <span className="sr-only">Étape {num(i)} : </span>
-                {step.title}
-              </h3>
-              <span className="rp-step-go" aria-hidden="true">
-                <ArrowUpRight size={14} />
-              </span>
-            </div>
+            <span className="rp-step-n" aria-hidden="true">
+              {num(i)}
+              <small>/05</small>
+            </span>
+            <h3>
+              <span className="sr-only">Étape {num(i)} : </span>
+              {step.title}
+            </h3>
             <p>{step.text}</p>
-            <div className="rp-step-foot">
-              <div>
-                <strong>
-                  {num(i)}
-                  <small>/05</small>
-                </strong>
-                <span>
-                  <b>Livrable :</b> {step.deliverable}
-                </span>
-              </div>
-              <Ring value={(i + 1) * 20} />
-            </div>
+            <span className="rp-step-deliv">
+              <Check size={13} strokeWidth={2.6} aria-hidden="true" /> {step.deliverable}
+            </span>
           </li>
         ))}
 
@@ -130,9 +94,6 @@ export function RepriseSteps() {
               <span className="rp-step-num">05</span> {last.title}
             </h3>
             <p>{last.text}</p>
-            <p className="rp-step-deliv">
-              <b>Livrable :</b> {last.deliverable}
-            </p>
           </div>
         </li>
       </ol>

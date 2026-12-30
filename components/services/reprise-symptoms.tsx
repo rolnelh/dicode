@@ -1,46 +1,25 @@
 // Section 2 de la page Reprise : « Vous reconnaissez cette situation ? »
-// 4 cartes posées en quinconce sur deux colonnes, de part et d'autre d'une ligne en pointillés
-// avec un numéro pour chaque carte. Chaque carte : une pastille verticale (le mot-clé), une icône,
-// le titre, le texte, puis une petite maquette d'interface (en HTML, sans image) qui s'estompe.
-// Styles : app/styles/reprise-page.css (.rp-sym…)
-import {
-  Bug,
-  Check,
-  CircleAlert,
-  Gauge,
-  Lock,
-  Palette,
-  Plug,
-  Rocket,
-  SearchX,
-  TriangleAlert,
-} from "lucide-react";
+// 4 cartes : un titre, un texte, puis une petite maquette d'interface (en HTML, sans image)
+// qui illustre le blocage et s'estompe vers le bas. Styles : app/styles/reprise-page.css (.rp-sym…)
+import { Check, CircleAlert, Gauge, Lock, Plug, SearchX, TriangleAlert } from "lucide-react";
 
 const cards = [
   {
-    tag: "Bugs",
-    icon: Bug,
     title: "Chaque correction casse autre chose",
     text: "L’IA casse une fonctionnalité dès qu’elle en corrige une autre et les erreurs s’accumulent dans la console.",
     visual: "console",
   },
   {
-    tag: "Design",
-    icon: Palette,
     title: "Un design qui fait « template »",
     text: "Le design garde un aspect « générique » qui manque de crédibilité ou s’affiche mal sur mobile.",
     visual: "mobile",
   },
   {
-    tag: "Intégrations",
-    icon: Plug,
     title: "Les vrais outils ne se branchent pas",
     text: "Impossible de brancher les vrais outils : paiements Stripe, authentification, base de données Supabase ou formulaires sécurisés.",
     visual: "integrations",
   },
   {
-    tag: "Mise en ligne",
-    icon: Rocket,
     title: "La peur de mettre en ligne",
     text: "Vous n’osez pas le mettre en ligne par peur des failles de sécurité, d’un site lent ou invisible sur Google.",
     visual: "launch",
@@ -160,38 +139,21 @@ export function RepriseSymptoms() {
           que le projet devient sérieux.
         </p>
       </div>
-      <ol className="rp-sym-flow">
-        {cards.map((card, i) => {
+      <ul className="rp-sym-grid">
+        {cards.map((card) => {
           const Mock = MOCKS[card.visual];
-          const Icon = card.icon;
-          // La première et la dernière carte sont en vert citron
-          const isLime = i === 0 || i === cards.length - 1;
           return (
-            <li key={card.title} className={isLime ? "is-lime" : undefined}>
-              {/* Le numéro, posé sur la ligne en pointillés */}
-              <span className="rp-sym-num" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span className="rp-sym-pill" aria-hidden="true">
-                {card.tag}
-              </span>
-              <div className="rp-sym-body">
-                <h3>
-                  <span className="rp-sym-icon" aria-hidden="true">
-                    <Icon size={18} strokeWidth={1.7} />
-                  </span>
-                  {card.title}
-                </h3>
-                <p>{card.text}</p>
-                {/* La maquette est décorative : les lecteurs d'écran l'ignorent */}
-                <div className="rp-sym-visual" aria-hidden="true">
-                  <Mock />
-                </div>
+            <li key={card.title}>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              {/* La maquette est décorative : les lecteurs d'écran l'ignorent */}
+              <div className="rp-sym-visual" aria-hidden="true">
+                <Mock />
               </div>
             </li>
           );
         })}
-      </ol>
+      </ul>
     </section>
   );
 }

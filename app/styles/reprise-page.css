@@ -153,148 +153,40 @@
   line-height: 1.65;
   color: #5c5c64;
 }
-/* Les 4 cartes en quinconce : colonne de gauche (1, 3) et de droite (2, 4),
-   chaque carte remonte à moitié à côté de la précédente */
-.rp-sym-flow {
-  --card-h: 340px;
-  position: relative;
+.rp-sym-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 80px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* La ligne verticale en pointillés, au centre */
-.rp-sym-flow::before {
-  content: "";
-  position: absolute;
-  top: 30px;
-  bottom: 30px;
-  left: 50%;
-  border-left: 1.5px dashed #b9bca6;
-}
-.rp-sym-flow li {
-  position: relative;
-  display: flex;
-  gap: 18px;
-  height: var(--card-h);
-  padding: 20px 20px 0;
-  overflow: visible;
-  border-radius: 28px;
-  background: #f6f6f4;
-}
-.rp-sym-flow li.is-lime {
-  background: #f3fae2;
-}
-.rp-sym-flow li:nth-child(odd) {
-  grid-column: 1;
-}
-.rp-sym-flow li:nth-child(even) {
-  grid-column: 2;
-}
-.rp-sym-flow li:nth-child(1) {
-  grid-row: 1;
-}
-.rp-sym-flow li:nth-child(2) {
-  grid-row: 2;
-  margin-top: calc(var(--card-h) / -2);
-}
-.rp-sym-flow li:nth-child(3) {
-  grid-row: 3;
-  margin-top: calc(var(--card-h) / -2 + 24px);
-}
-.rp-sym-flow li:nth-child(4) {
-  grid-row: 4;
-  margin-top: calc(var(--card-h) / -2 + 24px);
-}
-
-/* Le numéro sur la ligne : à droite des cartes de gauche, à gauche des cartes de droite */
-.rp-sym-num {
-  position: absolute;
-  top: 34px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1.5px dashed #9aa07a;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-.rp-sym-flow li:nth-child(odd) .rp-sym-num {
-  right: -55px; /* 80px d'écart / 2 + 15px (la moitié du rond) */
-}
-.rp-sym-flow li:nth-child(even) .rp-sym-num {
-  left: -55px;
-}
-.rp-sym-flow li.is-lime .rp-sym-num {
-  border-style: solid;
-  border-color: var(--ink);
-  background: var(--lime);
-}
-
-/* La pastille verticale, à gauche de la carte */
-.rp-sym-pill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: calc(100% - 20px);
-  border-radius: 99px;
-  background: #151517;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 500;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.is-lime .rp-sym-pill {
-  color: var(--lime);
-}
-.rp-sym-body {
+.rp-sym-grid li {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   overflow: hidden;
+  padding: 22px 20px 0;
+  border: 1px solid rgba(20, 20, 25, 0.07);
+  border-radius: 18px;
+  background: #fafaf9;
 }
-.rp-sym-flow h3 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+.rp-sym-grid h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
-.rp-sym-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #ececea;
+.rp-sym-grid li > p {
+  margin: 6px 0 22px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #6a6a72;
 }
-.is-lime .rp-sym-icon {
-  background: rgba(213, 248, 44, 0.35);
-}
-.rp-sym-body > p {
-  margin: 12px 0 0;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: #4a4a52;
-}
-
 /* La maquette : penchée, coupée en bas et estompée */
 .rp-sym-visual {
   position: relative;
-  height: 170px;
-  margin: auto -20px 0 0; /* toujours collée en bas de la carte */
-  padding: 16px 18px 0 6px;
+  height: 210px;
+  margin: auto -20px 0; /* toujours collée en bas de la carte */
+  padding: 18px 18px 0;
   overflow: hidden;
   perspective: 900px;
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
@@ -310,7 +202,7 @@
   transform-origin: top center;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.rp-sym-flow li:hover .rp-mock {
+.rp-sym-grid li:hover .rp-mock {
   transform: rotateX(8deg) rotateZ(-2deg) translateY(0);
 }
 .rp-mock p {
@@ -515,39 +407,17 @@
   box-shadow: 0 14px 30px rgba(20, 20, 25, 0.22);
 }
 
-/* Tablette et téléphone : les cartes l'une sous l'autre, sans la ligne ni les numéros */
-@media (max-width: 900px) {
-  .rp-sym-flow {
-    grid-template-columns: 1fr;
-    row-gap: 12px;
-  }
-  .rp-sym-flow::before,
-  .rp-sym-num {
-    display: none;
-  }
-  .rp-sym-flow li:nth-child(n) {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 0;
-  }
-  .rp-sym-visual {
-    width: 100%;
-    max-width: 440px; /* la maquette garde une largeur raisonnable */
+@media (max-width: 1100px) {
+  .rp-sym-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 600px) {
-  .rp-sym-flow li {
-    --card-h: auto;
-    gap: 14px;
-    padding: 16px 16px 0;
-  }
-  .rp-sym-pill {
-    width: 36px;
-    height: auto;
-    margin-bottom: 16px;
+  .rp-sym-grid {
+    grid-template-columns: 1fr;
   }
   .rp-sym-visual {
-    height: 160px;
+    height: 190px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

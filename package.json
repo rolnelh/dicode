@@ -8,7 +8,6 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "verify:localization": "node scripts/verify-localization.cjs",
-    "verify:ebook": "node --test scripts/verify-ebook-modal.cjs",
     "verify:mockups": "node scripts/verify-mockups.cjs"
   },
   "dependencies": {

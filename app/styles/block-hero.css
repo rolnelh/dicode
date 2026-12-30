@@ -20,15 +20,6 @@
   line-height: 1;
   letter-spacing: -0.045em;
 }
-.hx-eyebrow {
-  margin-bottom: 22px;
-  padding: 7px 16px;
-  border-radius: 99px;
-  background: var(--lavender);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
 .hx-line {
   display: flex;
   align-items: center;
@@ -180,9 +171,6 @@
   }
   .hx-block.is-outline {
     border-width: 1.5px;
-  }
-  .hx-eyebrow {
-    font-size: 0.75rem;
   }
   .hx-bottom {
     flex-direction: column;

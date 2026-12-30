@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getServicePage, servicePages } from "@/lib/service-pages";
 import { ServicePageView } from "@/components/services/service-page";
 import { breadcrumbSchema, faqSchema, jsonLd, serviceSchema } from "@/lib/seo";
-import { socialImage } from "@/lib/social-image";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return servicePages.map((p) => ({ slug: p.slug }));
@@ -15,18 +15,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getServicePage(slug);
   if (!p) return {};
+  // Le title : le service, puis mon nom (et pas « Dicode »).
+  const title = `${p.seoTitle} | ${site.person}`;
+  const image = { ...p.ogImage, width: 1200, height: 630 };
   return {
-    title: { absolute: `${p.seoTitle} | Dicode` },
+    title: { absolute: title },
     description: p.seoDescription,
     alternates: { canonical: `/services/${p.slug}` },
     openGraph: {
       type: "website",
-      title: `${p.seoTitle} | Dicode`,
+      title,
       description: p.seoDescription,
       url: `/services/${p.slug}`,
-      images: [socialImage],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title: `${p.seoTitle} | Dicode`, description: p.seoDescription, images: [socialImage] },
+    twitter: { card: "summary_large_image", title, description: p.seoDescription, images: [image] },
   };
 }
 

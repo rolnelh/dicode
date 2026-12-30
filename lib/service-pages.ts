@@ -8,6 +8,8 @@ export type ServicePage = {
   /** Titre et description affichés dans Google */
   seoTitle: string;
   seoDescription: string;
+  /** L'image de partage (LinkedIn, WhatsApp, X), dans public/og, 1200 × 630 */
+  ogImage: { url: string; alt: string };
   /** Petite ligne au-dessus du titre */
   eyebrow: string;
   title: string;
@@ -33,9 +35,13 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     slug: "creation-site-web",
-    seoTitle: "Création de site web à Cotonou, Bénin · Développeur freelance",
+    seoTitle: "Création de site web à Cotonou",
     seoDescription:
-      "Création de site web sur mesure à Cotonou : site vitrine, landing page ou interface SaaS, rapide, adapté au mobile et bien référencé sur Google. Devis gratuit.",
+      "Création de site web à Cotonou par un développeur web : site vitrine, landing page ou interface SaaS, rapide, adapté au mobile et bien référencé sur Google.",
+    ogImage: {
+      url: "/og/creation-site-web.png",
+      alt: "Des sites web à l’image de votre activité : création de site web à Cotonou par Dieudonné Houndagnon",
+    },
     eyebrow: "Création de sites web sur mesure à Cotonou, Bénin",
     title: "Création de sites web professionnels sur mesure à Cotonou, Bénin",
     highlights: ["Création", "sites web"],

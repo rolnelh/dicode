@@ -1,4 +1,4 @@
-// Page Reprise, dernière section : l'appel final. Une carte verte avec un quadrillage léger,
+// Page Reprise, dernière section : l'appel final. Une carte crème en dégradé avec un quadrillage léger,
 // le logo au centre, le titre, une phrase et deux boutons (rendez-vous et WhatsApp).
 // Styles : app/styles/reprise-page.css (classes .rp-final…)
 import { CalendarCheck, MessageCircle } from "lucide-react";
@@ -18,7 +18,7 @@ export function RepriseFinal() {
         <h2 id="rp-final-title">Prêt à débloquer votre projet et le mettre en ligne ?</h2>
         <p>Envoyez-moi le lien de votre prototype ou réservez un créneau de 15 minutes pour faire le point.</p>
         <div className="rp-final-actions">
-          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="rp-final-btn is-light">
+          <a href={site.booking} target="_blank" rel="noopener noreferrer" className="rp-final-btn is-dark">
             <CalendarCheck size={17} aria-hidden="true" /> Réserver un appel
           </a>
           <a

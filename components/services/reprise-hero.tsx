@@ -18,28 +18,19 @@ export function RepriseHero({ page }: { page: ServicePage }) {
 
   return (
     <header className="rp-hero wrap">
-      <span className="rp-badge">
-        <span className="rp-badge-dot" aria-hidden="true" />
-        {page.eyebrow}
-      </span>
-
       <h1>
-        Votre projet créé avec l’IA bloque à{" "}
-        <span className="rp-chip is-progress">
-          80&nbsp;%
-          <span className="rp-chip-bar" aria-hidden="true">
-            <span />
-          </span>
-        </span>
-        {"\u00a0"}? Je le <mark>finalise</mark>{" "}
+        Je transforme votre site généré par l’IA en un site web <mark>fiable</mark>{" "}
         <span className="rp-chip is-icon" aria-hidden="true">
           <Check size={22} strokeWidth={2.4} />
         </span>{" "}
-        et le mets en ligne{" "}
-        <span className="rp-chip is-icon is-dark" aria-hidden="true">
-          <Rocket size={20} strokeWidth={2} />
+        et prêt pour vos{" "}
+        <span className="rp-nowrap">
+          clients{" "}
+          <span className="rp-chip is-icon is-dark" aria-hidden="true">
+            <Rocket size={20} strokeWidth={2} />
+          </span>
+          .
         </span>
-        .
       </h1>
 
       <div className="rp-bottom">

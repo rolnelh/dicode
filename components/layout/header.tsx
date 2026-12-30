@@ -1,11 +1,12 @@
 "use client";
-// La barre de navigation : une "pilule" sombre avec le logo, les liens,
+// La barre de navigation : une "pilule" avec le logo, les liens,
 // le choix de langue et le bouton WhatsApp.
+// « Services » ouvre un menu déroulant avec les pages de service (au survol, au clic ou au clavier).
 // Les styles sont dans app/styles/header.css
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Code2, Menu, Wrench, X } from "lucide-react";
 import { WhatsappOutline } from "@/components/ui/whatsapp-outline";
 import { useLanguage } from "@/components/language-provider";
 import { Logo } from "@/components/ui/logo";
@@ -17,6 +18,7 @@ export function Header() {
   const en = language === "en";
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false); // la page a-t-elle défilé ?
+  const [servicesOpen, setServicesOpen] = useState(false); // menu déroulant « Services » ouvert ?
 
   // La nav est transparente en haut de page, et prend un fond dès qu'on défile.
   useEffect(() => {
@@ -26,9 +28,10 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On referme le menu mobile quand on change de page.
+  // On referme les menus quand on change de page.
   useEffect(() => {
     setOpen(false);
+    setServicesOpen(false);
   }, [path]);
 
   // Pour ajouter un lien : ajoute une ligne ici.
@@ -40,6 +43,23 @@ export function Header() {
     { href: "/contact", label: "Contact" },
   ];
 
+  // Les pages de service, affichées dans le menu déroulant « Services ».
+  // Pour en ajouter une : ajoute une ligne ici (et la page dans lib/service-pages.ts).
+  const servicePages = [
+    {
+      href: "/services/creation-site-web",
+      icon: Code2,
+      label: en ? "Website creation" : "Création de site web",
+      text: en ? "Showcase site, landing page or SaaS" : "Site vitrine, landing page ou SaaS",
+    },
+    {
+      href: "/services/reprise-site-ia",
+      icon: Wrench,
+      label: en ? "AI website takeover" : "Reprise de site IA",
+      text: en ? "Finish a project built with AI" : "Finaliser un projet créé avec l’IA",
+    },
+  ];
+
   return (
     <header className={scrolled || open ? "nav-wrap scrolled" : "nav-wrap"}>
       <div className="nav">
@@ -48,11 +68,56 @@ export function Header() {
         </Link>
 
         <nav className="nav-links" aria-label={en ? "Main navigation" : "Navigation principale"}>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className={path === link.href ? "active" : ""}>
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) =>
+            link.label === "Services" ? (
+              // « Services » : le lien vers la section de l'accueil, et le menu déroulant
+              <div
+                key={link.href}
+                className={servicesOpen ? "nav-drop is-open" : "nav-drop"}
+                onMouseLeave={() => setServicesOpen(false)}
+                onKeyDown={(event) => event.key === "Escape" && setServicesOpen(false)}
+              >
+                <button
+                  type="button"
+                  className={path.startsWith("/services") ? "nav-drop-btn active" : "nav-drop-btn"}
+                  aria-expanded={servicesOpen}
+                  aria-controls="nav-services"
+                  onClick={() => setServicesOpen(!servicesOpen)}
+                >
+                  {link.label}
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+                {/* Après un clic sur un lien, on retire le focus pour que le panneau se referme */}
+                <div
+                  id="nav-services"
+                  className="nav-drop-panel"
+                  onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
+                >
+                  {servicePages.map((page) => {
+                    const Icon = page.icon;
+                    return (
+                      <Link key={page.href} href={page.href} className={path === page.href ? "active" : ""}>
+                        <span className="nav-drop-icon" aria-hidden="true">
+                          <Icon size={17} strokeWidth={1.8} />
+                        </span>
+                        <span>
+                          <b>{page.label}</b>
+                          <small>{page.text}</small>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                  <Link href="/#services" className="nav-drop-all">
+                    {en ? "All services →" : "Tous les services →"}
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <Link key={link.href} href={link.href} className={path === link.href ? "active" : ""}>
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="nav-right">
@@ -97,9 +162,18 @@ export function Header() {
           aria-label={en ? "Mobile navigation" : "Navigation mobile"}
         >
           {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </Link>
+            <div key={link.href} className="nav-mobile-group">
+              <Link href={link.href} onClick={() => setOpen(false)}>
+                {link.label}
+              </Link>
+              {/* Sous « Services » : les pages de service, en retrait */}
+              {link.label === "Services" &&
+                servicePages.map((page) => (
+                  <Link key={page.href} href={page.href} className="nav-mobile-sub" onClick={() => setOpen(false)}>
+                    {page.label}
+                  </Link>
+                ))}
+            </div>
           ))}
           <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             {en ? "Message me on WhatsApp ↗" : "Écrivez-moi sur WhatsApp ↗"}

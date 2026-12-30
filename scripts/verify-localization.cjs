@@ -35,9 +35,8 @@ function loader(overrides = {}) {
   return load;
 }
 const load = loader();
-const { copy, getLocalizedProject, getLocalizedServices, getNeedOptions, getBudgetOptions } =
-  load("@/lib/localized-content");
-const { projects, needs } = load("@/lib/content");
+const { copy, getLocalizedProject, getLocalizedServices } = load("@/lib/localized-content");
+const { projects } = load("@/lib/content");
 for (const p of projects) {
   const fr = getLocalizedProject(p, "fr"),
     en = getLocalizedProject(p, "en");
@@ -47,14 +46,12 @@ for (const p of projects) {
   for (const key of ["category", "summary", "description", "imageAlt"]) assert.notEqual(en[key], p[key]);
 }
 assert.equal(getLocalizedServices("en").length, 4);
-assert.deepEqual(
-  getNeedOptions("en").map((x) => x.value),
-  needs,
-);
-assert.deepEqual(
-  getBudgetOptions("en").map((x) => x.value),
-  getBudgetOptions("fr").map((x) => x.value),
-);
+// Le champ « E-mail ou téléphone » accepte l'un ou l'autre
+const { isValidContact } = load("@/lib/contact-rules");
+for (const ok of ["vous@exemple.com", "+229 01 99 52 65 11", "0199526511", "(514) 555-0199"])
+  assert.ok(isValidContact(ok), ok);
+for (const bad of ["", "bonjour", "vous@exemple", "1234", "abc 01 99 52 65", "a@b.c\nBcc: x"])
+  assert.ok(!isValidContact(bad), bad);
 function keys(obj, prefix = "") {
   return Object.entries(obj).flatMap(([k, v]) =>
     typeof v === "object" && v ? keys(v, prefix + k + ".") : [prefix + k],
@@ -212,9 +209,7 @@ function renderForm(deliveryEnabled = false) {
 }
 let data = {
   name: "Test Person",
-  email: "test@example.com",
-  need: needs[0],
-  budget: "À définir ensemble",
+  contact: "+229 01 99 52 65 11",
   message: "A sample project description with enough detail.",
   company_url: "",
 };
@@ -246,21 +241,29 @@ const fakeForm = {
   await renderForm().props.onSubmit({ preventDefault() {}, currentTarget: fakeForm });
   assert.equal(formStates[0], "draft");
   assert.ok(decodeURIComponent(window.location.href).includes("Hello Dieudonné"));
-  assert.ok(decodeURIComponent(window.location.href).includes("New website"));
-  assert.ok(!decodeURIComponent(window.location.href).includes("À définir ensemble"));
+  assert.ok(decodeURIComponent(window.location.href).includes("+229 01 99 52 65 11"));
   language = "fr";
   await renderForm().props.onSubmit({ preventDefault() {}, currentTarget: fakeForm });
   assert.ok(decodeURIComponent(window.location.href).includes("Bonjour Dieudonné"));
-  data = { ...data, name: "", message: "short" };
+  data = { ...data, name: "", contact: "bonjour", message: "short" };
   await renderForm().props.onSubmit({ preventDefault() {}, currentTarget: fakeForm });
   assert.equal(formStates[0], "validation");
   assert.equal(focused, "name");
-  assert.deepEqual(formStates[2], { name: "requiredName", message: "shortMessage" });
-  data = { ...data, name: "Test Person", message: "A sample project description with enough detail." };
+  assert.deepEqual(formStates[2], {
+    name: "requiredName",
+    contact: "invalidContact",
+    message: "shortMessage",
+  });
+  data = {
+    ...data,
+    name: "Test Person",
+    contact: "test@example.com",
+    message: "A sample project description with enough detail.",
+  };
   language = "en";
   global.fetch = async (url, options) => {
     assert.equal(url, "/api/contact");
-    assert.equal(JSON.parse(options.body).need, needs[0]);
+    assert.equal(JSON.parse(options.body).contact, "test@example.com");
     return { ok: true, json: async () => ({ ok: true }) };
   };
   await renderForm(true).props.onSubmit({ preventDefault() {}, currentTarget: fakeForm });
@@ -290,7 +293,7 @@ const fakeForm = {
   global.window = realWindow;
   global.fetch = realFetch;
   console.log(
-    "PASS: dictionary parity; all project overlays; stable API option values; French SSR for six components; provider hydration baseline, persisted/invalid/blocked storage; document.lang; French/English mailto; validation; API success, 429, network and malformed success responses.",
+    "PASS: dictionary parity; all project overlays; stable API option values; French SSR for six components; provider hydration baseline, persisted/invalid/blocked storage; document.lang; French/English mailto; email-or-phone rule; validation; API success, 429, network and malformed success responses.",
   );
 })().catch((error) => {
   console.error(error);

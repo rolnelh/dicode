@@ -1,5 +1,7 @@
 "use client";
-// Le formulaire de la page Contact.
+// Le formulaire de la page Contact, dans une carte :
+// à gauche le titre de la page (passé en « children ») et les autres moyens de contact,
+// à droite trois champs : le nom et prénom, un e-mail OU un numéro de téléphone, et le message.
 //
 // Deux façons d'envoyer le message, selon « deliveryEnabled » :
 // - true  : le message part vers notre serveur (/api/contact, fichier app/api/contact/route.ts) ;
@@ -7,14 +9,15 @@
 //
 // Avant l'envoi, on vérifie les champs. En cas d'erreur, un message s'affiche sous le champ.
 // Tous les textes (FR et EN) sont dans lib/localized-content.ts (copy.fr.form et copy.en.form).
-// Styles : app/globals.css (classes .contact-form, .field…)
-import { useState, type FormEvent } from "react";
+// Styles : app/globals.css (classes .contact-form, .contact-side, .field…)
+import { useState, type FormEvent, type ReactNode } from "react";
 import { site } from "@/lib/site";
 import { useLanguage, type Language } from "@/components/language-provider";
-import { copy, getBudgetOptions, getNeedOptions } from "@/lib/localized-content";
+import { copy } from "@/lib/localized-content";
+import { isValidContact } from "@/lib/contact-rules";
 
 // Les champs qu'on vérifie
-type Field = "name" | "email" | "need" | "message";
+type Field = "name" | "contact" | "message";
 // Le nom d'un message d'erreur (ex. « requiredName »), défini dans les textes
 type ErrorKey = keyof typeof copy.fr.form.errors;
 // Pour chaque champ en erreur, le nom de son message d'erreur
@@ -22,9 +25,7 @@ type FormErrors = Partial<Record<Field, ErrorKey>>;
 // Ce que le visiteur a rempli. « company_url » est un piège à robots, caché aux humains.
 type ContactData = {
   name: string;
-  email: string;
-  need: string;
-  budget: string;
+  contact: string; // un e-mail ou un numéro de téléphone
   message: string;
   company_url: string;
 };
@@ -38,28 +39,21 @@ function readForm(form: HTMLFormElement): ContactData {
   const get = (name: string) => String(formData.get(name) || "");
   return {
     name: get("name").trim(),
-    email: get("email").trim(),
-    need: get("need"),
-    budget: get("budget"),
+    contact: get("contact").trim(),
     message: get("message").trim(),
     company_url: get("company_url"),
   };
 }
 
 // Vérifie les champs et renvoie les erreurs trouvées (un objet vide si tout va bien).
-function validate(data: ContactData, form: HTMLFormElement, language: Language): FormErrors {
+function validate(data: ContactData): FormErrors {
   const errors: FormErrors = {};
 
   if (!data.name) errors.name = "requiredName";
   else if (data.name.length > 100) errors.name = "invalidName";
 
-  // Le navigateur sait reconnaître une adresse e-mail mal écrite (typeMismatch)
-  const emailInput = form.elements.namedItem("email") as HTMLInputElement;
-  if (!data.email) errors.email = "requiredEmail";
-  else if (data.email.length > 200 || emailInput.validity.typeMismatch) errors.email = "invalidEmail";
-
-  const needIsValid = getNeedOptions(language).some((option) => option.value === data.need);
-  if (!needIsValid) errors.need = "requiredNeed";
+  if (!data.contact) errors.contact = "requiredContact";
+  else if (!isValidContact(data.contact)) errors.contact = "invalidContact";
 
   if (!data.message) errors.message = "requiredMessage";
   else if (data.message.length < 20) errors.message = "shortMessage";
@@ -80,10 +74,6 @@ function errorFromStatus(httpStatus: number): ErrorKey {
 // Prépare le lien « mailto: » qui ouvre un e-mail déjà rédigé.
 function createMailtoUrl(data: ContactData, language: Language) {
   const text = copy[language].form.mail;
-  // On affiche le libellé lisible (« Site vitrine ») plutôt que la valeur technique
-  const need = getNeedOptions(language).find((option) => option.value === data.need)?.label || data.need;
-  const budget =
-    getBudgetOptions(language).find((option) => option.value === data.budget)?.label || data.budget;
   // En français, on met une espace avant les deux-points
   const colon = language === "fr" ? " : " : ": ";
 
@@ -92,21 +82,24 @@ function createMailtoUrl(data: ContactData, language: Language) {
     "",
     data.message,
     "",
-    `${text.need}${colon}${need}`,
-    `${text.budget}${colon}${budget}`,
     `${text.name}${colon}${data.name}`,
-    `${text.email}${colon}${data.email}`,
+    `${text.contact}${colon}${data.contact}`,
   ];
-  const subject = encodeURIComponent(`${text.subject} · ${need}`);
+  const subject = encodeURIComponent(`${text.subject} · ${data.name}`);
   const body = encodeURIComponent(lines.join("\n"));
   return `mailto:${site.email}?subject=${subject}&body=${body}`;
 }
 
-export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
+// children : le titre de la page, affiché en haut de la colonne de gauche
+export function ContactForm({
+  deliveryEnabled,
+  children,
+}: {
+  deliveryEnabled: boolean;
+  children?: ReactNode;
+}) {
   const { language } = useLanguage();
   const text = copy[language].form;
-  const needOptions = getNeedOptions(language);
-  const budgetOptions = getBudgetOptions(language);
 
   const [status, setStatus] = useState<Status>("");
   const [error, setError] = useState<ErrorKey>("failed"); // l'erreur d'envoi à afficher
@@ -146,7 +139,7 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
     const data = readForm(form);
 
     // 1. On vérifie les champs
-    const newErrors = validate(data, form, language);
+    const newErrors = validate(data);
     setErrors(newErrors);
     setDraft(null);
     const fieldsInError = Object.keys(newErrors);
@@ -213,116 +206,87 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
 
   return (
     <form className="contact-form" onSubmit={submit} onChange={clearFeedback} noValidate>
-      <div className="field">
-        <label htmlFor="name">{text.name}</label>
-        <input
-          id="name"
-          name="name"
-          autoComplete="name"
-          required
-          maxLength={100}
-          placeholder={text.namePlaceholder}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "name-error" : undefined}
-        />
-        {fieldError("name")}
-      </div>
+      {/* Colonne de gauche : le titre de la page */}
+      <div className="contact-side">{children}</div>
 
-      <div className="field">
-        <label htmlFor="email">{text.email}</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          maxLength={200}
-          placeholder={text.emailPlaceholder}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? "email-error" : undefined}
-        />
-        {fieldError("email")}
-      </div>
-
-      <div className="field">
-        <label htmlFor="need">{text.need}</label>
-        <select
-          id="need"
-          name="need"
-          defaultValue=""
-          required
-          aria-invalid={Boolean(errors.need)}
-          aria-describedby={errors.need ? "need-error" : undefined}
-        >
-          <option value="" disabled>
-            {text.needPlaceholder}
-          </option>
-          {needOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        {fieldError("need")}
-      </div>
-
-      <div className="field">
-        <label htmlFor="budget">{text.budget}</label>
-        <select id="budget" name="budget" defaultValue={budgetOptions[0].value}>
-          {budgetOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="field full-field">
-        <label htmlFor="message">{text.message}</label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          minLength={20}
-          maxLength={4000}
-          placeholder={text.messagePlaceholder}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "message-error" : undefined}
-        />
-        {fieldError("message")}
-      </div>
-
-      {/* Piège à robots : caché aux visiteurs. Si ce champ est rempli, le serveur ignore le message. */}
-      <div className="honeypot" aria-hidden="true">
-        <label htmlFor="company_url">{text.honeypot}</label>
-        <input id="company_url" name="company_url" tabIndex={-1} autoComplete="off" />
-      </div>
-
-      <p className="full-field form-note">
-        {text.privacy}
-        {!deliveryEnabled && ` ${text.mailtoNote}`}
-      </p>
-
-      <button className="button" type="submit" disabled={busy}>
-        {buttonText}
-      </button>
-      <span className="hand">{text.hand}</span>
-
-      {/* Le message sous le bouton (lu à voix haute par les lecteurs d'écran grâce à role="status") */}
-      {status && (
-        <div className="full-field form-status" role="status">
-          {status === "error" ? text.errors[error] : text[status]}
-          {status === "draft" && mail && (
-            <>
-              {" "}
-              <a className="text-link" href={mail}>
-                {text.openDraft}
-              </a>
-              .
-            </>
-          )}
+      {/* Colonne de droite : les trois champs et le bouton */}
+      <div className="contact-main">
+        <div className="field">
+          <label htmlFor="name">{text.name}</label>
+          <input
+            id="name"
+            name="name"
+            autoComplete="name"
+            required
+            maxLength={100}
+            placeholder={text.namePlaceholder}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "name-error" : undefined}
+          />
+          {fieldError("name")}
         </div>
-      )}
+
+        <div className="field">
+          <label htmlFor="contact">{text.contact}</label>
+          <input
+            id="contact"
+            name="contact"
+            autoComplete="email"
+            required
+            maxLength={200}
+            placeholder={text.contactPlaceholder}
+            aria-invalid={Boolean(errors.contact)}
+            aria-describedby={errors.contact ? "contact-error" : undefined}
+          />
+          {fieldError("contact")}
+        </div>
+
+        <div className="field">
+          <label htmlFor="message">{text.message}</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            minLength={20}
+            maxLength={4000}
+            placeholder={text.messagePlaceholder}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "message-error" : undefined}
+          />
+          {fieldError("message")}
+        </div>
+
+        {/* Piège à robots : caché aux visiteurs. Si ce champ est rempli, le serveur ignore le message. */}
+        <div className="honeypot" aria-hidden="true">
+          <label htmlFor="company_url">{text.honeypot}</label>
+          <input id="company_url" name="company_url" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <p className="form-note">
+          {text.privacy}
+          {!deliveryEnabled && ` ${text.mailtoNote}`}
+        </p>
+
+        {/* Le message sous les champs (lu à voix haute par les lecteurs d'écran grâce à role="status") */}
+        {status && (
+          <div className="form-status" role="status">
+            {status === "error" ? text.errors[error] : text[status]}
+            {status === "draft" && mail && (
+              <>
+                {" "}
+                <a className="text-link" href={mail}>
+                  {text.openDraft}
+                </a>
+                .
+              </>
+            )}
+          </div>
+        )}
+
+        <button className="button" type="submit" disabled={busy}>
+          {buttonText}
+        </button>
+      </div>
     </form>
   );
 }

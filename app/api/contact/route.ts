@@ -8,7 +8,7 @@
 // 400 données invalides · 403 origine refusée · 413 trop long · 415 mauvais format
 // 429 trop de tentatives · 502 échec de Formspree · 503 envoi non configuré
 import { NextResponse } from "next/server";
-import { needs } from "@/lib/content";
+import { isEmail, isValidContact } from "@/lib/contact-rules";
 export const runtime = "nodejs";
 
 // Petite aide : renvoie une erreur au formulaire
@@ -58,20 +58,19 @@ export async function POST(request: Request) {
   // 6. On lit chaque champ (texte vide s'il manque)
   const read = (key: string) => (typeof data[key] === "string" ? (data[key] as string).trim() : "");
   const name = read("name");
-  const email = read("email");
-  const need = read("need");
-  const budget = read("budget");
+  const contact = read("contact"); // un e-mail ou un numéro de téléphone
   const message = read("message");
 
   // 7. On vérifie les champs (les mêmes règles que dans le formulaire)
   const nameIsValid = name !== "" && name.length <= 100;
-  const emailIsValid = email.length <= 200 && /^\S+@\S+\.\S+$/.test(email) && !/[\r\n]/.test(email);
-  const needIsValid = needs.includes(need);
+  const contactIsValid = isValidContact(contact);
   const messageIsValid = message.length >= 20 && message.length <= 4000;
-  const budgetIsValid = budget.length <= 100;
-  if (!nameIsValid || !emailIsValid || !needIsValid || !messageIsValid || !budgetIsValid) {
-    return fail("Vérifiez vos coordonnées et décrivez votre projet en au moins 20 caractères.", 400);
+  if (!nameIsValid || !contactIsValid || !messageIsValid) {
+    return fail("Vérifiez vos coordonnées et écrivez un message d’au moins 20 caractères.", 400);
   }
+  // Si le contact est un e-mail, on l'envoie aussi dans « email » : Formspree s'en sert
+  // pour qu'un simple « Répondre » réponde directement au visiteur.
+  const email = isEmail(contact) ? contact : undefined;
 
   // 8. On transmet le message à Formspree
   try {
@@ -82,7 +81,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         Referer: `${origin}/contact`,
       },
-      body: JSON.stringify({ name, email, need, budget, message, subject: `Projet Dicode · ${need}` }),
+      body: JSON.stringify({ name, contact, email, message, subject: `Message Dicode · ${name}` }),
       redirect: "error",
       signal: AbortSignal.timeout(10000), // on abandonne après 10 secondes
     });

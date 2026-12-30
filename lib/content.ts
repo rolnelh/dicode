@@ -3,7 +3,6 @@
 // Où modifier quoi :
 // - « services » : les 4 cartes de la section Services de l'accueil ;
 // - « projects » : tous les projets (cartes de l'accueil et pages /projets/…) ;
-// - « needs » : la liste « Votre besoin » du formulaire de contact.
 // La version anglaise de ces textes est dans lib/localized-content.ts.
 import { lexpoGallery } from "./lexpo-gallery";
 
@@ -399,12 +398,3 @@ export const projects: readonly Project[] = [
 // mais elle est cachée de Google (noindex), absente du sitemap et de llms.txt.
 export const hiddenProjects = ["dicode-portfolio", "quebec-signature"];
 
-// Les choix de la liste « Votre besoin » du formulaire de contact.
-// Attention : ces valeurs sont aussi vérifiées par le serveur (app/api/contact/route.ts).
-export const needs = [
-  "Création de site web",
-  "Refonte de site",
-  "Interface SaaS",
-  "Reprise & finalisation",
-  "Autre projet",
-];

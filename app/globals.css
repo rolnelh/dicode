@@ -361,69 +361,120 @@ p {
 
 /* ===== La page Contact et son formulaire ===== */
 .contact-page {
-  max-width: 900px;
-  padding-top: 70px;
+  max-width: 1080px;
+  padding-top: 60px;
   padding-bottom: 120px;
   position: relative;
 }
-.contact-heading {
-  max-width: 750px;
-  margin-bottom: 54px;
-}
-.contact-heading h1 {
-  font-size: clamp(2.3rem, 4vw, 3.6rem);
-  margin: 12px 0 22px;
-}
+
+/* La carte : à gauche le titre et les liens directs, à droite les trois champs */
 .contact-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(260px, 0.85fr) 1.6fr;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(20, 20, 25, 0.06);
+}
+
+/* Colonne de gauche : fond crème avec un dégradé (vert citron en haut, lavande en bas) */
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px 34px;
+  background:
+    radial-gradient(ellipse 90% 60% at 0% 100%, rgba(131, 101, 210, 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 100% 0%, rgba(213, 248, 44, 0.18), transparent 70%),
+    #faf8f2;
+  border-right: 1px solid var(--line);
+}
+.contact-heading .hand {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.contact-heading h1 {
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  line-height: 1.2;
+  margin: 8px 0 14px;
+}
+.contact-heading p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Colonne de droite : les champs les uns sous les autres, puis le bouton */
+.contact-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 40px 44px;
+}
+.contact-main .button {
+  align-self: flex-start;
+  margin-top: 4px;
 }
 .field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 0.9rem;
+  gap: 8px;
+  font-size: 0.85rem;
 }
 .field input,
-.field textarea,
-.field select {
+.field textarea {
   width: 100%;
   border: 1px solid #eeecf2;
   border-radius: 12px;
   background: #f8f7fa;
-  padding: 17px 19px;
-  min-height: 59px;
-  font-size: 1rem;
+  padding: 14px 16px;
+  min-height: 52px;
+  font-size: 0.95rem;
   box-shadow: none;
   color: #33303a;
 }
 .field textarea {
-  min-height: 180px;
+  min-height: 130px;
   resize: vertical;
 }
 .field label {
   color: #33303a;
 }
-.full-field {
-  grid-column: 1/-1;
-}
-.contact-form .button {
-  justify-self: start;
-}
 .form-note {
-  font-size: 0.875rem;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 .form-status {
-  padding: 18px;
+  padding: 14px 16px;
   background: #f1edfc;
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
+
+/* En bas de la colonne de gauche : écrire directement (e-mail, WhatsApp) */
 .contact-direct {
-  margin-top: 30px;
-  font-size: 0.875rem;
+  display: grid;
+  gap: 8px;
+  font-size: 0.85rem;
   overflow-wrap: anywhere;
+}
+.contact-direct p {
+  margin: 0 0 2px;
+  color: var(--muted);
+}
+.contact-direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--ink);
+}
+.contact-direct a:hover {
+  text-decoration: underline;
 }
 .honeypot {
   position: absolute;
@@ -551,24 +602,25 @@ p {
     font-size: 2.9rem;
   }
   .contact-page {
-    padding-top: 35px;
+    padding-top: 30px;
     padding-bottom: 70px;
   }
-  .contact-heading {
-    margin-bottom: 35px;
-  }
+  /* Sur téléphone : la colonne de gauche passe au-dessus, les cartes sur une colonne */
   .contact-form {
     grid-template-columns: 1fr;
-    gap: 22px;
+    min-height: 0;
   }
-  .full-field {
-    grid-column: 1;
+  .contact-side {
+    gap: 24px;
+    padding: 28px 22px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
-  .contact-form .button {
-    width: 100%;
+  .contact-main {
+    padding: 26px 22px;
   }
-  .contact-heading h1 {
-    font-size: 2.45rem;
+  .contact-main .button {
+    align-self: stretch;
   }
   .detail {
     padding-top: 35px;

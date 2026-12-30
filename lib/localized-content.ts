@@ -6,7 +6,7 @@
 // - les fonctions getLocalized…() renvoient la bonne version selon la langue choisie ;
 // - « copy » contient les textes de l'interface (titres de sections, formulaire…) en FR et en EN.
 //   Pour changer un texte, modifiez-le dans copy.fr ET dans copy.en.
-import { needs, services, type Project } from "@/lib/content";
+import { services, type Project } from "@/lib/content";
 import type { Language } from "@/components/language-provider";
 
 // Les textes d'un projet qui ont une traduction. Les images, liens et tailles restent dans
@@ -154,46 +154,6 @@ export function getLocalizedServices(language: Language) {
   return services.map((service, index) => ({ ...service, ...englishServices[index] }));
 }
 
-// La traduction des choix « Votre besoin », dans le même ordre que lib/content.ts.
-const englishNeeds = [
-  "New website",
-  "Website redesign",
-  "SaaS interface",
-  "Rescue & completion",
-  "Another project",
-];
-// Les choix « Votre besoin » du formulaire.
-// value = ce qui est envoyé au serveur (toujours en français) ; label = ce qu'on affiche.
-export function getNeedOptions(language: Language) {
-  return needs.map((value, index) => {
-    const label = language === "en" ? englishNeeds[index] : value;
-    return { value, label };
-  });
-}
-
-// Les choix « Budget » du formulaire, avec le même principe que ci-dessus.
-const budgetValues = [
-  "À définir ensemble",
-  "Moins de 500 €",
-  "500 à 1 500 €",
-  "1 500 à 3 000 €",
-  "Plus de 3 000 €",
-];
-const budgetLabelsEn = [
-  "Let’s work it out together",
-  "Under €500",
-  "€500–€1,500",
-  "€1,500–€3,000",
-  "Over €3,000",
-];
-
-export function getBudgetOptions(language: Language) {
-  return budgetValues.map((value, index) => {
-    const label = language === "en" ? budgetLabelsEn[index] : value;
-    return { value, label };
-  });
-}
-
 // Les textes de l'interface : copy.fr pour le français, copy.en pour l'anglais.
 // Les deux doivent avoir exactement les mêmes clés.
 export const copy = {
@@ -253,14 +213,11 @@ export const copy = {
       direct: "Vous préférez m’écrire directement ?",
     },
     form: {
-      name: "Votre nom *",
-      namePlaceholder: "Comment vous appelez-vous ?",
-      email: "Votre e-mail *",
-      emailPlaceholder: "vous@exemple.com",
-      need: "Votre besoin *",
-      needPlaceholder: "Choisir un service",
-      budget: "Budget estimé (facultatif)",
-      message: "Votre projet *",
+      name: "Nom et prénom *",
+      namePlaceholder: "Votre nom et prénom",
+      contact: "E-mail ou téléphone *",
+      contactPlaceholder: "Où puis-je vous répondre ?",
+      message: "Votre message *",
       messagePlaceholder: "Votre activité, vos objectifs, le lien de votre site si vous en avez un…",
       honeypot: "Laissez ce champ vide",
       privacy: "Vos coordonnées serviront uniquement à répondre à votre demande.",
@@ -269,19 +226,17 @@ export const copy = {
       busy: "Envoi en cours…",
       send: "Envoyer mon message ↗",
       prepare: "Préparer mon message ↗",
-      hand: "Le premier pas, c’est ici.",
       draft: "Votre message est prêt. Finalisez son envoi dans votre messagerie.",
       sent: "Votre message a bien été envoyé. Merci pour votre confiance.",
       openDraft: "Ouvrir l’e-mail prérempli",
       validation: "Vérifiez les champs indiqués avant de continuer.",
       errors: {
-        requiredName: "Indiquez votre nom.",
+        requiredName: "Indiquez votre nom et prénom.",
         invalidName: "Votre nom doit contenir au maximum 100 caractères.",
-        requiredEmail: "Indiquez votre adresse e-mail.",
-        invalidEmail: "Indiquez une adresse e-mail valide (200 caractères maximum).",
-        requiredNeed: "Choisissez un service.",
-        requiredMessage: "Présentez votre projet.",
-        shortMessage: "Décrivez votre projet en au moins 20 caractères.",
+        requiredContact: "Indiquez une adresse e-mail ou un numéro de téléphone.",
+        invalidContact: "Indiquez une adresse e-mail ou un numéro de téléphone valide.",
+        requiredMessage: "Écrivez votre message.",
+        shortMessage: "Écrivez un message d’au moins 20 caractères.",
         longMessage: "Votre message doit contenir au maximum 4 000 caractères.",
         invalid: "Vérifiez vos informations, puis réessayez.",
         forbidden: "Votre demande n’a pas pu être autorisée. Actualisez la page ou écrivez-moi directement.",
@@ -292,11 +247,9 @@ export const copy = {
       },
       mail: {
         greeting: "Bonjour Dieudonné,",
-        subject: "Projet Dicode",
-        need: "Besoin",
-        budget: "Budget",
+        subject: "Message Dicode",
         name: "Nom",
-        email: "E-mail",
+        contact: "Contact",
       },
     },
     notFound: {
@@ -362,14 +315,11 @@ export const copy = {
       direct: "Prefer to email me directly?",
     },
     form: {
-      name: "Your name *",
-      namePlaceholder: "What’s your name?",
-      email: "Your email *",
-      emailPlaceholder: "you@example.com",
-      need: "What you need *",
-      needPlaceholder: "Choose a service",
-      budget: "Estimated budget (optional)",
-      message: "Your project *",
+      name: "Full name *",
+      namePlaceholder: "Your first and last name",
+      contact: "Email or phone *",
+      contactPlaceholder: "Where can I reply to you?",
+      message: "Your message *",
       messagePlaceholder: "Your business, your goals and your website link, if you have one…",
       honeypot: "Leave this field empty",
       privacy: "Your contact details will only be used to respond to your enquiry.",
@@ -377,19 +327,17 @@ export const copy = {
       busy: "Sending…",
       send: "Send my message ↗",
       prepare: "Prepare my message ↗",
-      hand: "The first step starts here.",
       draft: "Your message is ready. Finish sending it in your email app.",
       sent: "Your message has been sent. Thank you for getting in touch.",
       openDraft: "Open the email draft",
       validation: "Check the highlighted fields before continuing.",
       errors: {
-        requiredName: "Please enter your name.",
+        requiredName: "Please enter your full name.",
         invalidName: "Your name must be no longer than 100 characters.",
-        requiredEmail: "Please enter your email address.",
-        invalidEmail: "Enter a valid email address (200 characters maximum).",
-        requiredNeed: "Please choose a service.",
-        requiredMessage: "Please tell me about your project.",
-        shortMessage: "Describe your project in at least 20 characters.",
+        requiredContact: "Please enter an email address or a phone number.",
+        invalidContact: "Enter a valid email address or phone number.",
+        requiredMessage: "Please write your message.",
+        shortMessage: "Write a message of at least 20 characters.",
         longMessage: "Your message must be no longer than 4,000 characters.",
         invalid: "Check your details, then try again.",
         forbidden: "Your request could not be authorised. Refresh the page or email me directly.",
@@ -400,11 +348,9 @@ export const copy = {
       },
       mail: {
         greeting: "Hello Dieudonné,",
-        subject: "Dicode project",
-        need: "Service",
-        budget: "Budget",
+        subject: "Dicode message",
         name: "Name",
-        email: "Email",
+        contact: "Contact",
       },
     },
     notFound: {

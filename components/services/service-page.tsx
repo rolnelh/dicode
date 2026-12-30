@@ -84,11 +84,11 @@ export function ServicePageView({ page }: { page: ServicePage }) {
             {/* Lu par Google (mots-clés du H1), invisible à l'écran */}
             <span className="sr-only">{page.eyebrow} : </span>
             <span className="hx-line">
-              <span className="hx-block is-outline">Des sites</span>
-              <span className="hx-block is-dark">pensés</span>
+              <span className="hx-block is-outline">Des sites web</span>
+              <span className="hx-block is-dark">à l’image</span>
             </span>
             <span className="hx-line">
-              <span className="hx-block is-dark">pour vos clients.</span>
+              <span className="hx-block is-dark">de votre activité.</span>
               <span className="hx-badge" aria-hidden="true">
                 <Logo variant="mark" strokeWidth={14} />
               </span>

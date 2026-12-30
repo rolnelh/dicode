@@ -411,7 +411,7 @@ p {
 .contact-main {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 26px;
   padding: 40px 44px;
 }
 .contact-main .button {
@@ -424,20 +424,28 @@ p {
   gap: 8px;
   font-size: 0.85rem;
 }
+/* Les champs : seulement un trait en bas, qui fonce quand on écrit dedans */
 .field input,
 .field textarea {
   width: 100%;
-  border: 1px solid #eeecf2;
-  border-radius: 12px;
-  background: #f8f7fa;
-  padding: 14px 16px;
-  min-height: 52px;
+  border: 0;
+  border-bottom: 1px solid #d9d6e0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0;
+  min-height: 44px;
   font-size: 0.95rem;
   box-shadow: none;
   color: #33303a;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--ink);
 }
 .field textarea {
-  min-height: 130px;
+  min-height: 96px;
   resize: vertical;
 }
 .field label {
@@ -914,8 +922,8 @@ p {
   font-size: 0.76rem;
   line-height: 1.5;
 }
-.contact-form [aria-invalid="true"] {
-  border-color: #ae3d54;
+.contact-form .field [aria-invalid="true"] {
+  border-bottom-color: #ae3d54;
 }
 
 /* ===== Les pages d'articles ===== */

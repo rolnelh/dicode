@@ -66,7 +66,7 @@ const subjects = [
     "@/components/contact/contact-content",
     "ContactContent",
     { deliveryEnabled: false },
-    "Préparer mon message",
+    "Nom et prénom",
   ],
   ["@/components/projects/project-detail", "ProjectDetail", { project: projects[0] }, "Tous les projets"],
   ["@/app/not-found", "default", {}, "Cette page n’existe pas."],

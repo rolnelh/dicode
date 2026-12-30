@@ -12,8 +12,8 @@ export function RepriseTools() {
       <div className="rp-tools-text">
         <h2 id="rp-tools-title">Quel que soit l’outil IA qui a généré votre code</h2>
         <p>
-          Claude, ChatGPT, Cursor, v0, Lovable ou Bolt : je reprends le code là où l’outil s’arrête, je le corrige et
-          je le mets en ligne.
+          Claude, ChatGPT, Cursor, v0, Lovable ou Bolt : je reprends le code là où l’outil s’arrête, je le
+          corrige et je le mets en ligne.
         </p>
       </div>
 
@@ -35,7 +35,9 @@ export function RepriseTools() {
           ))}
         </ul>
       </div>
-      <p className="sr-only">Outils pris en charge : {aiTools.map((t) => t.name).join(", ")}, ChatGPT, Lovable, Bolt.</p>
+      <p className="sr-only">
+        Outils pris en charge : {aiTools.map((t) => t.name).join(", ")}, ChatGPT, Lovable, Bolt.
+      </p>
     </section>
   );
 }

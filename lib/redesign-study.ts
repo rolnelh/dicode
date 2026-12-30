@@ -1,3 +1,4 @@
+// Les données des études « avant / après » des refontes (components/projects/redesign-case-study.tsx).
 import type { Language } from "@/components/language-provider";
 export type RedesignCopy = {
   eyebrow: string;

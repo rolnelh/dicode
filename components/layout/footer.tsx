@@ -23,7 +23,10 @@ export function Footer() {
   const en = language === "en";
 
   // Les colonnes de liens du pied de page
-  const columns: { title: string; links: { href: string; label: string; external?: boolean; icon?: BrandName | "mail" }[] }[] = [
+  const columns: {
+    title: string;
+    links: { href: string; label: string; external?: boolean; icon?: BrandName | "mail" }[];
+  }[] = [
     {
       title: "Navigation",
       links: [
@@ -70,7 +73,11 @@ export function Footer() {
               {col.links.map((link) => (
                 <li key={link.href}>
                   {link.external ? (
-                    <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                    >
                       {link.icon === "mail" ? (
                         <span className="ft-icon" aria-hidden="true">
                           <Mail size={14} strokeWidth={2} />
@@ -91,7 +98,9 @@ export function Footer() {
       </div>
 
       <div className="ft-bottom">
-        <span>© {new Date().getFullYear()} Dicode · {site.person}</span>
+        <span>
+          © {new Date().getFullYear()} Dicode · {site.person}
+        </span>
         <div className="ft-socials">
           {socials.map((s) => (
             <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>

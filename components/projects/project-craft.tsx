@@ -1,3 +1,5 @@
+// Les coulisses d'un projet (technologies, polices, couleurs, rôle), en bas de sa page.
+// Les données sont dans lib/project-craft.ts.
 import type { CSSProperties } from "react";
 import type { Language } from "@/components/language-provider";
 import { projectCraft } from "@/lib/project-craft";
@@ -45,7 +47,9 @@ export function ProjectCraft({ slug, language }: { slug: string; language: Langu
         <section className="craft-stack" aria-labelledby="craft-stack-title">
           <h3 id="craft-stack-title">{details.stackTitle || t.stack}</h3>
           <ul className="craft-tech-list">
-            {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+            {project.technologies.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
           </ul>
           {details.stackNote && <p className="craft-note">{details.stackNote}</p>}
         </section>
@@ -55,29 +59,44 @@ export function ProjectCraft({ slug, language }: { slug: string; language: Langu
         <ol>
           {details.design.map((choice, index) => (
             <li key={choice.title}>
-              <span className="craft-step" aria-hidden="true">0{index + 1}</span>
-              <div><h4>{choice.title}</h4><p>{choice.text}</p></div>
+              <span className="craft-step" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <div>
+                <h4>{choice.title}</h4>
+                <p>{choice.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
       <div className={`craft-visual-system${project.fonts.length ? "" : " craft-palette-only"}`}>
-        {project.fonts.length > 0 && <section className="craft-typography" aria-labelledby="craft-type-title">
-          <h3 id="craft-type-title">{t.typography}</h3>
-          {project.fonts.map((font) => (
-            <div className="craft-font" key={font.name}>
-              <div><strong>{font.name}</strong><p>{font.usage[language]}</p></div>
-            </div>
-          ))}
-          {details.fontNote && <p className="craft-note">{details.fontNote}</p>}
-        </section>}
+        {project.fonts.length > 0 && (
+          <section className="craft-typography" aria-labelledby="craft-type-title">
+            <h3 id="craft-type-title">{t.typography}</h3>
+            {project.fonts.map((font) => (
+              <div className="craft-font" key={font.name}>
+                <div>
+                  <strong>{font.name}</strong>
+                  <p>{font.usage[language]}</p>
+                </div>
+              </div>
+            ))}
+            {details.fontNote && <p className="craft-note">{details.fontNote}</p>}
+          </section>
+        )}
         <section className="craft-palette" aria-labelledby="craft-palette-title">
           <h3 id="craft-palette-title">{t.palette}</h3>
           <ul>
             {project.palette.map((colour) => (
               <li key={colour.hex}>
-                <span className="craft-swatch" style={{ "--swatch": colour.hex } as CSSProperties} aria-hidden="true" />
-                <strong>{colour.hex}</strong><span>{colour.name[language]}</span>
+                <span
+                  className="craft-swatch"
+                  style={{ "--swatch": colour.hex } as CSSProperties}
+                  aria-hidden="true"
+                />
+                <strong>{colour.hex}</strong>
+                <span>{colour.name[language]}</span>
               </li>
             ))}
           </ul>
@@ -88,7 +107,17 @@ export function ProjectCraft({ slug, language }: { slug: string; language: Langu
       {project.sources.length > 0 && (
         <nav className="craft-sources" aria-label={t.sources}>
           <span>{t.sources}</span>
-          {project.sources.map((source) => <a className="text-link" href={source.url} key={source.url} target="_blank" rel="noopener noreferrer">{source.label[language]}</a>)}
+          {project.sources.map((source) => (
+            <a
+              className="text-link"
+              href={source.url}
+              key={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {source.label[language]}
+            </a>
+          ))}
         </nav>
       )}
     </section>

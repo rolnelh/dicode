@@ -82,7 +82,8 @@ function createMailtoUrl(data: ContactData, language: Language) {
   const text = copy[language].form.mail;
   // On affiche le libellé lisible (« Site vitrine ») plutôt que la valeur technique
   const need = getNeedOptions(language).find((option) => option.value === data.need)?.label || data.need;
-  const budget = getBudgetOptions(language).find((option) => option.value === data.budget)?.label || data.budget;
+  const budget =
+    getBudgetOptions(language).find((option) => option.value === data.budget)?.label || data.budget;
   // En français, on met une espace avant les deux-points
   const colon = language === "fr" ? " : " : ": ";
 

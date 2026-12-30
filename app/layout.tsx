@@ -1,3 +1,6 @@
+// La structure commune à toutes les pages : <html>, l'en-tête, le pied de page, les polices,
+// les styles CSS et les infos pour Google (titre par défaut, image de partage, données structurées).
+// Pour ajouter une feuille de style : créez-la dans app/styles/ et importez-la ci-dessous.
 import type { Metadata, Viewport } from "next";
 import { socialImage } from "@/lib/social-image";
 import { Analytics } from "@vercel/analytics/next";
@@ -83,11 +86,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: "#FAFAF7",
 };
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${sans.variable} ${hand.variable} ${serif.variable}`}>
       <body>

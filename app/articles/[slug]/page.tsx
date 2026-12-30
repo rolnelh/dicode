@@ -1,3 +1,6 @@
+// La page d'un article : /articles/<slug>.
+// generateStaticParams crée une page par article au build ; generateMetadata donne à Google le titre,
+// la description et les infos de partage. Le texte est affiché par components/articles/article-content.tsx.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articles } from "@/lib/articles";
@@ -7,11 +10,7 @@ import { articleSchema, breadcrumbSchema, jsonLd } from "@/lib/seo";
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = articles.find((a) => a.slug === slug);
   if (!a) return {};
@@ -31,11 +30,7 @@ export async function generateMetadata({
     twitter: { title: a.fr.title, description: a.fr.description },
   };
 }
-export default async function Article({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Article({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const a = articles.find((a) => a.slug === slug);
   if (!a) notFound();

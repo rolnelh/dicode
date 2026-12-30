@@ -117,7 +117,11 @@ export function projectSeo(p: Project) {
   const role = projectCraft[p.slug]?.copy.fr.role;
   const tech = technologies(p.slug).slice(0, 3);
   // « Résumé. Rôle : technologies. » Le nom de Dieudonné est déjà sur la page et dans le titre de l'onglet.
-  const roleText = role ? `${role}${tech.length ? ` : ${tech.join(", ")}` : ""}.` : tech.length ? `Réalisé avec ${tech.join(", ")}.` : "";
+  const roleText = role
+    ? `${role}${tech.length ? ` : ${tech.join(", ")}` : ""}.`
+    : tech.length
+      ? `Réalisé avec ${tech.join(", ")}.`
+      : "";
   const full = `${p.summary} ${roleText}`.trim();
   // Trop long ? On garde le rôle sans les technologies plutôt que de couper une phrase.
   const description = full.length <= 158 ? full : clip(`${p.summary} ${role ? role + "." : ""}`.trim());

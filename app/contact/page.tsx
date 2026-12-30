@@ -1,3 +1,6 @@
+// La page /contact.
+// Si la variable FORMSPREE_ENDPOINT est réglée (sur Vercel), le formulaire envoie le message directement ;
+// sinon, il ouvre la messagerie du visiteur avec un e-mail déjà rédigé.
 import type { Metadata } from "next";
 import { socialImage } from "@/lib/social-image";
 import { ContactContent } from "@/components/contact/contact-content";
@@ -8,8 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Parlons de votre projet web | Dicode",
-    description:
-      "Création de site, refonte ou interface SaaS : présentez votre besoin à Dieudonné.",
+    description: "Création de site, refonte ou interface SaaS : présentez votre besoin à Dieudonné.",
     url: "/contact",
     images: [socialImage],
   },

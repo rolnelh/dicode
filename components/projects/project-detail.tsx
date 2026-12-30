@@ -25,7 +25,9 @@ export function ProjectDetail({ project }: { project: Project }) {
   const allImages = [
     p.cover,
     isTooTall(p.imageWidth, p.imageHeight) ? undefined : p.image,
-    ...(p.gallery ?? []).filter((view) => !isTooTall(view.imageWidth, view.imageHeight)).map((view) => view.image),
+    ...(p.gallery ?? [])
+      .filter((view) => !isTooTall(view.imageWidth, view.imageHeight))
+      .map((view) => view.image),
   ];
   const images = allImages.filter(
     (src, i): src is string => !!src && !src.endsWith(".svg") && allImages.indexOf(src) === i,
@@ -75,7 +77,14 @@ export function ProjectDetail({ project }: { project: Project }) {
           </div>
 
           <div className="pd-big-image">
-            <Image src={bigImage} alt={p.imageAlt} width={1200} height={900} priority sizes="(max-width: 800px) 100vw, 560px" />
+            <Image
+              src={bigImage}
+              alt={p.imageAlt}
+              width={1200}
+              height={900}
+              priority
+              sizes="(max-width: 800px) 100vw, 560px"
+            />
           </div>
         </div>
       </section>
@@ -113,16 +122,31 @@ export function ProjectDetail({ project }: { project: Project }) {
               <p>{step.text}</p>
             </div>
             <div className="pd-step-image">
-              <Image src={stepImage} alt="" width={1200} height={800} sizes="(max-width: 800px) 100vw, 700px" />
+              <Image
+                src={stepImage}
+                alt=""
+                width={1200}
+                height={800}
+                sizes="(max-width: 800px) 100vw, 700px"
+              />
             </div>
           </div>
 
           <div className="pd-steps-bottom">
             <div className="pd-nav">
-              <button type="button" onClick={() => goTo(current - 1)} aria-label={en ? "Previous step" : "Étape précédente"}>
+              <button
+                type="button"
+                onClick={() => goTo(current - 1)}
+                aria-label={en ? "Previous step" : "Étape précédente"}
+              >
                 <ArrowLeft size={16} />
               </button>
-              <button type="button" className="dark" onClick={() => goTo(current + 1)} aria-label={en ? "Next step" : "Étape suivante"}>
+              <button
+                type="button"
+                className="dark"
+                onClick={() => goTo(current + 1)}
+                aria-label={en ? "Next step" : "Étape suivante"}
+              >
                 <ArrowRight size={16} />
               </button>
             </div>

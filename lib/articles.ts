@@ -110,7 +110,10 @@ export const articles: Article[] = [
       ],
       conclusion:
         "Avant de publier, rassemblez trois éléments : les parcours vérifiés, les problèmes encore ouverts et les limites connues du test. Cette trace donne une base concrète pour décider, corriger et vérifier à nouveau lors de la prochaine évolution.",
-      service: { before: "Ces vérifications font partie de chaque site que je livre.", label: "Voir comment je crée un site web" },
+      service: {
+        before: "Ces vérifications font partie de chaque site que je livre.",
+        label: "Voir comment je crée un site web",
+      },
       sources: [
         {
           label: "Playwright : bonnes pratiques de test",
@@ -191,7 +194,10 @@ export const articles: Article[] = [
       ],
       conclusion:
         "Before publishing, gather three things: the journeys checked, the issues still open and the known limits of testing. This record provides a concrete basis for deciding, fixing and testing again when the product next changes.",
-      service: { before: "These checks are part of every website I deliver.", label: "See how I build a website (page in French)" },
+      service: {
+        before: "These checks are part of every website I deliver.",
+        label: "See how I build a website (page in French)",
+      },
       sources: [
         {
           label: "Playwright: testing best practices",
@@ -213,8 +219,7 @@ export const articles: Article[] = [
     publishedAt: "2026-10-05",
     author: "Dieudonné Houndagnon",
     fr: {
-      title:
-        "VibenGo : rendre les tests QA plus lisibles pour les créateurs web",
+      title: "VibenGo : rendre les tests QA plus lisibles pour les créateurs web",
       description:
         "Présentation de VibenGo, de son approche des tests web par URL et d’une méthode pour passer d’un rapport de bugs à des corrections utiles au produit.",
       category: "Produit · VibenGo",
@@ -335,150 +340,164 @@ export const articles: Article[] = [
     },
   },
   {
-    "slug": "creation-web-ia-du-prototype-au-site-fiable",
-    "publishedAt": "2026-10-05",
-    "updatedAt": "2026-10-06",
-    "author": "Dieudonné Houndagnon",
-    "fr": {
-      "title": "Développer et apprendre à l’ère de l’IA : ma démarche et les réflexes utiles",
-      "description": "De l’inspiration à Figma, du code à sa compréhension : ma démarche de création web et des réflexes concrets pour progresser avec l’IA.",
-      "category": "Ma démarche · IA & apprentissage",
-      "readingTime": "5 min",
-      "intro": "Mon objectif avec l’IA est de développer des sites plus aboutis tout en continuant à apprendre. Une interface qui prend forme rapidement offre un bon point de départ : elle donne quelque chose à observer, à questionner et à améliorer. Dans cet article, je pars d’un exemple de mon portfolio, la refonte Québec Signature, puis je propose des réflexes pour relier design, développement et compréhension du code.",
-      "sections": [
+    slug: "creation-web-ia-du-prototype-au-site-fiable",
+    publishedAt: "2026-10-05",
+    updatedAt: "2026-10-06",
+    author: "Dieudonné Houndagnon",
+    fr: {
+      title: "Développer et apprendre à l’ère de l’IA : ma démarche et les réflexes utiles",
+      description:
+        "De l’inspiration à Figma, du code à sa compréhension : ma démarche de création web et des réflexes concrets pour progresser avec l’IA.",
+      category: "Ma démarche · IA & apprentissage",
+      readingTime: "5 min",
+      intro:
+        "Mon objectif avec l’IA est de développer des sites plus aboutis tout en continuant à apprendre. Une interface qui prend forme rapidement offre un bon point de départ : elle donne quelque chose à observer, à questionner et à améliorer. Dans cet article, je pars d’un exemple de mon portfolio, la refonte Québec Signature, puis je propose des réflexes pour relier design, développement et compréhension du code.",
+      sections: [
         {
-          "heading": "1. Donner une direction au projet avant de générer",
-          "paragraphs": [
+          heading: "1. Donner une direction au projet avant de générer",
+          paragraphs: [
             "Pour ma proposition Québec Signature, j’ai commencé par chercher des inspirations sur Dribbble et Framer, puis construit une maquette dans Figma avant de l’améliorer avec l’IA. Framer servait ici de source d’inspiration. Ce parcours m’a permis de partir d’une direction visuelle avant d’aller plus loin dans la proposition.",
-            "Le point de départ reste le besoin : que doit comprendre la personne qui arrive sur la page, et quelle action doit-elle pouvoir faire ? Pour une refonte, comparer la version de départ et la proposition aide à parler de choix précis : ordre des informations, navigation, services et prise de contact. C’est sur ces décisions que l’IA peut ensuite apporter des pistes."
-          ]
+            "Le point de départ reste le besoin : que doit comprendre la personne qui arrive sur la page, et quelle action doit-elle pouvoir faire ? Pour une refonte, comparer la version de départ et la proposition aide à parler de choix précis : ordre des informations, navigation, services et prise de contact. C’est sur ces décisions que l’IA peut ensuite apporter des pistes.",
+          ],
         },
         {
-          "heading": "2. Choisir les outils selon leur rôle",
-          "paragraphs": [
+          heading: "2. Choisir les outils selon leur rôle",
+          paragraphs: [
             "Dans mes projets, les outils répondent à des besoins différents. Figma sert à préparer la maquette. MeFolio repose sur Laravel, MySQL et Tailwind CSS ; L’Expo associe React JS et Tailwind CSS à une API Laravel ; Rynva utilise Next.js, Tailwind CSS et Supabase. Ces exemples montrent qu’il n’y a pas une seule combinaison à appliquer à tous les sites.",
-            "Pour l’IA, une distinction utile consiste à séparer la discussion et l’action dans le code. Un assistant conversationnel peut aider à reformuler un besoin ou une explication. Un assistant intégré au projet peut proposer des modifications. Dans les deux cas, mieux vaut lui donner un périmètre clair, les contraintes existantes et le résultat attendu, puis examiner sa proposition avant de la garder."
-          ]
+            "Pour l’IA, une distinction utile consiste à séparer la discussion et l’action dans le code. Un assistant conversationnel peut aider à reformuler un besoin ou une explication. Un assistant intégré au projet peut proposer des modifications. Dans les deux cas, mieux vaut lui donner un périmètre clair, les contraintes existantes et le résultat attendu, puis examiner sa proposition avant de la garder.",
+          ],
         },
         {
-          "heading": "3. Transformer une demande vague en petite étape vérifiable",
-          "paragraphs": [
+          heading: "3. Transformer une demande vague en petite étape vérifiable",
+          paragraphs: [
             "Une demande comme « améliore cette page » laisse beaucoup de place à l’interprétation. Une consigne plus utile serait : « Rends ce formulaire utilisable sur téléphone, conserve les champs existants et explique les modifications. Prévois aussi le cas où l’envoi échoue. » Le résultat est plus facile à relire parce que l’objectif et les limites sont explicites.",
-            "Pour avancer sans perdre le fil, je recommande de traiter un composant ou un parcours à la fois. Regarder les fichiers modifiés, comparer le résultat au besoin et conserver une version fonctionnelle donne un cadre aux itérations. Si la proposition change davantage que prévu, il est préférable de réduire le changement avant d’ajouter une autre fonctionnalité."
-          ]
+            "Pour avancer sans perdre le fil, je recommande de traiter un composant ou un parcours à la fois. Regarder les fichiers modifiés, comparer le résultat au besoin et conserver une version fonctionnelle donne un cadre aux itérations. Si la proposition change davantage que prévu, il est préférable de réduire le changement avant d’ajouter une autre fonctionnalité.",
+          ],
         },
         {
-          "heading": "4. Apprendre vite en faisant travailler sa compréhension",
-          "paragraphs": [
+          heading: "4. Apprendre vite en faisant travailler sa compréhension",
+          paragraphs: [
             "Un résultat généré devient plus utile pour apprendre quand on sait poser des questions précises : que reçoit cette fonction ? Que renvoie-t-elle ? Où la donnée change-t-elle ? Pourquoi cet état est-il nécessaire ? Demander une explication avec un petit exemple permet de cibler le point qui bloque, au lieu d’accumuler du code sans repère.",
             "Un exercice simple consiste ensuite à fermer la réponse, expliquer le mécanisme avec ses propres mots et refaire une petite partie sans assistance. Puis changer une contrainte : ajouter un champ, gérer une liste vide ou modifier la règle de validation. Pouvoir prévoir ce qui va changer et retrouver la bonne partie du code donne un repère concret de compréhension.",
-            "La documentation garde une place essentielle pour vérifier une syntaxe, une option ou le comportement d’une API. Les modules d’apprentissage de MDN offrent notamment une base pour reprendre les fondamentaux du web. L’idée est de faire des allers-retours entre une question réelle, une explication et un essai personnel."
+            "La documentation garde une place essentielle pour vérifier une syntaxe, une option ou le comportement d’une API. Les modules d’apprentissage de MDN offrent notamment une base pour reprendre les fondamentaux du web. L’idée est de faire des allers-retours entre une question réelle, une explication et un essai personnel.",
           ],
-          "sources": [
+          sources: [
             {
-              "label": "MDN : les bases pour apprendre le développement web",
-              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
-            }
-          ]
+              label: "MDN : les bases pour apprendre le développement web",
+              url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
+            },
+          ],
         },
         {
-          "heading": "5. Vérifier le site et ce qu’on sait en expliquer",
-          "paragraphs": [
+          heading: "5. Vérifier le site et ce qu’on sait en expliquer",
+          paragraphs: [
             "La documentation de GitHub rappelle que les résultats proposés par ses agents doivent être revus et validés. Pour un site, un premier contrôle consiste à suivre le parcours attendu, puis à provoquer les cas moins favorables : saisie invalide, données absentes, réponse en erreur et double clic. Sur mobile, il faut aussi regarder les débordements, le menu et les champs quand le clavier s’ouvre.",
             "Une vérification utile associe le comportement et son explication. Si un formulaire refuse une adresse incorrecte, peut-on montrer où cette règle est définie ? Si un bouton attend une réponse, sait-on ce qui réactive l’interface après une erreur ? Compléter ces essais par la navigation au clavier et des tests automatisés adaptés permet de garder des points de contrôle réutilisables.",
-            "Il faut enfin distinguer ce qui a été testé de ce qui reste à vérifier. Un build réussi confirme une étape technique ; il ne prouve pas, à lui seul, qu’un message arrive à destination ou que le parcours fonctionne sur un téléphone réel. Cette distinction aide à préparer la suite du travail."
+            "Il faut enfin distinguer ce qui a été testé de ce qui reste à vérifier. Un build réussi confirme une étape technique ; il ne prouve pas, à lui seul, qu’un message arrive à destination ou que le parcours fonctionne sur un téléphone réel. Cette distinction aide à préparer la suite du travail.",
           ],
-          "sources": [
+          sources: [
             {
-              "label": "GitHub : usage responsable des agents Copilot",
-              "url": "https://docs.github.com/en/copilot/responsible-use/agents"
-            }
-          ]
-        }
+              label: "GitHub : usage responsable des agents Copilot",
+              url: "https://docs.github.com/en/copilot/responsible-use/agents",
+            },
+          ],
+        },
       ],
-      "conclusion": "La démarche que je veux défendre est simple : partir d’une idée claire, lui donner une forme, utiliser l’IA pour explorer et avancer, puis prendre le temps de comprendre et de vérifier. Apprendre plus vite, c’est pouvoir réutiliser ce qu’on vient de découvrir sur le problème suivant. C’est cette autonomie que je cherche à développer en même temps que mes sites.",
-      "service": { "before": "Votre projet créé avec l’IA bloque avant la mise en ligne ?", "label": "Je peux le reprendre et le finaliser", "href": "/services/reprise-site-ia" },
-      "sources": [
+      conclusion:
+        "La démarche que je veux défendre est simple : partir d’une idée claire, lui donner une forme, utiliser l’IA pour explorer et avancer, puis prendre le temps de comprendre et de vérifier. Apprendre plus vite, c’est pouvoir réutiliser ce qu’on vient de découvrir sur le problème suivant. C’est cette autonomie que je cherche à développer en même temps que mes sites.",
+      service: {
+        before: "Votre projet créé avec l’IA bloque avant la mise en ligne ?",
+        label: "Je peux le reprendre et le finaliser",
+        href: "/services/reprise-site-ia",
+      },
+      sources: [
         {
-          "label": "MDN : les bases pour apprendre le développement web",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
+          label: "MDN : les bases pour apprendre le développement web",
+          url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
         },
         {
-          "label": "GitHub : usage responsable des agents Copilot",
-          "url": "https://docs.github.com/en/copilot/responsible-use/agents"
-        }
-      ]
+          label: "GitHub : usage responsable des agents Copilot",
+          url: "https://docs.github.com/en/copilot/responsible-use/agents",
+        },
+      ],
     },
-    "en": {
-      "title": "Building and learning in the age of AI: my approach and useful habits",
-      "description": "From inspiration to Figma, from code to understanding: my approach to web creation and practical ways to keep learning with AI.",
-      "category": "My approach · AI & learning",
-      "readingTime": "5 min",
-      "intro": "My goal with AI is to build more considered websites while continuing to learn. An interface that takes shape quickly provides a useful starting point: something to observe, question and improve. In this article, I start with a project from my portfolio, the Québec Signature redesign, then suggest practical ways to connect design, development and an understanding of the code.",
-      "sections": [
+    en: {
+      title: "Building and learning in the age of AI: my approach and useful habits",
+      description:
+        "From inspiration to Figma, from code to understanding: my approach to web creation and practical ways to keep learning with AI.",
+      category: "My approach · AI & learning",
+      readingTime: "5 min",
+      intro:
+        "My goal with AI is to build more considered websites while continuing to learn. An interface that takes shape quickly provides a useful starting point: something to observe, question and improve. In this article, I start with a project from my portfolio, the Québec Signature redesign, then suggest practical ways to connect design, development and an understanding of the code.",
+      sections: [
         {
-          "heading": "1. Give the project a direction before generating",
-          "paragraphs": [
+          heading: "1. Give the project a direction before generating",
+          paragraphs: [
             "For my Québec Signature proposal, I started by looking for inspiration on Dribbble and Framer, then created a mockup in Figma before improving it with AI. Framer was a source of inspiration in this process. This gave the proposal a visual direction before taking it further.",
-            "The starting point remains the need: what should someone understand when they land on the page, and what should they be able to do? For a redesign, comparing the original and the proposal makes it easier to discuss specific choices: information order, navigation, services and contact. AI can then contribute ideas around these decisions."
-          ]
+            "The starting point remains the need: what should someone understand when they land on the page, and what should they be able to do? For a redesign, comparing the original and the proposal makes it easier to discuss specific choices: information order, navigation, services and contact. AI can then contribute ideas around these decisions.",
+          ],
         },
         {
-          "heading": "2. Choose tools for their role",
-          "paragraphs": [
+          heading: "2. Choose tools for their role",
+          paragraphs: [
             "The tools in my projects serve different needs. Figma helps prepare the mockup. MeFolio uses Laravel, MySQL and Tailwind CSS; L’Expo combines React JS and Tailwind CSS with a Laravel API; Rynva uses Next.js, Tailwind CSS and Supabase. These examples show that one combination does not have to fit every website.",
-            "For AI, it helps to distinguish discussion from actions in the code. A conversational assistant can help clarify a requirement or an explanation. An assistant integrated into a project can propose changes. In either case, give it a clear scope, the existing constraints and the expected result, then examine the proposal before keeping it."
-          ]
+            "For AI, it helps to distinguish discussion from actions in the code. A conversational assistant can help clarify a requirement or an explanation. An assistant integrated into a project can propose changes. In either case, give it a clear scope, the existing constraints and the expected result, then examine the proposal before keeping it.",
+          ],
         },
         {
-          "heading": "3. Turn a vague request into a small, verifiable step",
-          "paragraphs": [
+          heading: "3. Turn a vague request into a small, verifiable step",
+          paragraphs: [
             "A request such as “improve this page” leaves plenty of room for interpretation. A more useful instruction would be: “Make this form usable on a phone, keep the existing fields and explain the changes. Include the case where submission fails.” The result is easier to review because the goal and limits are explicit.",
-            "To keep track of progress, I recommend working on one component or journey at a time. Reviewing the changed files, comparing the result with the need and keeping a working version gives each iteration a clear frame. If a proposal changes more than expected, reduce its scope before adding another feature."
-          ]
+            "To keep track of progress, I recommend working on one component or journey at a time. Reviewing the changed files, comparing the result with the need and keeping a working version gives each iteration a clear frame. If a proposal changes more than expected, reduce its scope before adding another feature.",
+          ],
         },
         {
-          "heading": "4. Learn faster by testing your understanding",
-          "paragraphs": [
+          heading: "4. Learn faster by testing your understanding",
+          paragraphs: [
             "Generated work becomes more useful for learning when you can ask precise questions: what does this function receive? What does it return? Where does the data change? Why is this state needed? Asking for an explanation with a small example helps target the confusing part instead of collecting code without a clear model.",
             "One simple exercise is to close the answer, explain the mechanism in your own words and recreate a small part without assistance. Then change a constraint: add a field, handle an empty list or adjust a validation rule. Being able to predict what will change and locate the relevant code provides a concrete check of understanding.",
-            "Documentation remains important for checking syntax, an option or an API’s behaviour. MDN’s learning modules offer a starting point for revisiting web fundamentals. The aim is to move between a real question, an explanation and an experiment of your own."
+            "Documentation remains important for checking syntax, an option or an API’s behaviour. MDN’s learning modules offer a starting point for revisiting web fundamentals. The aim is to move between a real question, an explanation and an experiment of your own.",
           ],
-          "sources": [
+          sources: [
             {
-              "label": "MDN: getting started with web development",
-              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
-            }
-          ]
+              label: "MDN: getting started with web development",
+              url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
+            },
+          ],
         },
         {
-          "heading": "5. Check the website and what you can explain",
-          "paragraphs": [
+          heading: "5. Check the website and what you can explain",
+          paragraphs: [
             "GitHub’s documentation notes that the outputs of its agents need to be reviewed and validated. For a website, start by following the intended journey, then try less favourable cases: invalid input, missing data, an error response and a double click. On mobile, also check overflow, the menu and fields when the keyboard opens.",
             "A useful check connects behaviour to its explanation. If a form rejects an incorrect address, can you point to where that rule is defined? If a button waits for a response, do you know what restores the interface after an error? Keyboard navigation and appropriate automated tests add checkpoints that can be reused.",
-            "Finally, distinguish what was tested from what still needs checking. A successful build confirms one technical step; on its own, it does not prove that a message reaches its destination or that a journey works on a real phone. Keeping that distinction clear helps prepare the next stage."
+            "Finally, distinguish what was tested from what still needs checking. A successful build confirms one technical step; on its own, it does not prove that a message reaches its destination or that a journey works on a real phone. Keeping that distinction clear helps prepare the next stage.",
           ],
-          "sources": [
+          sources: [
             {
-              "label": "GitHub: responsible use of Copilot agents",
-              "url": "https://docs.github.com/en/copilot/responsible-use/agents"
-            }
-          ]
-        }
+              label: "GitHub: responsible use of Copilot agents",
+              url: "https://docs.github.com/en/copilot/responsible-use/agents",
+            },
+          ],
+        },
       ],
-      "conclusion": "The approach I want to advocate is straightforward: start with a clear idea, give it a shape, use AI to explore and move forward, then take time to understand and verify. Learning faster means being able to reuse what you have just discovered on the next problem. That is the independence I aim to develop alongside my websites.",
-      "service": { "before": "Is your AI-built project stuck before launch?", "label": "I can take it over and finish it (page in French)", "href": "/services/reprise-site-ia" },
-      "sources": [
+      conclusion:
+        "The approach I want to advocate is straightforward: start with a clear idea, give it a shape, use AI to explore and move forward, then take time to understand and verify. Learning faster means being able to reuse what you have just discovered on the next problem. That is the independence I aim to develop alongside my websites.",
+      service: {
+        before: "Is your AI-built project stuck before launch?",
+        label: "I can take it over and finish it (page in French)",
+        href: "/services/reprise-site-ia",
+      },
+      sources: [
         {
-          "label": "MDN: getting started with web development",
-          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started"
+          label: "MDN: getting started with web development",
+          url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started",
         },
         {
-          "label": "GitHub: responsible use of Copilot agents",
-          "url": "https://docs.github.com/en/copilot/responsible-use/agents"
-        }
-      ]
-    }
+          label: "GitHub: responsible use of Copilot agents",
+          url: "https://docs.github.com/en/copilot/responsible-use/agents",
+        },
+      ],
+    },
   },
 ];
 

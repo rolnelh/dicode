@@ -56,62 +56,75 @@ const steps: { icon: LucideIcon; title: string; text: string; deliverable: strin
 // Étape 1 : le résultat de l'audit
 function AuditMock() {
   return (
-      <div className="rp-v-card">
-        <span className="rp-v-tag">Audit</span>
-        <strong>votre-projet</strong>
-        <div className="rp-v-stats">
-          <span>
-            <b>72 %</b>
-            <small>du code réutilisable</small>
-          </span>
-          <span>
-            <b>6</b>
-            <small>bugs bloquants</small>
-          </span>
-        </div>
-        <ul className="rp-v-list">
-          <li><Check size={12} /> Plan d’action</li>
-          <li><Check size={12} /> Devis fixe</li>
-        </ul>
+    <div className="rp-v-card">
+      <span className="rp-v-tag">Audit</span>
+      <strong>votre-projet</strong>
+      <div className="rp-v-stats">
+        <span>
+          <b>72 %</b>
+          <small>du code réutilisable</small>
+        </span>
+        <span>
+          <b>6</b>
+          <small>bugs bloquants</small>
+        </span>
       </div>
+      <ul className="rp-v-list">
+        <li>
+          <Check size={12} /> Plan d’action
+        </li>
+        <li>
+          <Check size={12} /> Devis fixe
+        </li>
+      </ul>
+    </div>
   );
 }
 
 // Étape 2 : une carte soignée, à côté d'une colonne en cours de design
 function DesignMock() {
   return (
-      <div className="rp-v-design">
-        <div className="rp-v-card">
-          <span className="rp-v-tag">Accueil</span>
-          <strong>Votre produit, enfin crédible</strong>
-          <span className="rp-v-bar" />
-          <span className="rp-v-bar is-short" />
-          <span className="rp-v-btn">Commencer</span>
-        </div>
-        <div className="rp-v-wire">
-          <span />
-          <span className="is-selected">
-            <i className="tl" /><i className="tr" /><i className="bl" /><i className="br" />
-            <em>Dieudonné</em>
-          </span>
-          <span />
-        </div>
+    <div className="rp-v-design">
+      <div className="rp-v-card">
+        <span className="rp-v-tag">Accueil</span>
+        <strong>Votre produit, enfin crédible</strong>
+        <span className="rp-v-bar" />
+        <span className="rp-v-bar is-short" />
+        <span className="rp-v-btn">Commencer</span>
       </div>
+      <div className="rp-v-wire">
+        <span />
+        <span className="is-selected">
+          <i className="tl" />
+          <i className="tr" />
+          <i className="bl" />
+          <i className="br" />
+          <em>Dieudonné</em>
+        </span>
+        <span />
+      </div>
+    </div>
   );
 }
 
 // Étape 3 : une console sans erreur
 function ConsoleMock() {
   return (
-      <div className="rp-v-card rp-v-console">
-        <div className="rp-v-head">
-          <span>Console</span>
-          <b>0 erreur</b>
-        </div>
-        <p><CircleCheck size={13} /> Compiled successfully</p>
-        <p><CircleCheck size={13} /> Types : aucune erreur</p>
-        <p><CircleCheck size={13} /> Tous les parcours testés</p>
+    <div className="rp-v-card rp-v-console">
+      <div className="rp-v-head">
+        <span>Console</span>
+        <b>0 erreur</b>
       </div>
+      <p>
+        <CircleCheck size={13} /> Compiled successfully
+      </p>
+      <p>
+        <CircleCheck size={13} /> Types : aucune erreur
+      </p>
+      <p>
+        <CircleCheck size={13} /> Tous les parcours testés
+      </p>
+    </div>
   );
 }
 
@@ -179,7 +192,9 @@ export function RepriseSteps() {
     <section className="rp-steps wrap" id="rp-etapes" aria-labelledby="rp-etapes-title">
       <div className="rp-steps-head">
         <h2 id="rp-etapes-title">Comment je reprends votre projet de A à Z</h2>
-        <p>Une méthode structurée pour assainir la base existante et livrer un produit prêt pour la production.</p>
+        <p>
+          Une méthode structurée pour assainir la base existante et livrer un produit prêt pour la production.
+        </p>
       </div>
 
       <div className="rp-steps-layout">
@@ -189,7 +204,12 @@ export function RepriseSteps() {
             const open = i === active; // cette étape est-elle ouverte ?
             return (
               <li key={step.title} className={open ? "is-open" : undefined}>
-                <button type="button" aria-expanded={open} aria-controls={`rp-step-${i}`} onClick={() => setActive(i)}>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`rp-step-${i}`}
+                  onClick={() => setActive(i)}
+                >
                   <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
                   <h3>
                     <span className="sr-only">Étape {i + 1} : </span>

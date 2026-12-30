@@ -1,3 +1,5 @@
+// La page d'accueil (/) : elle pose les sections dans l'ordre.
+// Chaque section a son fichier dans components/sections/.
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";

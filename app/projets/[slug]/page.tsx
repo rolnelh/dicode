@@ -1,3 +1,6 @@
+// La page d'un projet : /projets/<slug>.
+// generateStaticParams crée une page par projet au build ; generateMetadata donne à Google le titre
+// et la description. Le contenu est affiché par components/projects/project-detail.tsx.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/content";
@@ -7,11 +10,7 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 // L'image de partage de chaque projet est générée par opengraph-image.tsx (même dossier).
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((p) => p.slug === slug);
   if (!p) return {};
@@ -29,11 +28,7 @@ export async function generateMetadata({
     twitter: { title: `${p.name} | Dicode`, description },
   };
 }
-export default async function Project({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = projects.find((p) => p.slug === slug);
   if (!p) notFound();

@@ -10,7 +10,17 @@ const tone = (score: number) => (score >= 90 ? "good" : score >= 50 ? "mid" : "l
 const badge = (score: number) => (score >= 90 ? "Excellent" : score >= 50 ? "À améliorer" : "Faible");
 
 // Un arc de cercle rempli selon le score (0 à 100).
-function Gauge({ score, size, stroke, arc = 1 }: { score: number; size: number; stroke: number; arc?: number }) {
+function Gauge({
+  score,
+  size,
+  stroke,
+  arc = 1,
+}: {
+  score: number;
+  size: number;
+  stroke: number;
+  arc?: number;
+}) {
   const r = (size - stroke) / 2;
   const full = 2 * Math.PI * r;
   const track = full * arc;
@@ -18,12 +28,34 @@ function Gauge({ score, size, stroke, arc = 1 }: { score: number; size: number; 
   // arc < 1 : jauge ouverte en bas (comme un compteur), centrée.
   const rotate = 90 + (360 * (1 - arc)) / 2;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className={`lh-gauge is-${tone(score)}`}>
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      aria-hidden="true"
+      className={`lh-gauge is-${tone(score)}`}
+    >
       <g transform={`rotate(${rotate} ${size / 2} ${size / 2})`}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="lh-track"
-          strokeDasharray={`${track} ${full}`} strokeLinecap="round" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="lh-value"
-          strokeDasharray={`${value} ${full}`} strokeLinecap="round" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          className="lh-track"
+          strokeDasharray={`${track} ${full}`}
+          strokeLinecap="round"
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          className="lh-value"
+          strokeDasharray={`${value} ${full}`}
+          strokeLinecap="round"
+        />
       </g>
     </svg>
   );
@@ -41,8 +73,8 @@ export function LighthouseScores() {
           Des sites rapides, <em>mesurés par Google</em>
         </h2>
         <p>
-          Les scores Lighthouse de cette page, l’outil de Google qui note la vitesse, l’accessibilité, les bonnes
-          pratiques et le référencement d’un site sur 100.
+          Les scores Lighthouse de cette page, l’outil de Google qui note la vitesse, l’accessibilité, les
+          bonnes pratiques et le référencement d’un site sur 100.
         </p>
         <div className="lh-switch" role="group" aria-label="Appareil">
           {(["mobile", "desktop"] as Form[]).map((f) => (

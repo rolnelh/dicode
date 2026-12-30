@@ -30,7 +30,10 @@ export function Process() {
     if (!el) return;
     // Quand la langue change, on surveille aussi les éléments pas encore apparus.
     const targets = el.querySelectorAll(".pr-reveal:not(.is-in)");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
       targets.forEach((t) => t.classList.add("is-in"));
       return;
     }
@@ -83,7 +86,9 @@ export function Process() {
                       <span
                         key={tag}
                         className="pr-chip"
-                        style={{ "--x": `${s.x}%`, "--y": `${s.y}%`, "--r": `${s.r}deg` } as React.CSSProperties}
+                        style={
+                          { "--x": `${s.x}%`, "--y": `${s.y}%`, "--r": `${s.r}deg` } as React.CSSProperties
+                        }
                       >
                         {tag}
                       </span>

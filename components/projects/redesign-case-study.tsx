@@ -1,13 +1,9 @@
+// L'étude « avant / après » d'une refonte : la version d'origine et ma proposition, côte à côte.
+// Les données sont dans lib/redesign-study.ts.
 import Image from "next/image";
 import type { Language } from "@/components/language-provider";
 import type { RedesignStudy } from "@/lib/redesign-study";
-export function RedesignCaseStudy({
-  language,
-  study,
-}: {
-  language: Language;
-  study: RedesignStudy;
-}) {
+export function RedesignCaseStudy({ language, study }: { language: Language; study: RedesignStudy }) {
   const t = study.copy[language];
   return (
     <section className="redesign-case-study" aria-labelledby="redesign-heading">
@@ -22,12 +18,7 @@ export function RedesignCaseStudy({
             <span className="comparison-label">{t.beforeLabel}</span>
             <strong>{t.beforeTitle}</strong>
           </figcaption>
-          <a
-            href={study.before.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.openBefore}
-          >
+          <a href={study.before.src} target="_blank" rel="noopener noreferrer" aria-label={t.openBefore}>
             <Image
               src={study.before.src}
               alt={t.beforeAlt}
@@ -40,17 +31,10 @@ export function RedesignCaseStudy({
         </figure>
         <figure>
           <figcaption>
-            <span className="comparison-label comparison-after">
-              {t.afterLabel}
-            </span>
+            <span className="comparison-label comparison-after">{t.afterLabel}</span>
             <strong>{t.afterTitle}</strong>
           </figcaption>
-          <a
-            href={study.after.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.openAfter}
-          >
+          <a href={study.after.src} target="_blank" rel="noopener noreferrer" aria-label={t.openAfter}>
             <Image
               src={study.after.src}
               alt={t.afterAlt}
@@ -63,21 +47,11 @@ export function RedesignCaseStudy({
         </figure>
       </div>
       <div className="comparison-source">
-        <a
-          href={study.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link"
-        >
+        <a href={study.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-link">
           {t.sourceLink}
         </a>
         <span>{t.captureDate}</span>
-        <a
-          href={study.fullBefore}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link"
-        >
+        <a href={study.fullBefore} target="_blank" rel="noopener noreferrer" className="text-link">
           {t.fullCapture}
         </a>
       </div>

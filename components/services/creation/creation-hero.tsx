@@ -1,7 +1,14 @@
 // Page Création, section 1 : le hero.
 // Un grand titre en blocs, des étiquettes posées autour, puis un texte et deux boutons.
 // Styles : app/styles/block-hero.css (classes .hx-…)
-import { Accessibility, ArrowUpRight, CalendarCheck, Gauge, LayoutDashboard, SearchCheck } from "lucide-react";
+import {
+  Accessibility,
+  ArrowUpRight,
+  CalendarCheck,
+  Gauge,
+  LayoutDashboard,
+  SearchCheck,
+} from "lucide-react";
 import { site } from "@/lib/site";
 import { Logo } from "@/components/ui/logo";
 

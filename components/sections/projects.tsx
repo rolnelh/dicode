@@ -22,7 +22,6 @@ export function ProjectImage({ project }: { project: Project }) {
 // pour que le projet reste lisible en entier. "position" recadre si besoin,
 // "dark" passe le texte en blanc sur les visuels sombres.
 
-
 // L'ordre d'affichage sur l'accueil (les projets non listés suivent).
 const homeOrder = ["baobab", "mefolio", "lexpo", "gozem", "fiacre-studio", "baobab-app"];
 // Les projets qui ne s'affichent pas sur l'accueil.

@@ -1,3 +1,4 @@
+// L'image de partage par défaut du site (fichier public/og/dicode-partage.png).
 export const socialImage = {
   url: "/og/dicode-partage.png",
   width: 1200,

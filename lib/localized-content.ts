@@ -11,28 +11,24 @@ import type { Language } from "@/components/language-provider";
 
 // Les textes d'un projet qui ont une traduction. Les images, liens et tailles restent dans
 // lib/content.ts : changer une image ne demande donc pas de toucher à la traduction.
-type ProjectCopy = Pick<
-  Project,
-  "category" | "summary" | "description" | "imageAlt" | "tags" | "note"
->;
+type ProjectCopy = Pick<Project, "category" | "summary" | "description" | "imageAlt" | "tags" | "note">;
 // La traduction anglaise de chaque projet, rangée par adresse (slug).
 const englishProjects: Record<string, ProjectCopy> = {
   "fiacre-studio": {
     category: "Photographer portfolio · Mockup & development",
-    summary:
-      "A website that showcases a photographer’s work and sessions, and makes booking easy.",
+    summary: "A website that showcases a photographer’s work and sessions, and makes booking easy.",
     description:
       "Fiacre Studio is the portfolio of a portrait photographer working in the studio and outdoors. I designed the mockup and then built the website: a hero that sets the mood, a behind-the-scenes video, a portfolio organised in folders, the services offered, the occasions covered, client reviews and a booking flow with date and time selection. Contact stays within reach everywhere, with a booking button and a WhatsApp number.",
     imageAlt:
       "Fiacre Studio homepage on a laptop: a photographer behind a tripod and the headline “Photo studio for your portraits”",
     tags: ["Next.js", "Tailwind CSS", "UI/UX", "Responsive"],
-  },  baobab: {
+  },
+  baobab: {
     category: "Showcase website · Comics",
     summary: "Comics for everyone, with stories that look like you.",
     description:
       "Baobab presents comics for children and adults alike, with the option to order a personalised comic where you become the hero. The home page highlights the illustrated universe, the available comics and a path designed for parents.",
-    imageAlt:
-      "Baobab home page: “Comics for everyone” and a family reading a comic on a sofa",
+    imageAlt: "Baobab home page: “Comics for everyone” and a family reading a comic on a sofa",
     tags: ["Showcase website", "UI design", "Responsive"],
   },
   "baobab-app": {
@@ -46,22 +42,18 @@ const englishProjects: Record<string, ProjectCopy> = {
     note: "Interface mockups for the Baobab mobile app.",
   },
   post: {
-    "category": "Mobile app · Prototype in progress",
-    "summary": "Exploring content creation and scheduling through a mobile prototype.",
-    "description": "Post explores content creation and scheduling for social networks through a mobile interface. The prototype includes a splash screen, a three-step onboarding flow and a demo home screen. Creation, calendar and landing-page mockups extend this visual direction.",
-    "imageAlt": "Post presentation mockup: three onboarding screens introducing content creation, scheduling and distribution",
-    "tags": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "NativeWind"
-    ],
-    "note": "Mobile prototype in progress. The visuals are mockups; creation, scheduling and social publishing are not yet functional."
+    category: "Mobile app · Prototype in progress",
+    summary: "Exploring content creation and scheduling through a mobile prototype.",
+    description:
+      "Post explores content creation and scheduling for social networks through a mobile interface. The prototype includes a splash screen, a three-step onboarding flow and a demo home screen. Creation, calendar and landing-page mockups extend this visual direction.",
+    imageAlt:
+      "Post presentation mockup: three onboarding screens introducing content creation, scheduling and distribution",
+    tags: ["React Native", "Expo", "TypeScript", "NativeWind"],
+    note: "Mobile prototype in progress. The visuals are mockups; creation, scheduling and social publishing are not yet functional.",
   },
   "dicode-portfolio": {
     category: "Personal portfolio · Desktop & mobile",
-    summary:
-      "My skills, projects and ideas brought together in a responsive experience.",
+    summary: "My skills, projects and ideas brought together in a responsive experience.",
     description:
       "This portfolio presents my development work, from creating websites to redesigning and finishing existing products. It combines selected projects, a journal about web quality and clear contact paths, with a French and English interface for desktop and mobile.",
     imageAlt: "Dicode portfolio shown on desktop and mobile",
@@ -87,8 +79,7 @@ const englishProjects: Record<string, ProjectCopy> = {
   },
   "quebec-signature": {
     category: "UI/UX redesign · Before / after",
-    summary:
-      "Rethinking a moving company’s website to clarify its offer and contact paths.",
+    summary: "Rethinking a moving company’s website to clarify its offer and contact paths.",
     description:
       "Starting from the Déménagement Québec Signature website, I rethought homepage hierarchy, navigation and service presentation.",
     imageAlt:
@@ -98,19 +89,16 @@ const englishProjects: Record<string, ProjectCopy> = {
   },
   lexpo: {
     category: "Digital gallery · Artisans",
-    summary:
-      "A digital showcase that brings artisans’ skills to a wider audience.",
+    summary: "A digital showcase that brings artisans’ skills to a wider audience.",
     description:
       "L’Expo presents artisans’ creations and catalogues in an online gallery. The project focuses on discovering talent, showcasing products and offering a clear first step to create a storefront.",
-    imageAlt:
-      "Actual screenshot of L’Expo’s homepage, a digital gallery for artisans",
+    imageAlt: "Actual screenshot of L’Expo’s homepage, a digital gallery for artisans",
     tags: ["React JS", "Tailwind CSS", "Laravel API"],
     note: "Real site screenshots taken on 5 and 6 October 2026. Source-site figures and testimonials have not been independently verified here.",
   },
   gozem: {
     category: "Independent redesign · Before / after",
-    summary:
-      "A Gozem homepage redesign focused on usage, services and proposed journeys.",
+    summary: "A Gozem homepage redesign focused on usage, services and proposed journeys.",
     description:
       "This study compares the official Gozem Benin website with my redesign available on GitHub Pages. The captures show the homepage hierarchy, services and navigation choices in each version.",
     imageAlt: "Gozem presentation mockup: homepage, services, countries, support and news",
@@ -184,8 +172,20 @@ export function getNeedOptions(language: Language) {
 }
 
 // Les choix « Budget » du formulaire, avec le même principe que ci-dessus.
-const budgetValues = ["À définir ensemble", "Moins de 500 €", "500 à 1 500 €", "1 500 à 3 000 €", "Plus de 3 000 €"];
-const budgetLabelsEn = ["Let’s work it out together", "Under €500", "€500–€1,500", "€1,500–€3,000", "Over €3,000"];
+const budgetValues = [
+  "À définir ensemble",
+  "Moins de 500 €",
+  "500 à 1 500 €",
+  "1 500 à 3 000 €",
+  "Plus de 3 000 €",
+];
+const budgetLabelsEn = [
+  "Let’s work it out together",
+  "Under €500",
+  "€500–€1,500",
+  "€1,500–€3,000",
+  "Over €3,000",
+];
 
 export function getBudgetOptions(language: Language) {
   return budgetValues.map((value, index) => {
@@ -237,10 +237,7 @@ export const copy = {
       title: "Projets récents",
       mobileTitle: "Projets mobiles",
       hand: "Un aperçu de mon univers.",
-      bottom: [
-        "Des interfaces pensées pour être",
-        "aussi agréables à regarder qu’à utiliser.",
-      ],
+      bottom: ["Des interfaces pensées pour être", "aussi agréables à regarder qu’à utiliser."],
       question: "Un projet en tête ?",
       talk: "Parlons-en ! ↗",
       back: "← Tous les projets",
@@ -252,8 +249,7 @@ export const copy = {
     contact: {
       hand: "Faisons connaissance.",
       title: ["Une idée, un site à repenser ?", "Parlons de votre projet"],
-      intro:
-        "Présentez-moi votre besoin, même si tout n’est pas encore défini.",
+      intro: "Présentez-moi votre besoin, même si tout n’est pas encore défini.",
       direct: "Vous préférez m’écrire directement ?",
     },
     form: {
@@ -265,19 +261,16 @@ export const copy = {
       needPlaceholder: "Choisir un service",
       budget: "Budget estimé (facultatif)",
       message: "Votre projet *",
-      messagePlaceholder:
-        "Votre activité, vos objectifs, le lien de votre site si vous en avez un…",
+      messagePlaceholder: "Votre activité, vos objectifs, le lien de votre site si vous en avez un…",
       honeypot: "Laissez ce champ vide",
-      privacy:
-        "Vos coordonnées serviront uniquement à répondre à votre demande.",
+      privacy: "Vos coordonnées serviront uniquement à répondre à votre demande.",
       mailtoNote:
         "Ce formulaire ouvre votre messagerie avec un e-mail prérempli ; rien n’est envoyé automatiquement.",
       busy: "Envoi en cours…",
       send: "Envoyer mon message ↗",
       prepare: "Préparer mon message ↗",
       hand: "Le premier pas, c’est ici.",
-      draft:
-        "Votre message est prêt. Finalisez son envoi dans votre messagerie.",
+      draft: "Votre message est prêt. Finalisez son envoi dans votre messagerie.",
       sent: "Votre message a bien été envoyé. Merci pour votre confiance.",
       openDraft: "Ouvrir l’e-mail prérempli",
       validation: "Vérifiez les champs indiqués avant de continuer.",
@@ -285,21 +278,16 @@ export const copy = {
         requiredName: "Indiquez votre nom.",
         invalidName: "Votre nom doit contenir au maximum 100 caractères.",
         requiredEmail: "Indiquez votre adresse e-mail.",
-        invalidEmail:
-          "Indiquez une adresse e-mail valide (200 caractères maximum).",
+        invalidEmail: "Indiquez une adresse e-mail valide (200 caractères maximum).",
         requiredNeed: "Choisissez un service.",
         requiredMessage: "Présentez votre projet.",
         shortMessage: "Décrivez votre projet en au moins 20 caractères.",
         longMessage: "Votre message doit contenir au maximum 4 000 caractères.",
         invalid: "Vérifiez vos informations, puis réessayez.",
-        forbidden:
-          "Votre demande n’a pas pu être autorisée. Actualisez la page ou écrivez-moi directement.",
-        rateLimited:
-          "Trop de tentatives rapprochées. Patientez un moment ou écrivez-moi directement.",
-        unavailable:
-          "L’envoi est momentanément indisponible. Réessayez ou écrivez-moi directement.",
-        network:
-          "La connexion a échoué. Vérifiez votre accès Internet ou écrivez-moi directement.",
+        forbidden: "Votre demande n’a pas pu être autorisée. Actualisez la page ou écrivez-moi directement.",
+        rateLimited: "Trop de tentatives rapprochées. Patientez un moment ou écrivez-moi directement.",
+        unavailable: "L’envoi est momentanément indisponible. Réessayez ou écrivez-moi directement.",
+        network: "La connexion a échoué. Vérifiez votre accès Internet ou écrivez-moi directement.",
         failed: "Envoi impossible. Réessayez ou écrivez-moi directement.",
       },
       mail: {
@@ -358,10 +346,7 @@ export const copy = {
       title: "Recent projects",
       mobileTitle: "Mobile projects",
       hand: "A glimpse into my world.",
-      bottom: [
-        "Interfaces designed to be",
-        "as enjoyable to use as they are to look at.",
-      ],
+      bottom: ["Interfaces designed to be", "as enjoyable to use as they are to look at."],
       question: "Got a project?",
       talk: "Let’s talk! ↗",
       back: "← All projects",
@@ -372,10 +357,7 @@ export const copy = {
     },
     contact: {
       hand: "Let’s get to know each other.",
-      title: [
-        "An idea, or a website to rethink?",
-        "Let’s talk about your project",
-      ],
+      title: ["An idea, or a website to rethink?", "Let’s talk about your project"],
       intro: "Tell me what you need, even if you’re still figuring it out.",
       direct: "Prefer to email me directly?",
     },
@@ -388,13 +370,10 @@ export const copy = {
       needPlaceholder: "Choose a service",
       budget: "Estimated budget (optional)",
       message: "Your project *",
-      messagePlaceholder:
-        "Your business, your goals and your website link, if you have one…",
+      messagePlaceholder: "Your business, your goals and your website link, if you have one…",
       honeypot: "Leave this field empty",
-      privacy:
-        "Your contact details will only be used to respond to your enquiry.",
-      mailtoNote:
-        "This form opens your email app with a draft; nothing is sent automatically.",
+      privacy: "Your contact details will only be used to respond to your enquiry.",
+      mailtoNote: "This form opens your email app with a draft; nothing is sent automatically.",
       busy: "Sending…",
       send: "Send my message ↗",
       prepare: "Prepare my message ↗",
@@ -413,16 +392,11 @@ export const copy = {
         shortMessage: "Describe your project in at least 20 characters.",
         longMessage: "Your message must be no longer than 4,000 characters.",
         invalid: "Check your details, then try again.",
-        forbidden:
-          "Your request could not be authorised. Refresh the page or email me directly.",
-        rateLimited:
-          "There have been too many attempts. Wait a moment or email me directly.",
-        unavailable:
-          "Sending is temporarily unavailable. Try again or email me directly.",
-        network:
-          "The connection failed. Check your internet access or email me directly.",
-        failed:
-          "Your message could not be sent. Try again or email me directly.",
+        forbidden: "Your request could not be authorised. Refresh the page or email me directly.",
+        rateLimited: "There have been too many attempts. Wait a moment or email me directly.",
+        unavailable: "Sending is temporarily unavailable. Try again or email me directly.",
+        network: "The connection failed. Check your internet access or email me directly.",
+        failed: "Your message could not be sent. Try again or email me directly.",
       },
       mail: {
         greeting: "Hello Dieudonné,",

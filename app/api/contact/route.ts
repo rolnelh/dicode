@@ -1,66 +1,79 @@
+// Le serveur qui reçoit le formulaire de contact (adresse : /api/contact).
+//
+// Le formulaire (components/contact/contact-form.tsx) envoie ici le message du visiteur.
+// On le vérifie, puis on le transmet à Formspree, un service qui l'envoie par e-mail.
+// L'adresse Formspree est dans la variable d'environnement FORMSPREE_ENDPOINT (réglée sur Vercel).
+//
+// Réponses possibles : { ok: true } si tout va bien, sinon { error: "…" } avec un code :
+// 400 données invalides · 403 origine refusée · 413 trop long · 415 mauvais format
+// 429 trop de tentatives · 502 échec de Formspree · 503 envoi non configuré
 import { NextResponse } from "next/server";
 import { needs } from "@/lib/content";
-import { site } from "@/lib/site";
 export const runtime = "nodejs";
 
+// Petite aide : renvoie une erreur au formulaire
+function fail(message: string, status: number) {
+  return NextResponse.json({ error: message }, { status });
+}
+
 export async function POST(request: Request) {
+  // 1. L'envoi est-il configuré ? (adresse Formspree présente et bien formée)
   const endpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  const endpointIsValid = endpoint && /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
+  if (!endpoint || !endpointIsValid) {
+    return fail("Envoi non configuré. Utilisez le lien e-mail direct.", 503);
+  }
 
-  if (
-    !endpoint ||
-    !/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)
-  )
-    return NextResponse.json(
-      { error: "Envoi non configuré. Utilisez le lien e-mail direct." },
-      { status: 503 },
-    );
-
+  // 2. La demande vient-elle bien de notre site ?
   const origin = new URL(request.url).origin;
-  if (request.headers.get("origin") !== origin)
-    return NextResponse.json(
-      { error: "Origine non autorisée." },
-      { status: 403 },
-    );
-  if (!request.headers.get("content-type")?.startsWith("application/json"))
-    return NextResponse.json({ error: "Format invalide." }, { status: 415 });
+  if (request.headers.get("origin") !== origin) {
+    return fail("Origine non autorisée.", 403);
+  }
+
+  // 3. Le contenu est-il du JSON, et pas trop long ?
+  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+    return fail("Format invalide.", 415);
+  }
   const raw = await request.text();
-  if (raw.length > 12000)
-    return NextResponse.json({ error: "Message trop long." }, { status: 413 });
+  if (raw.length > 12000) {
+    return fail("Message trop long.", 413);
+  }
+
+  // 4. On transforme le texte reçu en objet
   let data: Record<string, unknown>;
   try {
     data = JSON.parse(raw);
-    if (!data || typeof data !== "object" || Array.isArray(data))
-      throw new Error();
   } catch {
-    return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
+    return fail("Requête invalide.", 400);
   }
-  if (data.company_url)
-    return NextResponse.json({ error: "Requête refusée." }, { status: 400 });
-  const str = (key: string) =>
-    typeof data[key] === "string" ? (data[key] as string).trim() : "";
-  const name = str("name"),
-    email = str("email"),
-    need = str("need"),
-    budget = str("budget"),
-    message = str("message");
-  if (
-    !name ||
-    name.length > 100 ||
-    email.length > 200 ||
-    !/^\S+@\S+\.\S+$/.test(email) ||
-    /[\r\n]/.test(email) ||
-    !needs.includes(need) ||
-    message.length < 20 ||
-    message.length > 4000 ||
-    budget.length > 100
-  )
-    return NextResponse.json(
-      {
-        error:
-          "Vérifiez vos coordonnées et décrivez votre projet en au moins 20 caractères.",
-      },
-      { status: 400 },
-    );
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return fail("Requête invalide.", 400);
+  }
+
+  // 5. Le piège à robots : un humain ne voit pas ce champ, donc il reste vide
+  if (data.company_url) {
+    return fail("Requête refusée.", 400);
+  }
+
+  // 6. On lit chaque champ (texte vide s'il manque)
+  const read = (key: string) => (typeof data[key] === "string" ? (data[key] as string).trim() : "");
+  const name = read("name");
+  const email = read("email");
+  const need = read("need");
+  const budget = read("budget");
+  const message = read("message");
+
+  // 7. On vérifie les champs (les mêmes règles que dans le formulaire)
+  const nameIsValid = name !== "" && name.length <= 100;
+  const emailIsValid = email.length <= 200 && /^\S+@\S+\.\S+$/.test(email) && !/[\r\n]/.test(email);
+  const needIsValid = needs.includes(need);
+  const messageIsValid = message.length >= 20 && message.length <= 4000;
+  const budgetIsValid = budget.length <= 100;
+  if (!nameIsValid || !emailIsValid || !needIsValid || !messageIsValid || !budgetIsValid) {
+    return fail("Vérifiez vos coordonnées et décrivez votre projet en au moins 20 caractères.", 400);
+  }
+
+  // 8. On transmet le message à Formspree
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -69,51 +82,35 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         Referer: `${origin}/contact`,
       },
-      body: JSON.stringify({
-        name,
-        email,
-        need,
-        budget,
-        message,
-        subject: `Projet Dicode · ${need}`,
-      }),
+      body: JSON.stringify({ name, email, need, budget, message, subject: `Projet Dicode · ${need}` }),
       redirect: "error",
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(10000), // on abandonne après 10 secondes
     });
 
-    if (response.status === 429)
-      return NextResponse.json(
-        { error: "Trop de tentatives. Réessayez plus tard." },
-        { status: 429 },
-      );
-
+    if (response.status === 429) {
+      return fail("Trop de tentatives. Réessayez plus tard.", 429);
+    }
     if (!response.ok) {
       console.error("Formspree HTTP error:", response.status);
       throw new Error("Formspree request failed");
     }
 
+    // 9. Formspree confirme l'envoi avec un champ « next ». Sans lui, on considère que c'est un échec.
     const result: unknown = await response.json();
-
-    if (
-      !result ||
-      typeof result !== "object" ||
-      Array.isArray(result) ||
-      "error" in result ||
-      "errors" in result ||
-      !("next" in result) ||
-      typeof result.next !== "string"
-    ) {
+    const confirmed =
+      result !== null &&
+      typeof result === "object" &&
+      !Array.isArray(result) &&
+      !("error" in result) &&
+      !("errors" in result) &&
+      "next" in result &&
+      typeof result.next === "string";
+    if (!confirmed) {
       throw new Error("Unconfirmed Formspree submission");
     }
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json(
-      {
-        error:
-          "L’envoi a échoué. Réessayez ou utilisez l’adresse e-mail directe.",
-      },
-      { status: 502 },
-    );
+    return fail("L’envoi a échoué. Réessayez ou utilisez l’adresse e-mail directe.", 502);
   }
 }

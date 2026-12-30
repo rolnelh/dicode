@@ -7,7 +7,10 @@ type Score = { id: string; label: string; text: string; score: number };
 
 const texts = {
   performance: { label: "Performance", text: "La page s’affiche vite, même sur une connexion mobile." },
-  accessibility: { label: "Accessibilité", text: "Lisible et utilisable par tous, au clavier comme au doigt." },
+  accessibility: {
+    label: "Accessibilité",
+    text: "Lisible et utilisable par tous, au clavier comme au doigt.",
+  },
   "best-practices": { label: "Bonnes pratiques", text: "Code propre, connexion sécurisée, aucune erreur." },
   seo: { label: "Référencement", text: "Tout est prêt pour que Google comprenne la page." },
 };

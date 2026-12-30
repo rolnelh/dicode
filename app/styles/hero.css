@@ -71,7 +71,9 @@
   border-radius: 99px; /* même arrondi que les boutons du header */
   font-weight: 500;
   font-size: 0.88rem;
-  transition: transform 0.25s ease, background-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
 }
 .hero-v3-book {
   display: inline-flex;

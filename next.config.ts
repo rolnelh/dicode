@@ -1,3 +1,4 @@
+// Les réglages de Next.js : formats d'images, et redirections des anciennes adresses vers les nouvelles.
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,

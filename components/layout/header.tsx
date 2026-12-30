@@ -49,11 +49,7 @@ export function Header() {
 
         <nav className="nav-links" aria-label={en ? "Main navigation" : "Navigation principale"}>
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={path === link.href ? "active" : ""}
-            >
+            <Link key={link.href} href={link.href} className={path === link.href ? "active" : ""}>
               {link.label}
             </Link>
           ))}
@@ -68,7 +64,13 @@ export function Header() {
               EN
             </button>
           </div>
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="nav-cta" aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}>
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-cta"
+            aria-label={en ? "Message me on WhatsApp" : "Écrivez-moi sur WhatsApp"}
+          >
             <WhatsappOutline size={18} />
             {/* Libellé complet sur ordinateur, court sur tablette et mobile */}
             <span className="nav-cta-long">{en ? "Message me" : "Écrivez-moi"}</span>
@@ -89,7 +91,11 @@ export function Header() {
 
       {/* Menu affiché uniquement sur mobile, quand on clique sur le bouton */}
       {open && (
-        <nav id="nav-mobile" className="nav-mobile" aria-label={en ? "Mobile navigation" : "Navigation mobile"}>
+        <nav
+          id="nav-mobile"
+          className="nav-mobile"
+          aria-label={en ? "Mobile navigation" : "Navigation mobile"}
+        >
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
               {link.label}

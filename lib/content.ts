@@ -103,8 +103,7 @@ export const projects: readonly Project[] = [
     slug: "baobab",
     name: "Baobab",
     category: "Site vitrine · Bandes dessinées",
-    summary:
-      "Des bandes dessinées pour tous, et des histoires qui vous ressemblent.",
+    summary: "Des bandes dessinées pour tous, et des histoires qui vous ressemblent.",
     description:
       "Baobab présente des bandes dessinées pour les enfants comme pour les adultes, avec la possibilité de commander une BD personnalisée dont on devient le héros. L’accueil met en avant l’univers illustré, les BD disponibles et un parcours dédié aux parents.",
     image: "/images/baobab-mockup.webp",
@@ -135,8 +134,7 @@ export const projects: readonly Project[] = [
     cover: "/images/dicode-macbook-presentation.png",
     name: "Dicode — Portfolio",
     category: "Portfolio personnel · Desktop & mobile",
-    summary:
-      "Mon savoir-faire, mes réalisations et mes idées réunis dans une expérience responsive.",
+    summary: "Mon savoir-faire, mes réalisations et mes idées réunis dans une expérience responsive.",
     description:
       "Ce portfolio présente mon travail de développeur, de la création de sites à leur refonte et leur finalisation. Il réunit des réalisations, un journal sur la qualité web et des parcours de contact, avec une interface française et anglaise adaptée à l’ordinateur et au mobile.",
     image: "/favicon.svg",
@@ -152,8 +150,7 @@ export const projects: readonly Project[] = [
     cover: "/images/rynva-dashboard.png",
     name: "Rynva",
     category: "Interface créative · Dashboard",
-    summary:
-      "Un espace central pour retrouver ses outils et ses projets créatifs.",
+    summary: "Un espace central pour retrouver ses outils et ses projets créatifs.",
     description:
       "Le dashboard Rynva réunit l’accès aux outils image, vidéo, photo, design, audio et chat autour d’une recherche centrale. La présentation met en avant la hiérarchie du tableau de bord, les raccourcis et la continuité entre les projets récents.",
     image: "/images/rynva-dashboard-full.png",
@@ -175,8 +172,7 @@ export const projects: readonly Project[] = [
     description:
       "Une plateforme qui présente les portfolios, les projets et les opportunités pour les créatifs. Une interface claire, une hiérarchie lisible et un parcours adapté aux petits écrans.",
     image: "/images/mefolio-dashboard.png",
-    imageAlt:
-      "Dashboard MeFolio : profil créatif, statistiques et liste des projets",
+    imageAlt: "Dashboard MeFolio : profil créatif, statistiques et liste des projets",
     imageWidth: 1366,
     imageHeight: 768,
     kind: "screenshot",
@@ -187,8 +183,7 @@ export const projects: readonly Project[] = [
     slug: "quebec-signature",
     name: "Déménagement Québec Signature",
     category: "Refonte UI/UX · Avant / après",
-    summary:
-      "Repenser un site de déménagement pour clarifier l’offre et la prise de contact.",
+    summary: "Repenser un site de déménagement pour clarifier l’offre et la prise de contact.",
     description:
       "À partir du site Déménagement Québec Signature, j’ai repensé la hiérarchie de la page d’accueil, la navigation et la présentation des services.",
     image: "/images/quebec-signature-hero.png",
@@ -203,8 +198,7 @@ export const projects: readonly Project[] = [
     gallery: [
       {
         image: "/images/quebec-signature-equipment.png",
-        imageAlt:
-          "Section de présentation des équipements et véhicules, visuels d’illustration",
+        imageAlt: "Section de présentation des équipements et véhicules, visuels d’illustration",
         imageAltEn: "Equipment and vehicle section of the redesign proposal",
         caption: "Équipements et véhicules · Visuels d’illustration",
         captionEn: "Equipment and vehicles · Illustrative visuals",
@@ -213,8 +207,7 @@ export const projects: readonly Project[] = [
       },
       {
         image: "/images/quebec-signature-footer.png",
-        imageAlt:
-          "Pied de page de la proposition Déménagement Québec Signature",
+        imageAlt: "Pied de page de la proposition Déménagement Québec Signature",
         imageAltEn: "Footer of the Déménagement Québec Signature redesign proposal",
         caption: "Pied de page · Navigation et contact",
         captionEn: "Footer · Navigation and contact",
@@ -228,13 +221,11 @@ export const projects: readonly Project[] = [
     cover: "/images/lexpo-hero.jpg",
     name: "L’Expo",
     category: "Galerie numérique · Artisans",
-    summary:
-      "Une vitrine numérique pour faire découvrir le savoir-faire des artisans.",
+    summary: "Une vitrine numérique pour faire découvrir le savoir-faire des artisans.",
     description:
       "L’Expo présente les créations et les catalogues des artisans dans une galerie en ligne. Le projet met l’accent sur la découverte des talents, la présentation des produits et une première action claire pour créer sa vitrine.",
     image: "/images/lexpo-page.jpg",
-    imageAlt:
-      "Capture réelle de la page d’accueil L’Expo, galerie numérique des artisans",
+    imageAlt: "Capture réelle de la page d’accueil L’Expo, galerie numérique des artisans",
     imageWidth: 1165,
     imageHeight: 5219,
     kind: "screenshot",
@@ -253,8 +244,7 @@ export const projects: readonly Project[] = [
     slug: "gozem",
     name: "Gozem",
     category: "Refonte indépendante · Avant / après",
-    summary:
-      "Une refonte de l’accueil Gozem centrée sur les usages, les services et les parcours proposés.",
+    summary: "Une refonte de l’accueil Gozem centrée sur les usages, les services et les parcours proposés.",
     description:
       "Cette étude met en regard le site officiel Gozem Bénin et ma refonte disponible sur GitHub Pages. Les captures présentent la hiérarchie de l’accueil, les services et les choix de navigation de chaque version.",
     image: "/images/gozem-sections-mosaic.png",
@@ -313,8 +303,7 @@ export const projects: readonly Project[] = [
         titleEn: "Booking a session in a few clicks",
         imageAlt:
           "Fenêtre « Prenez rendez-vous » de Fiacre Studio : calendrier de novembre et créneaux horaires",
-        imageAltEn:
-          "Fiacre Studio “Book an appointment” dialog: November calendar and time slots",
+        imageAltEn: "Fiacre Studio “Book an appointment” dialog: November calendar and time slots",
         caption: "Le visiteur choisit un jour et un horaire, puis laisse ses coordonnées.",
         captionEn: "Visitors pick a day and a time slot, then leave their details.",
       },
@@ -352,60 +341,58 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    "slug": "post",
-    "platform": "mobile",
-    "name": "Post",
-    "category": "Application mobile · Prototype en cours",
-    "summary": "Explorer la création et la planification de contenus dans un prototype mobile.",
-    "description": "Post explore la création et la planification de contenus pour les réseaux sociaux dans une interface mobile. Le prototype réunit un splashscreen, un onboarding en trois étapes et un accueil de démonstration. Les maquettes de création, de calendrier et de landing page prolongent cette direction visuelle.",
-    "image": "/images/post/onboarding.png",
-    "imageAlt": "Maquette de présentation Post : trois écrans d’onboarding pour créer, planifier et diffuser des contenus",
-    "imageWidth": 1536,
-    "imageHeight": 1024,
-    "kind": "presentation",
-    "tags": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "NativeWind"
+    slug: "post",
+    platform: "mobile",
+    name: "Post",
+    category: "Application mobile · Prototype en cours",
+    summary: "Explorer la création et la planification de contenus dans un prototype mobile.",
+    description:
+      "Post explore la création et la planification de contenus pour les réseaux sociaux dans une interface mobile. Le prototype réunit un splashscreen, un onboarding en trois étapes et un accueil de démonstration. Les maquettes de création, de calendrier et de landing page prolongent cette direction visuelle.",
+    image: "/images/post/onboarding.png",
+    imageAlt:
+      "Maquette de présentation Post : trois écrans d’onboarding pour créer, planifier et diffuser des contenus",
+    imageWidth: 1536,
+    imageHeight: 1024,
+    kind: "presentation",
+    tags: ["React Native", "Expo", "TypeScript", "NativeWind"],
+    url: null,
+    note: "Prototype mobile en cours. Les visuels sont des maquettes ; la création, le calendrier et la publication sur les réseaux ne sont pas encore fonctionnels.",
+    gallery: [
+      {
+        image: "/images/post/splash.png",
+        imageWidth: 1024,
+        imageHeight: 1536,
+        title: "Une entrée centrée sur la marque",
+        titleEn: "A brand-focused welcome",
+        imageAlt: "Maquette du splashscreen Post avec son logo bleu et son crayon sur fond lilas clair",
+        imageAltEn: "Post splash-screen mockup with its blue logo and pencil on a light lilac background",
+        caption: "Maquette du splashscreen : logo bleu, crayon et fond lilas clair.",
+        captionEn: "Splash-screen mockup: blue logo, pencil and light lilac background.",
+      },
+      {
+        image: "/images/post/creation-calendrier.png",
+        imageWidth: 1536,
+        imageHeight: 1024,
+        title: "Créer et planifier : la direction envisagée",
+        titleEn: "Creating and scheduling: the intended direction",
+        imageAlt: "Maquettes Post de création de contenu et de calendrier avec des données de démonstration",
+        imageAltEn: "Post content-creation and calendar mockups with demonstration data",
+        caption: "Création et calendrier : maquettes statiques avec des données de démonstration.",
+        captionEn: "Creation and calendar: static mockups with demonstration data.",
+      },
+      {
+        image: "/images/post/landing-maquette.png",
+        imageWidth: 941,
+        imageHeight: 1672,
+        title: "Présenter le concept sur le web",
+        titleEn: "Introducing the concept on the web",
+        imageAlt:
+          "Maquette de landing page Post présentant le concept de création et de planification de contenus",
+        imageAltEn: "Post landing-page mockup introducing the content-creation and scheduling concept",
+        caption: "Landing page : maquette de présentation du concept, sans liste d’attente connectée.",
+        captionEn: "Landing page: a concept presentation mockup, without a connected waitlist.",
+      },
     ],
-    "url": null,
-    "note": "Prototype mobile en cours. Les visuels sont des maquettes ; la création, le calendrier et la publication sur les réseaux ne sont pas encore fonctionnels.",
-    "gallery": [
-      {
-        "image": "/images/post/splash.png",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "title": "Une entrée centrée sur la marque",
-        "titleEn": "A brand-focused welcome",
-        "imageAlt": "Maquette du splashscreen Post avec son logo bleu et son crayon sur fond lilas clair",
-        "imageAltEn": "Post splash-screen mockup with its blue logo and pencil on a light lilac background",
-        "caption": "Maquette du splashscreen : logo bleu, crayon et fond lilas clair.",
-        "captionEn": "Splash-screen mockup: blue logo, pencil and light lilac background."
-      },
-      {
-        "image": "/images/post/creation-calendrier.png",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "title": "Créer et planifier : la direction envisagée",
-        "titleEn": "Creating and scheduling: the intended direction",
-        "imageAlt": "Maquettes Post de création de contenu et de calendrier avec des données de démonstration",
-        "imageAltEn": "Post content-creation and calendar mockups with demonstration data",
-        "caption": "Création et calendrier : maquettes statiques avec des données de démonstration.",
-        "captionEn": "Creation and calendar: static mockups with demonstration data."
-      },
-      {
-        "image": "/images/post/landing-maquette.png",
-        "imageWidth": 941,
-        "imageHeight": 1672,
-        "title": "Présenter le concept sur le web",
-        "titleEn": "Introducing the concept on the web",
-        "imageAlt": "Maquette de landing page Post présentant le concept de création et de planification de contenus",
-        "imageAltEn": "Post landing-page mockup introducing the content-creation and scheduling concept",
-        "caption": "Landing page : maquette de présentation du concept, sans liste d’attente connectée.",
-        "captionEn": "Landing page: a concept presentation mockup, without a connected waitlist."
-      }
-    ]
   },
 ];
 // Les choix de la liste « Votre besoin » du formulaire de contact.

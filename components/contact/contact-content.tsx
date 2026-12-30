@@ -1,15 +1,12 @@
 "use client";
-
+// Le contenu de la page Contact : le titre, les moyens de contact et le formulaire.
+// Les textes sont dans lib/localized-content.ts (copy.fr.contact et copy.en.contact).
 import { ContactForm } from "@/components/contact/contact-form";
 import { useLanguage } from "@/components/language-provider";
 import { copy } from "@/lib/localized-content";
 import { site } from "@/lib/site";
 
-export function ContactContent({
-  deliveryEnabled,
-}: {
-  deliveryEnabled: boolean;
-}) {
+export function ContactContent({ deliveryEnabled }: { deliveryEnabled: boolean }) {
   const { language } = useLanguage();
   const text = copy[language].contact;
   return (

@@ -39,7 +39,12 @@ export function Testimonials() {
             {t.rating ? (
               <div className="ts-stars" aria-label={en ? `${t.rating} out of 5` : `${t.rating} sur 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={17} fill={i < (t.rating ?? 0) ? "currentColor" : "none"} aria-hidden="true" />
+                  <Star
+                    key={i}
+                    size={17}
+                    fill={i < (t.rating ?? 0) ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
                 ))}
               </div>
             ) : null}
@@ -49,7 +54,8 @@ export function Testimonials() {
             {en && t.lang === "fr" && <p className="ts-note">Original review in French.</p>}
             {t.site && (
               <a href={t.site.url} target="_blank" rel="noopener noreferrer" className="ts-site">
-                {en ? "See the website" : "Voir le site"} : {t.site.label} <ArrowUpRight size={14} aria-hidden="true" />
+                {en ? "See the website" : "Voir le site"} : {t.site.label}{" "}
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
 

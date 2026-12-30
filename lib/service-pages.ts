@@ -24,7 +24,11 @@ export type ServicePage = {
   stats: { value: string; label: string; flags?: ("bj" | "ch" | "fr" | "my")[] }[];
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
   /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
-  included: { icon: "palette" | "phone" | "search" | "gauge" | "message" | "support"; title: string; sub: string }[];
+  included: {
+    icon: "palette" | "phone" | "search" | "gauge" | "message" | "support";
+    title: string;
+    sub: string;
+  }[];
   /** Les étapes ; tag = le mot écrit dans la pastille verticale de la carte */
   steps: { tag: string; title: string; text: string }[];
   /** Les projets à montrer (slugs de lib/content.ts) */
@@ -55,7 +59,11 @@ export const servicePages: ServicePage[] = [
     stats: [
       { value: "+30 clients", label: "accompagnés" },
       { value: "+3 ans", label: "d’expérience" },
-      { value: "Collaborations & Freelance", label: "Bénin, Suisse, France, Malaisie", flags: ["bj", "ch", "fr", "my"] },
+      {
+        value: "Collaborations & Freelance",
+        label: "Bénin, Suisse, France, Malaisie",
+        flags: ["bj", "ch", "fr", "my"],
+      },
     ],
     included: [
       { icon: "palette", title: "Design", sub: "sur mesure" },

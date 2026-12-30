@@ -1,3 +1,5 @@
+// Le fichier /sitemap.xml : la liste des pages du site, envoyée à Google (Search Console).
+// Les pages de service en brouillon (draft: true dans lib/service-pages.ts) n'y sont pas.
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/content";
@@ -21,7 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${site.url}/contact` },
     // Les pages de service : celles qui visent les recherches des clients.
-    ...servicePages.filter((p) => !p.draft).map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
+    ...servicePages
+      .filter((p) => !p.draft)
+      .map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
     { url: `${site.url}/articles`, lastModified: latestArticle },
     // Chaque projet avec ses visuels : ils peuvent apparaître dans Google Images.
     ...projects.map((p) => ({

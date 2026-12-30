@@ -1,4 +1,6 @@
 "use client";
+// Le texte complet d'un article : titre, illustration, introduction, sections, conclusion,
+// lien vers une page de service et sources. Les textes sont dans lib/articles.ts.
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
@@ -9,7 +11,7 @@ export function ArticleContent({ slug }: { slug: string }) {
   const en = language === "en";
   const article = articles.find((a) => a.slug === slug);
   if (!article) return null;
-  const t = article[language];
+  const t = article[language]; // le contenu dans la langue choisie
   const vibe = slug.includes("vibengo");
   return (
     <article className="article-page wrap">
@@ -79,10 +81,7 @@ export function ArticleContent({ slug }: { slug: string }) {
       )}
       <div className="article-prose">
         <p className="article-introduction">{t.intro}</p>
-        <nav
-          className="article-toc"
-          aria-label={en ? "Article contents" : "Sommaire de l’article"}
-        >
+        <nav className="article-toc" aria-label={en ? "Article contents" : "Sommaire de l’article"}>
           <strong>{en ? "In this article" : "Dans cet article"}</strong>
           {t.sections.map((s, i) => (
             <a key={i} href={`#section-${i + 1}`}>
@@ -109,11 +108,7 @@ export function ArticleContent({ slug }: { slug: string }) {
                 {s.sources.map((source, j) => (
                   <span key={source.url}>
                     {j > 0 ? " · " : ""}
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">
                       {source.label}
                     </a>
                   </span>
@@ -130,11 +125,7 @@ export function ArticleContent({ slug }: { slug: string }) {
           </p>
         )}
         <aside className="article-sources">
-          <h2>
-            {en
-              ? "Sources and further reading"
-              : "Sources et pour aller plus loin"}
-          </h2>
+          <h2>{en ? "Sources and further reading" : "Sources et pour aller plus loin"}</h2>
           <ul>
             {t.sources.map((s) => (
               <li key={s.url}>
@@ -146,11 +137,7 @@ export function ArticleContent({ slug }: { slug: string }) {
           </ul>
         </aside>
         <div className="article-next">
-          <p>
-            {en
-              ? "A project to build or improve?"
-              : "Un projet à créer ou à améliorer ?"}
-          </p>
+          <p>{en ? "A project to build or improve?" : "Un projet à créer ou à améliorer ?"}</p>
           <Link className="button" href="/contact">
             {en ? "Let’s discuss it" : "Parlons-en"} ↗
           </Link>

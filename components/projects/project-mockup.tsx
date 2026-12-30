@@ -1,9 +1,11 @@
+// Choisit la bonne maquette pour un projet (photo, tableau de bord, pages superposées, portfolio…)
+// selon son adresse (slug), puis l'affiche.
 import Image from "next/image";
-import {PortfolioMockup} from "./portfolio-mockup";
-import {DashboardMockup, type Capture} from "./dashboard-mockup";
-import {LayeredPageMockup} from "./layered-page-mockup";
-import {PhotographicMockup} from "./photographic-mockup";
-import {laptopPlates} from "@/lib/laptop-plates";
+import { PortfolioMockup } from "./portfolio-mockup";
+import { DashboardMockup, type Capture } from "./dashboard-mockup";
+import { LayeredPageMockup } from "./layered-page-mockup";
+import { PhotographicMockup } from "./photographic-mockup";
+import { laptopPlates } from "@/lib/laptop-plates";
 type MockupProject = {
   slug: string;
   name: string;
@@ -17,7 +19,8 @@ type MockupProject = {
 /** Each presentation keeps its supplied asset without an extra crop or frame. */
 export function ProjectMockup({ project }: { project: MockupProject }) {
   if (project.slug === "dicode-portfolio") return <PortfolioMockup />;
-  if (laptopPlates[project.slug]) return <PhotographicMockup project={project} plate={laptopPlates[project.slug]} />;
+  if (laptopPlates[project.slug])
+    return <PhotographicMockup project={project} plate={laptopPlates[project.slug]} />;
   if (project.slug === "rynva") return <DashboardMockup project={project} />;
   if (project.slug === "lexpo") return <LayeredPageMockup project={project} />;
   if (project.kind === "concept")
@@ -35,7 +38,9 @@ export function ProjectMockup({ project }: { project: MockupProject }) {
     );
   if (["post", "gozem", "baobab", "baobab-app", "fiacre-studio"].includes(project.slug))
     return (
-      <div className={`project-art presentation-mosaic${project.slug === "post" || project.slug === "baobab-app" ? " post-presentation" : ""}${project.slug === "baobab" ? " baobab-presentation" : ""}`}>
+      <div
+        className={`project-art presentation-mosaic${project.slug === "post" || project.slug === "baobab-app" ? " post-presentation" : ""}${project.slug === "baobab" ? " baobab-presentation" : ""}`}
+      >
         <Image
           src={project.image}
           alt={project.imageAlt}

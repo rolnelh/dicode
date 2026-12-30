@@ -1,3 +1,4 @@
+// La galerie d'images d'un projet, sur sa page. Les images sont dans le champ « gallery » de lib/content.ts.
 import Image from "next/image";
 import type { Language } from "@/components/language-provider";
 import type { Project } from "@/lib/content";
@@ -17,8 +18,12 @@ export function ProjectGallery({ project, language }: { project: Project; langua
     >
       <h2 id={headingId}>
         {isExpo
-          ? french ? "De la découverte à l’espace artisan." : "From discovery to the artisan workspace."
-          : french ? "Le projet, dans les détails." : "A closer look at the project."}
+          ? french
+            ? "De la découverte à l’espace artisan."
+            : "From discovery to the artisan workspace."
+          : french
+            ? "Le projet, dans les détails."
+            : "A closer look at the project."}
       </h2>
       {isExpo && (
         <p className="project-gallery-intro">
@@ -31,10 +36,16 @@ export function ProjectGallery({ project, language }: { project: Project; langua
         const title = french ? view.title : view.titleEn;
         const fullImage = view.fullImage || view.image;
         const openLabel = isMockup
-          ? french ? "Ouvrir la maquette en grand" : "Open the full-size mockup"
+          ? french
+            ? "Ouvrir la maquette en grand"
+            : "Open the full-size mockup"
           : view.fullImage
-          ? french ? "Ouvrir la page complète en grand" : "Open the full-page screenshot"
-          : french ? "Ouvrir la capture en grand" : "Open the full-size screenshot";
+            ? french
+              ? "Ouvrir la page complète en grand"
+              : "Open the full-page screenshot"
+            : french
+              ? "Ouvrir la capture en grand"
+              : "Open the full-size screenshot";
         return (
           <figure key={view.image}>
             {title && (
@@ -62,7 +73,9 @@ export function ProjectGallery({ project, language }: { project: Project; langua
               <span>{french ? view.caption : view.captionEn}</span>
               {isExpo && (
                 <span className="project-gallery-actions">
-                  <a href={fullImage} target="_blank" rel="noopener noreferrer">{openLabel}</a>
+                  <a href={fullImage} target="_blank" rel="noopener noreferrer">
+                    {openLabel}
+                  </a>
                   {view.sourceUrl && (
                     <a href={view.sourceUrl} target="_blank" rel="noopener noreferrer">
                       {french ? "Voir la page" : "Visit the page"}

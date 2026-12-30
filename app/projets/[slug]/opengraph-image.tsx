@@ -1,3 +1,5 @@
+// L'image de partage de chaque projet (LinkedIn, WhatsApp, Facebook…), générée au build.
+// Le dessin de la carte est dans lib/og-card.tsx.
 import { projects } from "@/lib/content";
 import { ogCard, ogSize } from "@/lib/og-card";
 

@@ -29,72 +29,72 @@ const cards = [
 // 1. Une console pleine d'erreurs
 function ConsoleMock() {
   return (
-      <div className="rp-mock rp-mock-console">
-        <div className="rp-mock-head">
-          <span>Console</span>
-          <b className="is-red">3</b>
-        </div>
-        <p className="is-error">
-          <CircleAlert size={13} /> TypeError: Cannot read properties of undefined
-        </p>
-        <p className="is-warn">
-          <TriangleAlert size={13} /> Warning: Each child in a list should have a unique “key”
-        </p>
-        <p className="is-error">
-          <CircleAlert size={13} /> Error: Hydration failed
-        </p>
-        <p className="is-muted">at Dashboard (page.tsx:42)</p>
+    <div className="rp-mock rp-mock-console">
+      <div className="rp-mock-head">
+        <span>Console</span>
+        <b className="is-red">3</b>
       </div>
+      <p className="is-error">
+        <CircleAlert size={13} /> TypeError: Cannot read properties of undefined
+      </p>
+      <p className="is-warn">
+        <TriangleAlert size={13} /> Warning: Each child in a list should have a unique “key”
+      </p>
+      <p className="is-error">
+        <CircleAlert size={13} /> Error: Hydration failed
+      </p>
+      <p className="is-muted">at Dashboard (page.tsx:42)</p>
+    </div>
   );
 }
 
 // 2. Un téléphone au design générique, avec un bouton qui sort de l'écran
 function PhoneMock() {
   return (
-      <div className="rp-mock rp-mock-phone">
-        <span className="rp-mock-notch" />
-        <span className="rp-mock-tag">Template IA</span>
-        <strong>Welcome to your amazing app</strong>
-        <span className="rp-mock-line" />
-        <span className="rp-mock-line is-short" />
-        <span className="rp-mock-overflow">Get started now →</span>
-      </div>
+    <div className="rp-mock rp-mock-phone">
+      <span className="rp-mock-notch" />
+      <span className="rp-mock-tag">Template IA</span>
+      <strong>Welcome to your amazing app</strong>
+      <span className="rp-mock-line" />
+      <span className="rp-mock-line is-short" />
+      <span className="rp-mock-overflow">Get started now →</span>
+    </div>
   );
 }
 
 // 3. Des services (paiement, base de données, connexion) qui ne sont pas branchés
 function IntegrationsMock() {
   return (
-      <div className="rp-mock rp-mock-list">
-        <div className="rp-mock-row">
-          <span className="rp-mock-logo is-stripe">S</span>
-          <span>
-            <b>Stripe</b>
-            <small>Paiements</small>
-          </span>
-          <em className="is-off">Non connecté</em>
-        </div>
-        <div className="rp-mock-row is-raised">
-          <span className="rp-mock-logo is-supa">
-            <Plug size={13} />
-          </span>
-          <span>
-            <b>Supabase</b>
-            <small>Base de données</small>
-          </span>
-          <em className="is-error">Erreur 401</em>
-        </div>
-        <div className="rp-mock-row">
-          <span className="rp-mock-logo">
-            <Lock size={13} />
-          </span>
-          <span>
-            <b>Authentification</b>
-            <small>Connexion des clients</small>
-          </span>
-          <em>À configurer</em>
-        </div>
+    <div className="rp-mock rp-mock-list">
+      <div className="rp-mock-row">
+        <span className="rp-mock-logo is-stripe">S</span>
+        <span>
+          <b>Stripe</b>
+          <small>Paiements</small>
+        </span>
+        <em className="is-off">Non connecté</em>
       </div>
+      <div className="rp-mock-row is-raised">
+        <span className="rp-mock-logo is-supa">
+          <Plug size={13} />
+        </span>
+        <span>
+          <b>Supabase</b>
+          <small>Base de données</small>
+        </span>
+        <em className="is-error">Erreur 401</em>
+      </div>
+      <div className="rp-mock-row">
+        <span className="rp-mock-logo">
+          <Lock size={13} />
+        </span>
+        <span>
+          <b>Authentification</b>
+          <small>Connexion des clients</small>
+        </span>
+        <em>À configurer</em>
+      </div>
+    </div>
   );
 }
 
@@ -135,8 +135,8 @@ export function RepriseSymptoms() {
       <div className="rp-sym-head">
         <h2 id="rp-symptomes">Vous reconnaissez cette situation&nbsp;?</h2>
         <p>
-          Les outils IA permettent d’aller très vite au début, mais finissent souvent par tourner en rond dès que le
-          projet devient sérieux.
+          Les outils IA permettent d’aller très vite au début, mais finissent souvent par tourner en rond dès
+          que le projet devient sérieux.
         </p>
       </div>
       <ul className="rp-sym-grid">

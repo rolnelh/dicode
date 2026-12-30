@@ -26,9 +26,9 @@ const cards = [
   },
 ] as const;
 
-function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
-  if (kind === "console")
-    return (
+// 1. Une console pleine d'erreurs
+function ConsoleMock() {
+  return (
       <div className="rp-mock rp-mock-console">
         <div className="rp-mock-head">
           <span>Console</span>
@@ -45,9 +45,12 @@ function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
         </p>
         <p className="is-muted">at Dashboard (page.tsx:42)</p>
       </div>
-    );
-  if (kind === "mobile")
-    return (
+  );
+}
+
+// 2. Un téléphone au design générique, avec un bouton qui sort de l'écran
+function PhoneMock() {
+  return (
       <div className="rp-mock rp-mock-phone">
         <span className="rp-mock-notch" />
         <span className="rp-mock-tag">Template IA</span>
@@ -56,9 +59,12 @@ function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
         <span className="rp-mock-line is-short" />
         <span className="rp-mock-overflow">Get started now →</span>
       </div>
-    );
-  if (kind === "integrations")
-    return (
+  );
+}
+
+// 3. Des services (paiement, base de données, connexion) qui ne sont pas branchés
+function IntegrationsMock() {
+  return (
       <div className="rp-mock rp-mock-list">
         <div className="rp-mock-row">
           <span className="rp-mock-logo is-stripe">S</span>
@@ -89,7 +95,11 @@ function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
           <em>À configurer</em>
         </div>
       </div>
-    );
+  );
+}
+
+// 4. La liste de vérifications avant la mise en ligne, avec le point qui bloque en noir
+function LaunchMock() {
   return (
     <div className="rp-mock rp-mock-checks">
       <p>
@@ -111,6 +121,14 @@ function Visual({ kind }: { kind: (typeof cards)[number]["visual"] }) {
   );
 }
 
+// Associe le nom de la maquette (champ « visual » des cartes) à sa fonction
+const MOCKS = {
+  console: ConsoleMock,
+  mobile: PhoneMock,
+  integrations: IntegrationsMock,
+  launch: LaunchMock,
+};
+
 export function RepriseSymptoms() {
   return (
     <section className="rp-sym wrap" aria-labelledby="rp-symptomes">
@@ -122,15 +140,19 @@ export function RepriseSymptoms() {
         </p>
       </div>
       <ul className="rp-sym-grid">
-        {cards.map((c) => (
-          <li key={c.title}>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <div className="rp-sym-visual" aria-hidden="true">
-              <Visual kind={c.visual} />
-            </div>
-          </li>
-        ))}
+        {cards.map((card) => {
+          const Mock = MOCKS[card.visual];
+          return (
+            <li key={card.title}>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              {/* La maquette est décorative : les lecteurs d'écran l'ignorent */}
+              <div className="rp-sym-visual" aria-hidden="true">
+                <Mock />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

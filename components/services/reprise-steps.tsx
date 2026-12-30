@@ -51,10 +51,11 @@ const steps: { icon: LucideIcon; title: string; text: string; deliverable: strin
   },
 ];
 
-// La maquette de chaque étape (décorative).
-function StepVisual({ index }: { index: number }) {
-  if (index === 0)
-    return (
+// ===== Les maquettes, une par étape (décoratives) =====
+
+// Étape 1 : le résultat de l'audit
+function AuditMock() {
+  return (
       <div className="rp-v-card">
         <span className="rp-v-tag">Audit</span>
         <strong>votre-projet</strong>
@@ -73,9 +74,12 @@ function StepVisual({ index }: { index: number }) {
           <li><Check size={12} /> Devis fixe</li>
         </ul>
       </div>
-    );
-  if (index === 1)
-    return (
+  );
+}
+
+// Étape 2 : une carte soignée, à côté d'une colonne en cours de design
+function DesignMock() {
+  return (
       <div className="rp-v-design">
         <div className="rp-v-card">
           <span className="rp-v-tag">Accueil</span>
@@ -93,9 +97,12 @@ function StepVisual({ index }: { index: number }) {
           <span />
         </div>
       </div>
-    );
-  if (index === 2)
-    return (
+  );
+}
+
+// Étape 3 : une console sans erreur
+function ConsoleMock() {
+  return (
       <div className="rp-v-card rp-v-console">
         <div className="rp-v-head">
           <span>Console</span>
@@ -105,40 +112,52 @@ function StepVisual({ index }: { index: number }) {
         <p><CircleCheck size={13} /> Types : aucune erreur</p>
         <p><CircleCheck size={13} /> Tous les parcours testés</p>
       </div>
-    );
-  if (index === 3)
-    return (
-      <div className="rp-v-stack">
-        {[
-          ["Stripe", "Paiements", "is-stripe", "S"],
-          ["Supabase", "Base de données", "is-supa", ""],
-          ["Authentification", "Connexion des clients", "", ""],
-        ].map(([name, sub, cls, letter]) => (
-          <div className="rp-v-row" key={name}>
-            <span className={`rp-v-logo ${cls}`}>{letter || <Lock size={12} />}</span>
-            <span>
-              <b>{name}</b>
-              <small>{sub}</small>
-            </span>
-            <em>Connecté</em>
-          </div>
-        ))}
-      </div>
-    );
+  );
+}
+
+// Étape 4 : les services branchés.
+// logo = la lettre affichée dans le carré ; sans lettre, on affiche un cadenas.
+const SERVICES = [
+  { name: "Stripe", sub: "Paiements", color: "is-stripe", logo: "S" },
+  { name: "Supabase", sub: "Base de données", color: "is-supa", logo: "" },
+  { name: "Authentification", sub: "Connexion des clients", color: "", logo: "" },
+];
+
+function ApiMock() {
+  return (
+    <div className="rp-v-stack">
+      {SERVICES.map((service) => (
+        <div className="rp-v-row" key={service.name}>
+          <span className={`rp-v-logo ${service.color}`}>{service.logo || <Lock size={12} />}</span>
+          <span>
+            <b>{service.name}</b>
+            <small>{service.sub}</small>
+          </span>
+          <em>Connecté</em>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Étape 5 : le site en ligne, avec ses scores
+const SCORES = [
+  { value: "98", label: "Performance" },
+  { value: "100", label: "SEO" },
+  { value: "100", label: "Accessibilité" },
+];
+
+function LiveMock() {
   return (
     <div className="rp-v-card rp-v-live">
       <div className="rp-v-url">
         <Lock size={11} /> votre-site.com
       </div>
       <div className="rp-v-scores">
-        {[
-          ["98", "Performance"],
-          ["100", "SEO"],
-          ["100", "Accessibilité"],
-        ].map(([v, l]) => (
-          <span key={l}>
-            <b>{v}</b>
-            <small>{l}</small>
+        {SCORES.map((score) => (
+          <span key={score.label}>
+            <b>{score.value}</b>
+            <small>{score.label}</small>
           </span>
         ))}
       </div>
@@ -149,8 +168,13 @@ function StepVisual({ index }: { index: number }) {
   );
 }
 
+// La maquette de chaque étape, dans l'ordre des étapes
+const MOCKS = [AuditMock, DesignMock, ConsoleMock, ApiMock, LiveMock];
+
 export function RepriseSteps() {
+  // Le numéro de l'étape ouverte (0 = la première)
   const [active, setActive] = useState(0);
+  const ActiveMock = MOCKS[active];
   return (
     <section className="rp-steps wrap" id="rp-etapes" aria-labelledby="rp-etapes-title">
       <div className="rp-steps-head">
@@ -162,7 +186,7 @@ export function RepriseSteps() {
         <ol className="rp-steps-list">
           {steps.map((step, i) => {
             const Icon = step.icon;
-            const open = i === active;
+            const open = i === active; // cette étape est-elle ouverte ?
             return (
               <li key={step.title} className={open ? "is-open" : undefined}>
                 <button type="button" aria-expanded={open} aria-controls={`rp-step-${i}`} onClick={() => setActive(i)}>
@@ -172,6 +196,7 @@ export function RepriseSteps() {
                     {step.title}
                   </h3>
                 </button>
+                {/* Le texte reste dans la page même replié : Google le lit. Le CSS l'ouvre en douceur. */}
                 <div className="rp-steps-body" id={`rp-step-${i}`}>
                   <div>
                     <p>{step.text}</p>
@@ -185,13 +210,15 @@ export function RepriseSteps() {
           })}
         </ol>
 
+        {/* Le panneau de droite : le numéro et la maquette de l'étape ouverte */}
         <div className="rp-steps-panel" aria-hidden="true">
           <span className="rp-steps-count">
             {String(active + 1).padStart(2, "0")}
             <small>/05</small>
           </span>
+          {/* key={active} : la maquette est recréée à chaque changement, ce qui relance son animation */}
           <div className="rp-steps-visual" key={active}>
-            <StepVisual index={active} />
+            <ActiveMock />
           </div>
         </div>
       </div>

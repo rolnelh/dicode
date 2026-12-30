@@ -25,14 +25,18 @@ const ICONS = [
 const PAGES: (string | null)[] = ["/services/creation-site-web", null, "/services/reprise-site-ia", null];
 
 // Met en italique le mot « accent » à l'intérieur du titre.
+// Exemple : title = "Création de sites", accent = "sites" → Création de <em>sites</em>
 function Title({ title, accent }: { title: string; accent: string }) {
-  const at = title.indexOf(accent);
-  if (at < 0) return <>{title}</>;
+  const position = title.indexOf(accent);
+  if (position === -1) return <>{title}</>; // le mot n'est pas dans le titre
+
+  const before = title.slice(0, position);
+  const after = title.slice(position + accent.length);
   return (
     <>
-      {title.slice(0, at)}
+      {before}
       <em>{accent}</em>
-      {title.slice(at + accent.length)}
+      {after}
     </>
   );
 }
@@ -43,29 +47,41 @@ export function Services() {
   const services = getLocalizedServices(language);
   const root = useRef<HTMLElement>(null);
 
+  // Fait apparaître les cartes une à une quand elles arrivent à l'écran.
+  // Principe : la classe « is-in » rend un élément visible (voir services.css).
   useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    // Quand la langue change, on surveille aussi les éléments pas encore apparus.
-    const targets = el.querySelectorAll(".sv-reveal:not(.is-in)");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      targets.forEach((t) => t.classList.add("is-in"));
+    const section = root.current;
+    if (!section) return;
+
+    // Les éléments pas encore apparus (on relance ce code quand la langue change)
+    const hidden = section.querySelectorAll(".sv-reveal:not(.is-in)");
+
+    // Si le visiteur préfère moins d'animations, on affiche tout de suite.
+    const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (lessMotion) {
+      hidden.forEach((element) => element.classList.add("is-in"));
       return;
     }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
+
+    // L'observateur nous prévient quand un élément entre dans l'écran.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
           // Visible, ou déjà dépassé (page rechargée plus bas) : on l'affiche.
-          if (e.isIntersecting || e.boundingClientRect.top < 0) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
+          const alreadyPassed = entry.boundingClientRect.top < 0;
+          if (entry.isIntersecting || alreadyPassed) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
           }
-        }),
+        }
+      },
+      // Déclenche un peu avant que l'élément atteigne le bas de l'écran
       { rootMargin: "0px 0px -10% 0px" },
     );
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
+    hidden.forEach((element) => observer.observe(element));
+
+    // Quand la section disparaît, on arrête l'observateur.
+    return () => observer.disconnect();
   }, [language]);
 
   return (
@@ -80,42 +96,45 @@ export function Services() {
 
         <ul className="sv-grid">
           {services.map((service, i) => {
+            const page = PAGES[i];
+            const number = String(i + 1).padStart(2, "0"); // 1 → « 01 »
+            const className = page ? "sv-card sv-reveal has-page" : "sv-card sv-reveal";
+            // Petit décalage d'apparition : la 2e carte de chaque ligne arrive 90 ms après la 1re
+            const delay = { "--d": `${(i % 2) * 90}ms` } as React.CSSProperties;
+
             return (
-            <li
-              key={i}
-              className={`sv-card sv-reveal${PAGES[i] ? " has-page" : ""}`}
-              style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
-            >
-              <span className="sv-badge">
-                <b>{String(i + 1).padStart(2, "0")}</b>
-                {service.label}
-              </span>
-              <div className="sv-media" aria-hidden="true">
-                <Image src={ICONS[i]} alt="" width={256} height={256} />
-              </div>
-              <div className="sv-body">
-                <h3>
-                  {PAGES[i] ? (
-                    <Link href={PAGES[i]} className="sv-title-link">
+              <li key={i} className={className} style={delay}>
+                <span className="sv-badge">
+                  <b>{number}</b>
+                  {service.label}
+                </span>
+                <div className="sv-media" aria-hidden="true">
+                  <Image src={ICONS[i]} alt="" width={256} height={256} />
+                </div>
+                <div className="sv-body">
+                  <h3>
+                    {page ? (
+                      <Link href={page} className="sv-title-link">
+                        <Title title={service.title} accent={service.accent} />
+                      </Link>
+                    ) : (
                       <Title title={service.title} accent={service.accent} />
-                    </Link>
-                  ) : (
-                    <Title title={service.title} accent={service.accent} />
+                    )}
+                  </h3>
+                  <p>{service.text}</p>
+                  {/* Les étiquettes sont écrites « A · B · C » dans les textes */}
+                  <ul className="sv-tags" aria-label={language === "en" ? "Includes" : "Comprend"}>
+                    {service.tags.split(" · ").map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  {page && (
+                    <span className="sv-more" aria-hidden="true">
+                      {language === "en" ? "Learn more" : "En savoir plus"} <ArrowUpRight size={15} />
+                    </span>
                   )}
-                </h3>
-                <p>{service.text}</p>
-                <ul className="sv-tags" aria-label={language === "en" ? "Includes" : "Comprend"}>
-                  {service.tags.split(" · ").map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                {PAGES[i] && (
-                  <span className="sv-more" aria-hidden="true">
-                    {language === "en" ? "Learn more" : "En savoir plus"} <ArrowUpRight size={15} />
-                  </span>
-                )}
-              </div>
-            </li>
+                </div>
+              </li>
             );
           })}
         </ul>

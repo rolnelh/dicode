@@ -1,34 +1,104 @@
 "use client";
-
-import { useMemo, useState, type FormEvent } from "react";
+// Le formulaire de la page Contact.
+//
+// Deux façons d'envoyer le message, selon « deliveryEnabled » :
+// - true  : le message part vers notre serveur (/api/contact, fichier app/api/contact/route.ts) ;
+// - false : on ouvre la messagerie du visiteur avec un e-mail déjà rédigé (lien « mailto: »).
+//
+// Avant l'envoi, on vérifie les champs. En cas d'erreur, un message s'affiche sous le champ.
+// Tous les textes (FR et EN) sont dans lib/localized-content.ts (copy.fr.form et copy.en.form).
+// Styles : app/globals.css (classes .contact-form, .field…)
+import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 import { useLanguage, type Language } from "@/components/language-provider";
-import {
-  copy,
-  getBudgetOptions,
-  getNeedOptions,
-} from "@/lib/localized-content";
+import { copy, getBudgetOptions, getNeedOptions } from "@/lib/localized-content";
 
+// Les champs qu'on vérifie
 type Field = "name" | "email" | "need" | "message";
+// Le nom d'un message d'erreur (ex. « requiredName »), défini dans les textes
 type ErrorKey = keyof typeof copy.fr.form.errors;
+// Pour chaque champ en erreur, le nom de son message d'erreur
 type FormErrors = Partial<Record<Field, ErrorKey>>;
-type ContactData = Record<
-  "name" | "email" | "need" | "budget" | "message" | "company_url",
-  string
->;
+// Ce que le visiteur a rempli. « company_url » est un piège à robots, caché aux humains.
+type ContactData = {
+  name: string;
+  email: string;
+  need: string;
+  budget: string;
+  message: string;
+  company_url: string;
+};
+// Le message affiché sous le bouton :
+// "" rien, "draft" e-mail préparé, "sent" envoyé, "validation" champs à corriger, "error" échec
 type Status = "" | "draft" | "sent" | "validation" | "error";
 
+// Lit les valeurs du formulaire.
+function readForm(form: HTMLFormElement): ContactData {
+  const formData = new FormData(form);
+  const get = (name: string) => String(formData.get(name) || "");
+  return {
+    name: get("name").trim(),
+    email: get("email").trim(),
+    need: get("need"),
+    budget: get("budget"),
+    message: get("message").trim(),
+    company_url: get("company_url"),
+  };
+}
+
+// Vérifie les champs et renvoie les erreurs trouvées (un objet vide si tout va bien).
+function validate(data: ContactData, form: HTMLFormElement, language: Language): FormErrors {
+  const errors: FormErrors = {};
+
+  if (!data.name) errors.name = "requiredName";
+  else if (data.name.length > 100) errors.name = "invalidName";
+
+  // Le navigateur sait reconnaître une adresse e-mail mal écrite (typeMismatch)
+  const emailInput = form.elements.namedItem("email") as HTMLInputElement;
+  if (!data.email) errors.email = "requiredEmail";
+  else if (data.email.length > 200 || emailInput.validity.typeMismatch) errors.email = "invalidEmail";
+
+  const needIsValid = getNeedOptions(language).some((option) => option.value === data.need);
+  if (!needIsValid) errors.need = "requiredNeed";
+
+  if (!data.message) errors.message = "requiredMessage";
+  else if (data.message.length < 20) errors.message = "shortMessage";
+  else if (data.message.length > 4000) errors.message = "longMessage";
+
+  return errors;
+}
+
+// Choisit le message d'erreur selon la réponse du serveur.
+function errorFromStatus(httpStatus: number): ErrorKey {
+  if (httpStatus === 400 || httpStatus === 422) return "invalid"; // données refusées
+  if (httpStatus === 403) return "forbidden"; // envoi bloqué
+  if (httpStatus === 429) return "rateLimited"; // trop de messages d'un coup
+  if (httpStatus === 503) return "unavailable"; // service d'envoi indisponible
+  return "failed";
+}
+
+// Prépare le lien « mailto: » qui ouvre un e-mail déjà rédigé.
 function createMailtoUrl(data: ContactData, language: Language) {
   const text = copy[language].form.mail;
-  const need =
-    getNeedOptions(language).find((option) => option.value === data.need)
-      ?.label || data.need;
-  const budget =
-    getBudgetOptions(language).find((option) => option.value === data.budget)
-      ?.label || data.budget;
-  const separator = language === "fr" ? " : " : ": ";
-  const body = `${text.greeting}\n\n${data.message}\n\n${text.need}${separator}${need}\n${text.budget}${separator}${budget}\n${text.name}${separator}${data.name}\n${text.email}${separator}${data.email}`;
-  return `mailto:${site.email}?subject=${encodeURIComponent(`${text.subject} · ${need}`)}&body=${encodeURIComponent(body)}`;
+  // On affiche le libellé lisible (« Site vitrine ») plutôt que la valeur technique
+  const need = getNeedOptions(language).find((option) => option.value === data.need)?.label || data.need;
+  const budget = getBudgetOptions(language).find((option) => option.value === data.budget)?.label || data.budget;
+  // En français, on met une espace avant les deux-points
+  const colon = language === "fr" ? " : " : ": ";
+
+  const lines = [
+    text.greeting,
+    "",
+    data.message,
+    "",
+    `${text.need}${colon}${need}`,
+    `${text.budget}${colon}${budget}`,
+    `${text.name}${colon}${data.name}`,
+    `${text.email}${colon}${data.email}`,
+  ];
+  const subject = encodeURIComponent(`${text.subject} · ${need}`);
+  const body = encodeURIComponent(lines.join("\n"));
+  return `mailto:${site.email}?subject=${subject}&body=${body}`;
 }
 
 export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
@@ -36,31 +106,31 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
   const text = copy[language].form;
   const needOptions = getNeedOptions(language);
   const budgetOptions = getBudgetOptions(language);
-  const [status, setStatus] = useState<Status>("");
-  const [error, setError] = useState<ErrorKey>("failed");
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [busy, setBusy] = useState(false);
-  const [draft, setDraft] = useState<ContactData | null>(null);
-  const mail = useMemo(
-    () => (draft ? createMailtoUrl(draft, language) : ""),
-    [draft, language],
-  );
 
+  const [status, setStatus] = useState<Status>("");
+  const [error, setError] = useState<ErrorKey>("failed"); // l'erreur d'envoi à afficher
+  const [errors, setErrors] = useState<FormErrors>({}); // les erreurs champ par champ
+  const [busy, setBusy] = useState(false); // true pendant l'envoi
+  const [draft, setDraft] = useState<ContactData | null>(null); // l'e-mail préparé (mode mailto)
+
+  // Le lien de l'e-mail préparé, recalculé si la langue change
+  const mail = draft ? createMailtoUrl(draft, language) : "";
+
+  // Le message d'erreur sous un champ, s'il y en a un
   function fieldError(field: Field) {
     const key = errors[field];
-    return key ? (
+    if (!key) return null;
+    return (
       <p className="field-error" id={`${field}-error`}>
         {text.errors[key]}
       </p>
-    ) : null;
+    );
   }
 
+  // Dès que le visiteur modifie un champ, on efface son erreur et le message sous le bouton.
   function clearFeedback(event: FormEvent<HTMLFormElement>) {
-    const field = (
-      event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    ).name as Field;
-    if (field in errors)
-      setErrors((current) => ({ ...current, [field]: undefined }));
+    const field = (event.target as HTMLInputElement).name as Field;
+    if (field in errors) setErrors({ ...errors, [field]: undefined });
     if (!busy) {
       setStatus("");
       setDraft(null);
@@ -68,45 +138,34 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+    event.preventDefault(); // le navigateur ne recharge pas la page
     if (busy) return;
+
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const data: ContactData = {
-      name: String(formData.get("name") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
-      need: String(formData.get("need") || ""),
-      budget: String(formData.get("budget") || ""),
-      message: String(formData.get("message") || "").trim(),
-      company_url: String(formData.get("company_url") || ""),
-    };
-    const nextErrors: FormErrors = {};
-    if (!data.name) nextErrors.name = "requiredName";
-    else if (data.name.length > 100) nextErrors.name = "invalidName";
-    const emailInput = form.elements.namedItem("email") as HTMLInputElement;
-    if (!data.email) nextErrors.email = "requiredEmail";
-    else if (data.email.length > 200 || emailInput.validity.typeMismatch)
-      nextErrors.email = "invalidEmail";
-    if (!needOptions.some((option) => option.value === data.need))
-      nextErrors.need = "requiredNeed";
-    if (!data.message) nextErrors.message = "requiredMessage";
-    else if (data.message.length < 20) nextErrors.message = "shortMessage";
-    else if (data.message.length > 4000) nextErrors.message = "longMessage";
-    setErrors(nextErrors);
+    const data = readForm(form);
+
+    // 1. On vérifie les champs
+    const newErrors = validate(data, form, language);
+    setErrors(newErrors);
     setDraft(null);
-    if (Object.keys(nextErrors).length) {
+    const fieldsInError = Object.keys(newErrors);
+    if (fieldsInError.length > 0) {
       setStatus("validation");
-      const firstField = Object.keys(nextErrors)[0];
-      (form.elements.namedItem(firstField) as HTMLElement | null)?.focus();
+      // On place le curseur dans le premier champ à corriger
+      (form.elements.namedItem(fieldsInError[0]) as HTMLElement | null)?.focus();
       return;
     }
     setStatus("");
+
+    // 2a. Sans serveur d'envoi : on ouvre la messagerie du visiteur
     if (!deliveryEnabled) {
       setDraft(data);
       setStatus("draft");
       window.location.href = createMailtoUrl(data, language);
       return;
     }
+
+    // 2b. Avec serveur d'envoi : on envoie le message à /api/contact
     setBusy(true);
     try {
       const response = await fetch("/api/contact", {
@@ -114,36 +173,31 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+
       if (!response.ok) {
-        // Translate failures here rather than exposing a French backend message
-        // in the English interface. The endpoint and its payload stay unchanged.
-        const errorKey: ErrorKey =
-          response.status === 400 || response.status === 422
-            ? "invalid"
-            : response.status === 403
-              ? "forbidden"
-              : response.status === 429
-                ? "rateLimited"
-                : response.status === 503
-                  ? "unavailable"
-                  : "failed";
-        setError(errorKey);
+        setError(errorFromStatus(response.status));
         setStatus("error");
         return;
       }
-      // A successful transport response must still be valid JSON, as in the
-      // original endpoint contract. Do not report an HTML fallback as sent.
+
+      // Le serveur doit confirmer avec { ok: true }. Sinon, on ne dit pas « envoyé ».
+      let confirmed = false;
       try {
         const result = await response.json();
-        if (result?.ok !== true) throw new Error("Unconfirmed delivery");
+        confirmed = result?.ok === true;
       } catch {
+        confirmed = false; // la réponse n'était pas du JSON
+      }
+      if (!confirmed) {
         setError("failed");
         setStatus("error");
         return;
       }
+
       setStatus("sent");
-      form.reset();
+      form.reset(); // on vide le formulaire
     } catch {
+      // Pas de réponse du tout : problème de connexion
       setError("network");
       setStatus("error");
     } finally {
@@ -151,13 +205,13 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
     }
   }
 
+  // Le texte du bouton
+  let buttonText: string = text.prepare;
+  if (deliveryEnabled) buttonText = text.send;
+  if (busy) buttonText = text.busy;
+
   return (
-    <form
-      className="contact-form"
-      onSubmit={submit}
-      onChange={clearFeedback}
-      noValidate
-    >
+    <form className="contact-form" onSubmit={submit} onChange={clearFeedback} noValidate>
       <div className="field">
         <label htmlFor="name">{text.name}</label>
         <input
@@ -172,6 +226,7 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         />
         {fieldError("name")}
       </div>
+
       <div className="field">
         <label htmlFor="email">{text.email}</label>
         <input
@@ -187,6 +242,7 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         />
         {fieldError("email")}
       </div>
+
       <div className="field">
         <label htmlFor="need">{text.need}</label>
         <select
@@ -208,6 +264,7 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         </select>
         {fieldError("need")}
       </div>
+
       <div className="field">
         <label htmlFor="budget">{text.budget}</label>
         <select id="budget" name="budget" defaultValue={budgetOptions[0].value}>
@@ -218,6 +275,7 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
           ))}
         </select>
       </div>
+
       <div className="field full-field">
         <label htmlFor="message">{text.message}</label>
         <textarea
@@ -232,23 +290,24 @@ export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
         />
         {fieldError("message")}
       </div>
+
+      {/* Piège à robots : caché aux visiteurs. Si ce champ est rempli, le serveur ignore le message. */}
       <div className="honeypot" aria-hidden="true">
         <label htmlFor="company_url">{text.honeypot}</label>
-        <input
-          id="company_url"
-          name="company_url"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input id="company_url" name="company_url" tabIndex={-1} autoComplete="off" />
       </div>
+
       <p className="full-field form-note">
         {text.privacy}
         {!deliveryEnabled && ` ${text.mailtoNote}`}
       </p>
+
       <button className="button" type="submit" disabled={busy}>
-        {busy ? text.busy : deliveryEnabled ? text.send : text.prepare}
+        {buttonText}
       </button>
       <span className="hand">{text.hand}</span>
+
+      {/* Le message sous le bouton (lu à voix haute par les lecteurs d'écran grâce à role="status") */}
       {status && (
         <div className="full-field form-status" role="status">
           {status === "error" ? text.errors[error] : text[status]}

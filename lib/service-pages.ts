@@ -20,8 +20,7 @@ export type ServicePage = {
   /** Le texte d'introduction ; **mot** = en gras */
   intro: string;
   /** Les chiffres sous le hero */
-  /** flags : drapeaux affichés à la place du texte (codes de components/ui/flags.tsx) */
-  stats: { value: string; label: string; flags?: ("bj" | "ch" | "fr" | "my")[] }[];
+  stats: { value: string; label: string }[];
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
   /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
   included: {
@@ -62,7 +61,6 @@ export const servicePages: ServicePage[] = [
       {
         value: "Collaborations & Freelance",
         label: "Bénin, Suisse, France, Malaisie",
-        flags: ["bj", "ch", "fr", "my"],
       },
     ],
     included: [

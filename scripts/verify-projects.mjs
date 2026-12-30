@@ -52,11 +52,17 @@ for (const slug of slugs) {
     assert.ok(existsSync("public" + match[1]), `${slug} : image manquante ${match[1]}`);
   }
 
-  assert.ok(sitemap.includes(`/projets/${slug}`), `Sitemap : ${slug}`);
+  // Les projets cachés : hors du sitemap et cachés de Google ; les autres : dans le sitemap
+  if (hiddenOnHome.includes(slug)) {
+    assert.ok(!sitemap.includes(`/projets/${slug}`), `Sitemap : ${slug} ne doit pas y être`);
+    assert.ok(html.includes("noindex"), `${slug} : caché de Google (noindex)`);
+  } else {
+    assert.ok(sitemap.includes(`/projets/${slug}`), `Sitemap : ${slug}`);
+  }
 }
 
-// Le sitemap : 3 pages (accueil, contact, articles) + 10 projets + 3 articles + 2 pages de service = 18
-assert.equal((sitemap.match(/<loc>/g) || []).length, 18, "Sitemap : 18 adresses");
+// Le sitemap : 3 pages (accueil, contact, articles) + 8 projets visibles + 3 articles + 2 pages de service = 16
+assert.equal((sitemap.match(/<loc>/g) || []).length, 16, "Sitemap : 16 adresses");
 // La page d'aperçu du portfolio ne doit pas être proposée à Google
 assert.ok(!sitemap.includes("/apercu-portfolio"), "Sitemap : pas de page d'aperçu");
 
@@ -67,4 +73,4 @@ assert.ok(page("projets/gozem").includes("Refonte indépendante"));
 assert.ok(page("projets/rynva").includes("https://rynva.app/dashboard"));
 assert.ok(page("projets/mefolio").includes("/images/mefolio-dashboard.png"));
 
-console.log("PASS : 10 projets, liens de l'accueil, H1, descriptions, images et 18 adresses du sitemap.");
+console.log("PASS : 10 projets, liens de l'accueil, H1, descriptions, images et 16 adresses du sitemap.");

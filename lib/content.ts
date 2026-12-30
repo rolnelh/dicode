@@ -395,6 +395,10 @@ export const projects: readonly Project[] = [
     ],
   },
 ];
+// Les projets retirés de l'accueil. Leur page reste accessible avec son adresse,
+// mais elle est cachée de Google (noindex), absente du sitemap et de llms.txt.
+export const hiddenProjects = ["dicode-portfolio", "quebec-signature"];
+
 // Les choix de la liste « Votre besoin » du formulaire de contact.
 // Attention : ces valeurs sont aussi vérifiées par le serveur (app/api/contact/route.ts).
 export const needs = [

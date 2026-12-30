@@ -113,11 +113,12 @@ test("the built homepage, project route, sitemap and social image remain valid",
   assert.ok(detail.includes("/projets/post/opengraph-image")); // image de partage générée pour le projet
   assert.ok(detail.includes(post.image));
   assert.ok(sitemap.includes("/projets/post"));
-  // accueil, contact, articles + une URL par projet, par article et par page de service publiée
+  // accueil, contact, articles + une URL par projet visible, par article et par page de service publiée
+  const hiddenCount = 2; // dicode-portfolio et quebec-signature (hiddenProjects dans lib/content.ts)
   const articleCount = (
     fs.readFileSync(path.join(__dirname, "../lib/articles.ts"), "utf8").match(/publishedAt: "/g) || []
   ).length;
   const serviceCount = (sitemap.match(/\/services\//g) || []).length;
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 3 + projects.length + articleCount + serviceCount);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 3 + projects.length - hiddenCount + articleCount + serviceCount);
   assert.doesNotMatch(detail, /Découvrir Post|Vidmake|ngrok|exp:\/\//);
 });

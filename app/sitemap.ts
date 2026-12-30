@@ -2,7 +2,7 @@
 // Les pages de service en brouillon (draft: true dans lib/service-pages.ts) n'y sont pas.
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { projects } from "@/lib/content";
+import { hiddenProjects, projects } from "@/lib/content";
 import { articles } from "@/lib/articles";
 import { servicePages } from "@/lib/service-pages";
 export const dynamic = "force-static";
@@ -28,7 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
     { url: `${site.url}/articles`, lastModified: latestArticle },
     // Chaque projet avec ses visuels : ils peuvent apparaître dans Google Images.
-    ...projects.map((p) => ({
+    ...projects
+      .filter((p) => !hiddenProjects.includes(p.slug)) // sans les projets cachés
+      .map((p) => ({
       url: `${site.url}/projets/${p.slug}`,
       images: [p.cover ?? p.image, ...(p.gallery ?? []).map((g) => g.image)]
         .filter((src) => !src.endsWith(".svg"))

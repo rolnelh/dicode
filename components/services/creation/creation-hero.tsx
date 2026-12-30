@@ -57,10 +57,12 @@ export function CreationHero({ eyebrow, lead }: Props) {
         <h1>
           {/* Lu par Google (les mots-clés du titre), invisible à l'écran */}
           <span className="sr-only">{eyebrow} : </span>
+          {/* Les {" "} ajoutent l'espace entre les blocs dans le texte lu par Google.
+              À l'écran, ils ne changent rien : les blocs sont rangés en flex/grid. */}
           <span className="hx-line">
-            <span className="hx-block is-outline">Des sites web</span>
+            <span className="hx-block is-outline">Des sites web</span>{" "}
             <span className="hx-block is-dark">à l’image</span>
-          </span>
+          </span>{" "}
           <span className="hx-line">
             <span className="hx-block is-dark">de votre activité.</span>
             <span className="hx-badge" aria-hidden="true">

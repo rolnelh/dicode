@@ -12,6 +12,7 @@ export const site = {
   dribbble: "https://dribbble.com/dieudonnedev",
   substack: null as string | null,
   whatsapp: "https://wa.me/2290199526511",
+  // La présentation courte du site (utilisée en tête de /llms.txt, pour les assistants IA)
   description:
-    "Dieudonné Houndagnon, développeur Front-End freelance basé à Cotonou (Bénin). Création de sites sur mesure, refonte et développement d’interfaces web avec React, Next.js et TypeScript, au Bénin et à distance.",
+    "Dieudonné Houndagnon, développeur web basé à Cotonou (Bénin). Création de sites sur mesure, refonte, et reprise de projets créés avec l’IA, avec React, Next.js et TypeScript, au Bénin et à distance.",
 };

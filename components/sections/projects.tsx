@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectMockup } from "@/components/projects/project-mockup";
-import { projects, type Project } from "@/lib/content";
+import { projects, type Project, hiddenProjects } from "@/lib/content";
 import { useLanguage } from "@/components/language-provider";
 import { showcase } from "@/lib/project-showcase";
 import { getLocalizedProject } from "@/lib/localized-content";
@@ -24,8 +24,6 @@ export function ProjectImage({ project }: { project: Project }) {
 
 // L'ordre d'affichage sur l'accueil (les projets non listés suivent).
 const homeOrder = ["baobab", "mefolio", "lexpo", "gozem", "fiacre-studio", "baobab-app"];
-// Les projets qui ne s'affichent pas sur l'accueil.
-const hidden = ["dicode-portfolio", "quebec-signature"];
 const rank = (slug: string) => {
   const i = homeOrder.indexOf(slug);
   return i === -1 ? homeOrder.length : i;
@@ -35,7 +33,7 @@ export function Projects() {
   const { language } = useLanguage();
   const en = language === "en";
   const list = projects
-    .filter((project) => !hidden.includes(project.slug))
+    .filter((project) => !hiddenProjects.includes(project.slug)) // les projets cachés (lib/content.ts)
     .sort((a, b) => rank(a.slug) - rank(b.slug))
     .map((project) => getLocalizedProject(project, language));
   return (

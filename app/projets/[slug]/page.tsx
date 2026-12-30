@@ -3,7 +3,7 @@
 // et la description. Le contenu est affiché par components/projects/project-detail.tsx.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/content";
+import { hiddenProjects, projects } from "@/lib/content";
 import { ProjectDetail } from "@/components/projects/project-detail";
 import { breadcrumbSchema, jsonLd, projectSchema, projectSeo } from "@/lib/seo";
 export function generateStaticParams() {
@@ -19,6 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     alternates: { canonical: `/projets/${p.slug}` },
+    // Projet retiré de l'accueil : la page reste accessible, mais Google ne l'indexe pas.
+    ...(hiddenProjects.includes(p.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
       title: `${p.name} | Dicode`,

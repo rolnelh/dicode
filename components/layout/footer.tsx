@@ -37,6 +37,7 @@ export function Footer() {
       title: "Services",
       links: [
         { href: "/services/creation-site-web", label: en ? "Website creation" : "Création de site web" },
+        { href: "/services/reprise-site-ia", label: en ? "AI project takeover" : "Reprise de site IA" },
         { href: "/#services", label: en ? "All services" : "Tous les services" },
       ],
     },

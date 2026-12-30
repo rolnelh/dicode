@@ -126,7 +126,7 @@ export function ArticleContent({ slug }: { slug: string }) {
         {t.service && (
           <p className="article-service">
             {t.service.before}{" "}
-            <Link href="/services/creation-site-web">{t.service.label} →</Link>
+            <Link href={t.service.href ?? "/services/creation-site-web"}>{t.service.label} →</Link>
           </p>
         )}
         <aside className="article-sources">

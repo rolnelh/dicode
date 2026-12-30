@@ -1,4 +1,4 @@
-// La page « Reprise de site IA » (/services/reprise-site-ia), construite section par section.
+// La page « Reprise de site IA » (/services/reprise-site-ia).
 // Contenu : lib/service-pages.ts ; styles : app/styles/reprise-page.css
 import type { ServicePage } from "@/lib/service-pages";
 import { RepriseHero } from "@/components/services/reprise-hero";

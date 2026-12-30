@@ -118,7 +118,6 @@ export const servicePages: ServicePage[] = [
   {
     slug: "reprise-site-ia",
     layout: "reprise",
-    draft: true,
     seoTitle: "Reprise de site créé avec l’IA",
     seoDescription:
       "Votre projet créé avec l’IA (Lovable, Bolt, v0, Cursor) bloque à 80 % ? Audit du code, correction de bugs, design sur mesure, connexion de vos API et mise en ligne.",

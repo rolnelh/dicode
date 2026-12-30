@@ -468,17 +468,13 @@
   }
 }
 
-/* ===== Section 3 : les 5 étapes ===== */
+/* ===== Section 3 : les 5 étapes (liste à gauche, maquette à droite) ===== */
 .rp-steps {
   margin-top: clamp(80px, 10vw, 130px);
-  padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 56px);
-  border-radius: 28px;
-  background: #f6f6f4;
 }
 .rp-steps-head {
   max-width: 620px;
-  margin: 0 auto 44px;
-  text-align: center;
+  margin-bottom: 40px;
 }
 .rp-steps-head h2 {
   margin-bottom: 12px;
@@ -491,214 +487,365 @@
   line-height: 1.65;
   color: #5c5c64;
 }
-/* 01 et 02 à gauche, 03 et 04 à droite, le projet terminé au centre */
-.rp-steps-grid {
+.rp-steps-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-areas:
-    "s1 center s3"
-    "s2 center s4";
-  gap: 14px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.rp-steps-list {
+  display: grid;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.rp-step.is-1 { grid-area: s1; }
-.rp-step.is-2 { grid-area: s2; background: #ececea; }
-.rp-step.is-3 { grid-area: s3; background: #ececea; }
-.rp-step.is-4 { grid-area: s4; }
-.rp-step-center { grid-area: center; }
-
-.rp-step {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border: 1px solid rgba(20, 20, 25, 0.07);
+.rp-steps-list li {
   border-radius: 16px;
-  background: #fff;
+  transition: background 0.3s ease;
 }
-.rp-step-n {
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1;
+.rp-steps-list li.is-open {
+  background: #f4f4f2;
 }
-.rp-step-n small {
-  margin-left: 2px;
-  font-size: 0.75rem;
-  color: #9a9aa2;
-}
-.rp-step h3 {
-  margin-top: 10px;
-  font-size: 0.98rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.rp-step > p {
-  font-size: 0.85rem;
-  line-height: 1.55;
+.rp-steps-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  background: none;
   color: #6a6a72;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rp-steps-list button:hover,
+.rp-steps-list .is-open button {
+  color: var(--ink);
+}
+.rp-steps-list h3 {
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+/* Le texte de l'étape : replié, il s'ouvre en douceur */
+.rp-steps-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.is-open .rp-steps-body {
+  grid-template-rows: 1fr;
+}
+.rp-steps-body > div {
+  overflow: hidden;
+  padding: 0 18px 0 47px;
+}
+.is-open .rp-steps-body > div {
+  padding-bottom: 18px;
+}
+.rp-steps-body p {
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #5c5c64;
 }
 .rp-step-deliv {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  align-self: flex-start;
-  margin-top: auto;
   padding: 5px 10px;
   border-radius: 99px;
   background: #eef9c4;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
-/* Le centre : la carte noire empilée */
-.rp-step-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 10px clamp(0px, 1vw, 12px);
-  text-align: center;
-}
-.rp-stack {
+/* Le panneau de droite */
+.rp-steps-panel {
   position: relative;
-  width: min(300px, 100%);
-  padding-top: 26px;
-}
-.rp-stack-layer {
-  position: absolute;
-  left: 50%;
-  height: 40px;
-  border-radius: 14px 14px 0 0;
-  transform: translateX(-50%);
-}
-.rp-stack-layer.is-back {
-  top: 0;
-  width: 78%;
-  background: var(--lime);
-}
-.rp-stack-layer.is-mid {
-  top: 12px;
-  width: 89%;
-  background: #c9c9c4;
-}
-.rp-stack-card {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  padding: 18px 20px 20px;
-  border-radius: 16px;
-  background: var(--ink);
-  color: #fff;
-  text-align: left;
-  box-shadow: 0 24px 50px rgba(20, 20, 25, 0.25);
-}
-.rp-stack-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 26px;
-}
-.rp-stack-logo {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  min-height: 380px;
+  padding: 40px 24px;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: #f4f4f2;
+  background-image: radial-gradient(rgba(20, 20, 25, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
-.rp-stack-logo svg {
-  width: 20px;
-  height: auto;
+.rp-steps-count {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
 }
-.rp-stack-live {
+.rp-steps-count small {
+  margin-left: 2px;
+  font-size: 0.75rem;
+  color: #9a9aa2;
+}
+.rp-steps-visual {
+  width: min(340px, 100%);
+  animation: rp-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes rp-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+/* Les maquettes */
+.rp-v-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid rgba(20, 20, 25, 0.07);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 44px rgba(20, 20, 25, 0.08);
+  font-size: 0.78rem;
+}
+.rp-v-card > strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.rp-v-tag {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #eef9c4;
+  color: #4d6400;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rp-v-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rp-v-stats span {
+  display: grid;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f4f4f2;
+}
+.rp-v-stats b {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.rp-v-stats small,
+.rp-v-row small,
+.rp-v-scores small {
+  color: #7a7a82;
+  font-size: 0.66rem;
+}
+.rp-v-list {
+  display: flex;
+  gap: 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-v-list li {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+}
+/* Étape 2 : une carte soignée + une colonne en cours de design */
+.rp-v-design {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.rp-v-bar {
+  height: 6px;
   border-radius: 99px;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 0.72rem;
-  font-weight: 600;
+  background: #ececea;
 }
-.rp-stack-label {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.55);
+.rp-v-bar.is-short {
+  width: 60%;
 }
-.rp-stack-card strong {
-  font-size: 1.3rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-.rp-progress-label {
-  margin-top: 22px;
-  font-size: 0.88rem;
-  color: #5c5c64;
-}
-.rp-progress-label b {
-  color: var(--ink);
-}
-/* La barre en petits segments, toute remplie */
-.rp-progress {
-  display: flex;
-  gap: 3px;
-  width: min(300px, 100%);
-  margin-top: 10px;
-}
-.rp-progress span {
-  flex: 1;
-  height: 16px;
-  border-radius: 2px;
-  background: #9bc20f;
-}
-.rp-step-final {
-  max-width: 340px;
-  margin-top: 22px;
-}
-.rp-step-final h3 {
-  font-size: 0.98rem;
-  font-weight: 600;
-}
-.rp-step-num {
-  margin-right: 4px;
-  padding: 2px 8px;
+.rp-v-btn {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 6px 12px;
   border-radius: 99px;
   background: var(--ink);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
-.rp-step-final p {
-  margin-top: 8px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: #6a6a72;
+.rp-v-wire {
+  display: grid;
+  gap: 10px;
+}
+.rp-v-wire > span {
+  position: relative;
+  height: 46px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 8px #fff, inset 0 0 0 40px #ececea;
+}
+.rp-v-wire .is-selected {
+  z-index: 1;
+  outline: 1.5px solid #6d4aff;
+}
+.rp-v-wire i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #6d4aff;
+  border-radius: 50%;
+  background: #fff;
+}
+.rp-v-wire .tl { top: -4px; left: -4px; }
+.rp-v-wire .tr { top: -4px; right: -4px; }
+.rp-v-wire .bl { bottom: -4px; left: -4px; }
+.rp-v-wire .br { bottom: -4px; right: -4px; }
+.rp-v-wire em {
+  position: absolute;
+  right: -10px;
+  bottom: -22px;
+  padding: 3px 9px;
+  border-radius: 8px 2px 8px 8px;
+  background: #6d4aff;
+  color: #fff;
+  font-size: 0.62rem;
+  font-style: normal;
+}
+/* Étape 3 : la console propre */
+.rp-v-console {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+}
+.rp-v-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #efefec;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+}
+.rp-v-head b {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.64rem;
+}
+.rp-v-console p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #f4f4f1;
+  color: #15803d;
+}
+.rp-v-console p:last-child {
+  border-bottom: 0;
+}
+/* Étape 4 : les services branchés */
+.rp-v-stack {
+  display: grid;
+  gap: 8px;
+}
+.rp-v-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(20, 20, 25, 0.07);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(20, 20, 25, 0.06);
+  font-size: 0.78rem;
+}
+.rp-v-row > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+}
+.rp-v-logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ededea;
+  font-weight: 700;
+}
+.rp-v-logo.is-stripe { background: #635bff; color: #fff; }
+.rp-v-logo.is-supa { background: #dcfce7; color: #15803d; }
+.rp-v-row em {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 600;
+}
+/* Étape 5 : le site en ligne */
+.rp-v-url {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 99px;
+  background: #f4f4f2;
+  color: #5c5c64;
+  font-size: 0.7rem;
+}
+.rp-v-scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.rp-v-scores span {
+  display: grid;
+  justify-items: center;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: #f3fae2;
+}
+.rp-v-scores b {
+  color: #0a8f4a;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.rp-v-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--lime);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
-@media (max-width: 1000px) {
-  .rp-steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "s1 s2"
-      "s3 s4"
-      "center center";
+@media (max-width: 860px) {
+  .rp-steps-layout {
+    grid-template-columns: 1fr;
   }
-  .rp-step.is-2 { background: #fff; }
-  .rp-step.is-3 { background: #fff; }
-  .rp-step-center {
-    margin-top: 24px;
+  .rp-steps-panel {
+    order: -1;
+    min-height: 300px;
   }
 }
-@media (max-width: 620px) {
-  .rp-steps-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "s1" "s2" "s3" "s4" "center";
+@media (prefers-reduced-motion: reduce) {
+  .rp-steps-visual {
+    animation: none;
   }
-  .rp-step-center {
-    margin: 20px 0 0;
+  .rp-steps-body {
+    transition: none;
   }
 }

@@ -4,6 +4,7 @@ import type { ServicePage } from "@/lib/service-pages";
 import { RepriseHero } from "@/components/services/reprise-hero";
 import { RepriseSymptoms } from "@/components/services/reprise-symptoms";
 import { RepriseSteps } from "@/components/services/reprise-steps";
+import { RepriseTools } from "@/components/services/reprise-tools";
 
 export function ReprisePageView({ page }: { page: ServicePage }) {
   return (
@@ -11,6 +12,7 @@ export function ReprisePageView({ page }: { page: ServicePage }) {
       <RepriseHero page={page} />
       <RepriseSymptoms />
       <RepriseSteps />
+      <RepriseTools />
     </article>
   );
 }

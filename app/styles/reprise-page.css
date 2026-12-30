@@ -8,8 +8,8 @@
   display: grid;
 }
 .rp-hero h1 {
-  max-width: 1080px;
-  font-size: clamp(2.1rem, 4.9vw, 4.3rem);
+  /* Calibré pour tenir sur deux lignes sur ordinateur */
+  font-size: clamp(2.1rem, 3.55vw, 3.3rem);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.04em;
@@ -812,4 +812,117 @@
 /* Garde le dernier mot, la fusée et le point sur la même ligne */
 .rp-nowrap {
   white-space: nowrap;
+}
+
+/* ===== Les outils IA autour du cercle ===== */
+.rp-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: clamp(80px, 10vw, 130px);
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 5vw, 64px);
+  border-radius: 24px;
+  background: #f6f4ef;
+}
+.rp-tools-text {
+  max-width: 460px;
+}
+.rp-tools h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.rp-tools-text p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #5c5c64;
+}
+.rp-orbit {
+  --size: 300px;
+  --r: 128px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+.rp-orbit-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+}
+.rp-orbit-ring.is-outer {
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border: 1px dashed rgba(20, 20, 25, 0.16);
+}
+.rp-orbit-ring.is-inner {
+  width: 128px;
+  height: 128px;
+  background: rgba(20, 20, 25, 0.04);
+}
+.rp-orbit-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 0 14px 30px rgba(20, 20, 25, 0.22);
+}
+.rp-orbit-center svg {
+  width: 34px;
+  height: auto;
+}
+/* Les logos tournent lentement autour du centre, en restant droits */
+.rp-orbit-track {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: rp-spin 60s linear infinite;
+}
+.rp-orbit-track li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));
+}
+.rp-orbit-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(20, 20, 25, 0.08);
+  animation: rp-spin 60s linear infinite reverse;
+}
+@keyframes rp-spin {
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 760px) {
+  .rp-tools {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .rp-orbit {
+    --size: 270px;
+    --r: 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-orbit-track,
+  .rp-orbit-logo {
+    animation: none;
+  }
 }

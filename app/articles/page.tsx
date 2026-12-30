@@ -4,9 +4,9 @@ import { socialImage } from "@/lib/social-image";
 import { ArticleList } from "@/components/articles/article-list";
 import { articleCards } from "@/lib/articles";
 export const metadata: Metadata = {
-  title: "Articles · Qualité web, QA et développement Front-End",
+  title: "Articles · QA, qualité web et développement",
   description:
-    "Guides pratiques de Dieudonné Houndagnon, développeur Front-End : tests QA avant mise en ligne, VibenGo et création de sites web avec ou sans IA.",
+    "Guides pratiques de Dieudonné Houndagnon, développeur web : tests QA avant mise en ligne, VibenGo et création de sites web avec ou sans IA.",
   alternates: { canonical: "/articles" },
   twitter: {
     title: "Articles | Dicode",

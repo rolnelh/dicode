@@ -5,7 +5,7 @@ import { ogCard, ogSize } from "@/lib/og-card";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = "Article de Dieudonné Houndagnon, développeur Front-End";
+export const alt = "Article de Dieudonné Houndagnon, développeur web";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));

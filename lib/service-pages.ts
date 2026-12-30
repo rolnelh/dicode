@@ -128,9 +128,12 @@ export const servicePages: ServicePage[] = [
     layout: "reprise",
     seoTitle: "Reprise de site créé avec l’IA",
     seoDescription:
-      "Votre projet créé avec l’IA (Lovable, Bolt, v0, Cursor) bloque à 80 % ? Audit du code, correction de bugs, design sur mesure, connexion de vos API et mise en ligne.",
-    ogImage: { url: "/og/dicode-partage.png", alt: "Reprise et finalisation de projets créés avec l’IA" },
-    eyebrow: "Reprise & finalisation de projets IA",
+      "Votre projet créé avec l’IA (Lovable, Bolt, v0, Cursor) bloque ? Audit du code, correction des bugs, design soigné, connexion des API et mise en ligne.",
+    ogImage: {
+      url: "/og/reprise-site-ia.png",
+      alt: "Je transforme votre site généré par l’IA en un site web fiable et prêt pour vos clients : Dieudonné Houndagnon",
+    },
+    eyebrow: "Reprise et finalisation de sites créés avec l’IA",
     title: "Je transforme votre site généré par l’IA en un site web fiable et prêt pour vos clients.",
     highlights: [],
     lead: "Audit du code, correction de bugs, design sur mesure et connexion de vos API : je reprends votre prototype (Lovable, Bolt, v0, Cursor) là où il bloque, sans tout recommencer, jusqu’à sa mise en ligne.",

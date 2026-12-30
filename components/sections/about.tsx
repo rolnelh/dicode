@@ -105,7 +105,7 @@ export function About() {
               <Image src="/images/dieudonne-avatar.webp" alt="" width={160} height={160} />
               <div>
                 <strong>Dieudonné Houndagnon</strong>
-                <span>{en ? "Front-End developer · UI/UX" : "Développeur Front-End · UI/UX"}</span>
+                <span>{en ? "Web developer · UI/UX" : "Développeur web · UI/UX"}</span>
               </div>
               <ul className="ab-socials" aria-label={en ? "My social networks" : "Mes réseaux sociaux"}>
                 {socials.map((social) => (

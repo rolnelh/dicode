@@ -15,19 +15,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = articles.find((a) => a.slug === slug);
   if (!a) return {};
   return {
-    title: a.fr.title,
+    // Le titre pour Google : la version courte s'il y en a une
+    title: a.fr.seoTitle ?? a.fr.title,
     description: a.fr.description,
     alternates: { canonical: `/articles/${a.slug}` },
     openGraph: {
       type: "article",
-      title: a.fr.title,
+      title: a.fr.seoTitle ?? a.fr.title,
       description: a.fr.description,
       url: `/articles/${a.slug}`,
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt,
       authors: [site.person],
     },
-    twitter: { title: a.fr.title, description: a.fr.description },
+    twitter: { title: a.fr.seoTitle ?? a.fr.title, description: a.fr.description },
   };
 }
 export default async function Article({ params }: { params: Promise<{ slug: string }> }) {

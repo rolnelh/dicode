@@ -75,7 +75,7 @@ export async function ogCard({
         </div>
       </div>
       <div style={{ display: "flex", fontSize: 26, fontWeight: 500, color: "#55545c" }}>
-        Dieudonné Houndagnon · Développeur Front-End React & Next.js
+        Dieudonné Houndagnon · Développeur web React & Next.js
       </div>
     </div>,
     {

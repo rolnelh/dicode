@@ -16,6 +16,8 @@ export type ArticleSection = {
 // Le contenu d'un article dans une langue
 export type ArticleTranslation = {
   title: string;
+  /** Titre plus court pour Google (60 caractères max avec « | Dicode »). Sinon, on prend « title ». */
+  seoTitle?: string;
   description: string;
   category: string;
   readingTime: string;
@@ -47,6 +49,7 @@ export const articles: Article[] = [
     author: "Dieudonné Houndagnon",
     fr: {
       title: "QA avant la mise en ligne : les vérifications qui comptent",
+      seoTitle: "QA avant la mise en ligne : les vérifications clés",
       description:
         "Une checklist QA concrète pour vérifier les parcours, formulaires, erreurs, usages mobiles et performances avant de publier un site ou une application.",
       category: "QA & tests",
@@ -220,6 +223,7 @@ export const articles: Article[] = [
     author: "Dieudonné Houndagnon",
     fr: {
       title: "VibenGo : rendre les tests QA plus lisibles pour les créateurs web",
+      seoTitle: "VibenGo : des tests QA clairs pour créateurs web",
       description:
         "Présentation de VibenGo, de son approche des tests web par URL et d’une méthode pour passer d’un rapport de bugs à des corrections utiles au produit.",
       category: "Produit · VibenGo",
@@ -346,6 +350,7 @@ export const articles: Article[] = [
     author: "Dieudonné Houndagnon",
     fr: {
       title: "Développer et apprendre à l’ère de l’IA : ma démarche et les réflexes utiles",
+      seoTitle: "Créer et apprendre avec l’IA : ma démarche",
       description:
         "De l’inspiration à Figma, du code à sa compréhension : ma démarche de création web et des réflexes concrets pour progresser avec l’IA.",
       category: "Ma démarche · IA & apprentissage",

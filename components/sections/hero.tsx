@@ -26,6 +26,8 @@ export function Hero() {
     <section className="hero-v3">
       <div className="hero-v3-inner wrap">
         <h1>
+          {/* Lu par Google (métier + ville), invisible à l'écran */}
+          <span className="sr-only">{en ? "Web developer in Cotonou, Benin: " : "Développeur web à Cotonou, Bénin : "}</span>
           {en ? "I help " : "J’aide les "}
           <span className="hero-v3-icon" aria-hidden="true">
             <Logo variant="mark" strokeWidth={14} />

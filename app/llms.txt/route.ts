@@ -15,7 +15,7 @@ export function GET() {
     "## Informations",
     `- Nom : ${site.person}`,
     `- Marque : ${site.name}`,
-    "- Métier : développeur web (Front-End) et designer UI/UX",
+    "- Métier : développeur web et designer UI/UX",
     "- Localisation : Cotonou, Bénin. Travaille à distance, avec des clients au Bénin et à l’étranger.",
     "- Compétences : React, Next.js, TypeScript, JavaScript, Tailwind CSS, UI/UX design, design responsive, intégration d’API, refonte de sites web.",
     "- Langues : français, anglais",

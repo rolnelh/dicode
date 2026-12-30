@@ -64,7 +64,6 @@ export function RepriseHero({ page }: { page: ServicePage }) {
             <a href="#rp-etapes">
               Voir les 5 étapes d’intervention <ArrowDown size={14} aria-hidden="true" />
             </a>
-            <span>Intervention sous 48h · Sans tout recommencer de zéro · React, Next.js &amp; Supabase</span>
           </div>
         </div>
       </div>

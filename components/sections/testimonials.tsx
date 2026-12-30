@@ -37,7 +37,7 @@ export function Testimonials() {
           </span>
           <div>
             {t.rating ? (
-              <div className="ts-stars" aria-label={en ? `${t.rating} out of 5` : `${t.rating} sur 5`}>
+              <div className="ts-stars" role="img" aria-label={en ? `${t.rating} out of 5` : `${t.rating} sur 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
                   <Star
                     key={i}

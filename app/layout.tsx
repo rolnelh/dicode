@@ -37,6 +37,8 @@ const hand = Caveat({
   weight: "500",
   variable: "--font-hand",
   display: "swap",
+  // Police décorative, plus bas dans la page : pas besoin de la charger en premier.
+  preload: false,
 });
 // Police à empattements, en italique, pour le mot mis en avant des titres de services.
 const serif = Instrument_Serif({
@@ -45,6 +47,8 @@ const serif = Instrument_Serif({
   style: "italic",
   variable: "--font-serif",
   display: "swap",
+  // Les titres en italique sont plus bas dans la page : la police peut arriver après.
+  preload: false,
 });
 // Texte affiché sous l'image quand le lien est partagé (WhatsApp, LinkedIn, X…).
 const shareDescription =

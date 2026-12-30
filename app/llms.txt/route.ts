@@ -3,6 +3,7 @@
 import { site } from "@/lib/site";
 import { hiddenProjects, projects } from "@/lib/content";
 import { servicePages } from "@/lib/service-pages";
+import { testimonials } from "@/lib/testimonials";
 import { articles } from "@/lib/articles";
 export const dynamic = "force-static";
 
@@ -27,6 +28,10 @@ export function GET() {
     ...servicePages
       .filter((page) => !page.draft)
       .map((page) => `- [${page.seoTitle}](${site.url}/services/${page.slug}) : ${page.seoDescription}`),
+    "",
+    "## Ce qu’en disent les clients",
+    // Les avis affichés sur l'accueil, recopiés tels quels avec leur source
+    ...testimonials.map((t) => `- ${t.name} (${t.role.fr}) : « ${t.text} »`),
     "",
     "## Pages",
     `- [Accueil](${site.url}/) : services, méthode de travail, projets, à propos.`,

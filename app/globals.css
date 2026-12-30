@@ -892,7 +892,7 @@ p {
   gap: 22px;
   flex-wrap: wrap;
   font-size: 0.68rem;
-  color: #8c7f95;
+  color: #6f6378;
   margin-top: 25px;
 }
 .article-prose {
@@ -949,7 +949,7 @@ p {
 .article-citations {
   font-size: 0.68rem;
   line-height: 1.7;
-  color: #80728a;
+  color: #6f6378;
 }
 .article-citations a,
 .article-sources a {

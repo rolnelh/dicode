@@ -5,6 +5,7 @@ import { RepriseHero } from "@/components/services/reprise-hero";
 import { RepriseSymptoms } from "@/components/services/reprise-symptoms";
 import { RepriseSteps } from "@/components/services/reprise-steps";
 import { RepriseTools } from "@/components/services/reprise-tools";
+import { RepriseFinal } from "@/components/services/reprise-final";
 
 export function ReprisePageView({ page }: { page: ServicePage }) {
   return (
@@ -13,6 +14,7 @@ export function ReprisePageView({ page }: { page: ServicePage }) {
       <RepriseSymptoms />
       <RepriseSteps />
       <RepriseTools />
+      <RepriseFinal />
     </article>
   );
 }

@@ -950,3 +950,115 @@
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Dernière section : l'appel final (components/services/reprise-final.tsx)
+   ========================================================================== */
+.rp-final {
+  padding-block: 40px 96px;
+}
+/* La carte verte : un dégradé et un quadrillage très léger par-dessus */
+.rp-final-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(48px, 7vw, 88px) 24px;
+  border-radius: 24px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 0%, #2f9a58 0%, #17733c 55%, #0f5a2e 100%);
+}
+.rp-final-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  /* Le quadrillage s'efface vers le bas de la carte */
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+  pointer-events: none;
+}
+.rp-final-card > * {
+  position: relative; /* au-dessus du quadrillage */
+}
+/* Le logo (carré blanc et flèche vert citron) dans un petit carré foncé */
+.rp-final-logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.rp-final-logo svg {
+  width: 30px;
+  height: 30px;
+}
+.rp-final h2 {
+  max-width: 640px;
+  margin: 4px 0 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance; /* des lignes de longueur égale */
+  color: #fff;
+}
+.rp-final p {
+  max-width: 520px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.rp-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.rp-final-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+/* Sur téléphone : les boutons l'un sous l'autre, en pleine largeur */
+@media (max-width: 560px) {
+  .rp-final-actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .rp-final-btn {
+    justify-content: center;
+    padding-inline: 14px;
+    font-size: 0.88rem;
+  }
+}
+.rp-final-btn:hover {
+  transform: translateY(-2px);
+}
+.rp-final-btn.is-light {
+  background: #fff;
+  color: var(--ink);
+}
+.rp-final-btn.is-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.rp-final-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}

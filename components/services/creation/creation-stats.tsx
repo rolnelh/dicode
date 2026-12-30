@@ -9,7 +9,7 @@ export function CreationStats({ stats }: { stats: ServicePage["stats"] }) {
         // Un texte long (ex. « Collaborations & Freelance ») s'affiche un peu plus petit
         <li key={stat.value} className={stat.value.length > 15 ? "is-long" : undefined}>
           <strong>{stat.value}</strong>
-          <span>{stat.label}</span>
+          {stat.label && <span>{stat.label}</span>}
         </li>
       ))}
     </ul>

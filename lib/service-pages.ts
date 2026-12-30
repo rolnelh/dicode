@@ -20,7 +20,8 @@ export type ServicePage = {
   /** Le texte d'introduction ; **mot** = en gras */
   intro: string;
   /** Les chiffres sous le hero */
-  stats: { value: string; label: string }[];
+  /** label : le petit texte sous le chiffre (facultatif) */
+  stats: { value: string; label?: string }[];
   /** Ce qui est inclus ; icon = nom d'une icône de components/services/service-page.tsx */
   /** title = le mot en noir, sub = la suite en gris (deux mots courts) */
   included: {
@@ -60,7 +61,6 @@ export const servicePages: ServicePage[] = [
       { value: "+3 ans", label: "d’expérience" },
       {
         value: "Collaborations & Freelance",
-        label: "Bénin, Suisse, France, Malaisie",
       },
     ],
     included: [

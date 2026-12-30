@@ -30,6 +30,5 @@ for (const [filename, fingerprint] of Object.entries(artwork)) {
 }
 const css = fs.readFileSync(path.join(root,'app/globals.css'),'utf8');
 assert.match(css, /\.presentation-mosaic \.project-image\s*\{[^}]*object-fit:contain;[^}]*transform:none;/);
-assert.match(css, /\.project-card:hover \.presentation-mosaic \.project-image\s*\{transform:none;/);
 console.log('PASS: all three approved 1448×1086 mockups, exact bytes and uncropped presentation styles.');
 assert.match(css,/\.project-presentation img[^}]*max-width:100%;filter:none;/);

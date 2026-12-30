@@ -30,6 +30,10 @@ export type ServicePage = {
   /** Les projets à montrer (slugs de lib/content.ts) */
   projects: string[];
   faq: { q: string; a: string }[];
+  /** La mise en page : "creation" (par défaut) ou "reprise" (page Reprise de site IA) */
+  layout?: "creation" | "reprise";
+  /** Page en cours de construction : cachée de Google (noindex) et absente du sitemap */
+  draft?: boolean;
 };
 
 export const servicePages: ServicePage[] = [
@@ -110,6 +114,25 @@ export const servicePages: ServicePage[] = [
         a: "Oui, selon votre besoin. On en parle dès le début pour choisir la solution adaptée, et je reste disponible pour les mises à jour après la mise en ligne.",
       },
     ],
+  },
+  {
+    slug: "reprise-site-ia",
+    layout: "reprise",
+    draft: true,
+    seoTitle: "Reprise de site créé avec l’IA",
+    seoDescription:
+      "Votre projet créé avec l’IA (Lovable, Bolt, v0, Cursor) bloque à 80 % ? Audit du code, correction de bugs, design sur mesure, connexion de vos API et mise en ligne.",
+    ogImage: { url: "/og/dicode-partage.png", alt: "Reprise et finalisation de projets créés avec l’IA" },
+    eyebrow: "Reprise & finalisation de projets IA",
+    title: "Votre projet créé avec l’IA bloque à 80 % ? Je le finalise et le mets en ligne.",
+    highlights: [],
+    lead: "Audit du code, correction de bugs, design sur mesure et connexion de vos API : je transforme votre prototype (Lovable, Bolt, v0, Cursor) en un site ou SaaS fiable, rapide et prêt pour vos vrais clients.",
+    intro: "",
+    stats: [],
+    included: [],
+    steps: [],
+    projects: [],
+    faq: [],
   },
 ];
 

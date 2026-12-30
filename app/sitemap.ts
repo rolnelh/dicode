@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${site.url}/contact` },
     // Les pages de service : celles qui visent les recherches des clients.
-    ...servicePages.map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
+    ...servicePages.filter((p) => !p.draft).map((p) => ({ url: `${site.url}/services/${p.slug}`, priority: 0.9 })),
     { url: `${site.url}/articles`, lastModified: latestArticle },
     // Chaque projet avec ses visuels : ils peuvent apparaître dans Google Images.
     ...projects.map((p) => ({

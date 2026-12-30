@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServicePage, servicePages } from "@/lib/service-pages";
 import { ServicePageView } from "@/components/services/service-page";
+import { ReprisePageView } from "@/components/services/reprise-page";
 import { breadcrumbSchema, faqSchema, jsonLd, serviceSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -22,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: title },
     description: p.seoDescription,
     alternates: { canonical: `/services/${p.slug}` },
+    // Une page en construction n'est pas proposée à Google.
+    ...(p.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "website",
       title,
@@ -39,7 +42,8 @@ export default async function ServiceRoute({ params }: { params: Promise<{ slug:
   if (!p) notFound();
   const json = jsonLd(
     serviceSchema(p),
-    faqSchema(p.faq),
+    // Pas de bloc FAQ tant que la page n'a pas de questions.
+    ...(p.faq.length ? [faqSchema(p.faq)] : []),
     breadcrumbSchema([
       { name: "Accueil", path: "/" },
       { name: "Services", path: "/#services" },
@@ -48,7 +52,7 @@ export default async function ServiceRoute({ params }: { params: Promise<{ slug:
   );
   return (
     <>
-      <ServicePageView page={p} />
+      {p.layout === "reprise" ? <ReprisePageView page={p} /> : <ServicePageView page={p} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
     </>
   );

@@ -36,7 +36,6 @@ export function Header() {
     { href: "/", label: en ? "Home" : "Accueil" },
     { href: "/#projets", label: en ? "Projects" : "Projets" },
     { href: "/#services", label: "Services" },
-    { href: "/articles", label: "Articles" },
     { href: "/#a-propos", label: en ? "About" : "À propos" },
     { href: "/contact", label: "Contact" },
   ];

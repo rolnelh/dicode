@@ -1,7 +1,8 @@
 // Page Reprise, dernière section : l'appel final. Une carte crème en dégradé avec un quadrillage léger,
-// le logo au centre, le titre, une phrase et deux boutons (rendez-vous et WhatsApp).
+// le logo au centre, le titre, une phrase et deux boutons (rendez-vous, et « Écrivez-moi » qui ouvre WhatsApp).
 // Styles : app/styles/reprise-page.css (classes .rp-final…)
-import { CalendarCheck, MessageCircle } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
+import { WhatsappOutline } from "@/components/ui/whatsapp-outline";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
@@ -27,7 +28,7 @@ export function RepriseFinal() {
             rel="noopener noreferrer"
             className="rp-final-btn is-ghost"
           >
-            <MessageCircle size={17} aria-hidden="true" /> M’envoyer mon projet sur WhatsApp
+            <WhatsappOutline size={17} /> Écrivez-moi
           </a>
         </div>
       </div>

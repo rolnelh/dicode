@@ -1045,7 +1045,8 @@
 @media (max-width: 560px) {
   .rp-final-actions {
     flex-direction: column;
-    align-self: stretch;
+    width: 100%;
+    max-width: 320px; /* deux boutons de la même largeur */
   }
   .rp-final-btn {
     justify-content: center;

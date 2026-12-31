@@ -27,6 +27,8 @@ export type CaseStudy = {
   mockup?: { src: string; width: number; height: number };
   /** Pour une refonte : l'accueil avant et après, côte à côte, avec un lien vers chaque page entière */
   beforeAfter?: { before: CaseImage; after: CaseImage; beforeFull: string; afterFull: string };
+  /** Quelques sections du site, chacune avec une légende courte */
+  sections?: (CaseImage & { caption: Record<Language, string> })[];
   copy: Record<Language, CaseStudyCopy>;
 };
 
@@ -130,6 +132,58 @@ export const caseStudies: Record<string, CaseStudy> = {
       beforeFull: "/images/gozem-before-full.jpg",
       afterFull: "/images/gozem-after-full.jpg",
     },
+    sections: [
+      {
+        src: "/images/gozem/accueil.jpg",
+        width: 1600,
+        height: 783,
+        alt: {
+          fr: "Accueil de la refonte Gozem : « Votre trajet, en quelques clics. » sur une photo de chauffeurs Gozem",
+          en: "Gozem redesign homepage: “Your ride, in a few clicks.” over a photo of Gozem drivers",
+        },
+        caption: { fr: "L’accueil en carrousel : trajet, livraison et paiement", en: "The homepage carousel: rides, delivery and payment" },
+      },
+      {
+        src: "/images/gozem/services.jpg",
+        width: 1600,
+        height: 1040,
+        alt: {
+          fr: "Section des services de la refonte Gozem, rangés en Mobilité, Livraisons et Achats digitaux",
+          en: "Gozem redesign services section, grouped into Mobility, Deliveries and Digital purchases",
+        },
+        caption: { fr: "Les services rangés par usage", en: "Services grouped by use" },
+      },
+      {
+        src: "/images/gozem/chiffres.jpg",
+        width: 1600,
+        height: 1048,
+        alt: {
+          fr: "Section « Gozem en quelques chiffres » sur un fond dégradé vert",
+          en: "“Gozem in numbers” section on a green gradient background",
+        },
+        caption: { fr: "Les chiffres clés sur un dégradé vert", en: "Key figures on a green gradient" },
+      },
+      {
+        src: "/images/gozem/plateforme.jpg",
+        width: 1600,
+        height: 1016,
+        alt: {
+          fr: "Section « Votre plateforme de service la plus fiable » : un téléphone entouré de Sécurité, Rapidité et Innovation",
+          en: "“Your most reliable service platform” section: a phone surrounded by Security, Speed and Innovation",
+        },
+        caption: { fr: "Les points forts autour de l’application", en: "Key strengths around the app" },
+      },
+      {
+        src: "/images/gozem/avis.jpg",
+        width: 1600,
+        height: 586,
+        alt: {
+          fr: "Section « Ce que disent nos clients » : des bulles d’avis courts avec des étoiles",
+          en: "“What our customers say” section: short review bubbles with stars",
+        },
+        caption: { fr: "Les avis présentés en bulles courtes", en: "Reviews shown as short bubbles" },
+      },
+    ],
     copy: {
       fr: {
         facts: [

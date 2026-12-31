@@ -153,6 +153,27 @@ export function CaseStudyResults({ slug, language }: Props) {
         </div>
       )}
 
+      {/* Quelques sections du site, deux par ligne */}
+      {study.sections && (
+        <>
+          <h3 className="cs-sections-title">{en ? "A few sections of the website" : "Quelques sections du site"}</h3>
+          <div className="cs-sections">
+            {study.sections.map((section) => (
+              <figure key={section.src}>
+                <Image
+                  src={section.src}
+                  alt={section.alt[language]}
+                  width={section.width}
+                  height={section.height}
+                  sizes="(max-width: 800px) 100vw, 560px"
+                />
+                <figcaption>{section.caption[language]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
+
       <ul className="cs-result-cards">
         {text.results.map((result) => (
           <li key={result.title} className={result.image ? "has-image" : undefined}>

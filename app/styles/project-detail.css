@@ -416,6 +416,47 @@
   color: var(--ink);
 }
 
+/* Quelques sections du site : une grille de deux colonnes */
+.cs-sections-title {
+  margin: 34px 0 14px;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.cs-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.cs-sections figure {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+.cs-sections img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+}
+/* La première capture (l'accueil, très large) prend toute la largeur, sans recadrage */
+.cs-sections figure:first-child {
+  grid-column: 1 / -1;
+}
+.cs-sections figure:first-child img {
+  aspect-ratio: auto;
+}
+.cs-sections figcaption {
+  padding: 10px 6px 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* Sans carte avec image : les 3 cartes côte à côte */
 .cs-result-cards:not(:has(.has-image)) {
   grid-template-columns: repeat(3, 1fr);
@@ -511,6 +552,7 @@
   .cs-context,
   .cs-identity,
   .cs-compare,
+  .cs-sections,
   .cs-result-cards,
   .cs-result-cards:not(:has(.has-image)) {
     grid-template-columns: 1fr;

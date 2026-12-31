@@ -507,7 +507,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
     technologies: ["HTML", "CSS", "JavaScript", "Tailwind CSS 4", "Font Awesome"],
     fonts: [
       {
-        name: "Syne",
+        name: "Plus Jakarta Sans",
         usage: {
           fr: "Titres, navigation et textes",
           en: "Headings, navigation and body",

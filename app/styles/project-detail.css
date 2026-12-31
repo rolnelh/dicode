@@ -210,6 +210,267 @@
   color: var(--muted);
 }
 
+/* ===== Étude de cas (components/projects/project-case-study.tsx) ===== */
+.cs-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--purple);
+}
+.cs-context h2,
+.cs-identity h2,
+.cs-results h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* La bande de repères : client, rôle, outils, année */
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  margin: 16px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--line); /* les traits entre les cases */
+}
+.cs-facts div {
+  padding: 16px 20px;
+  background: #fff;
+}
+.cs-facts dt {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.cs-facts dd {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* Le point de départ : le texte à gauche, les objectifs à droite */
+.cs-context {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+  padding: 44px 40px;
+  border-radius: 32px;
+  background: #faf8f2;
+}
+.cs-context p:not(.cs-eyebrow) {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.cs-goals {
+  align-self: center;
+  padding: 24px;
+  border-radius: 24px;
+  background: #fff;
+}
+.cs-goals h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.cs-goals ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-goals li {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cs-goals svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* L'identité visuelle : couleurs et polices à gauche, maquette à droite */
+.cs-identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 40px;
+}
+.cs-identity h3 {
+  margin: 24px 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.cs-palette,
+.cs-fonts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-palette {
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.cs-palette li {
+  display: grid;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+.cs-palette span {
+  height: 56px;
+  margin-bottom: 6px;
+  border: 1px solid rgba(20, 20, 25, 0.08);
+  border-radius: 14px;
+  background: var(--swatch);
+}
+.cs-palette small,
+.cs-fonts small {
+  color: var(--muted);
+}
+.cs-fonts li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 0.88rem;
+}
+.cs-mockup {
+  margin: 0;
+  padding: 14px;
+  border-radius: 28px;
+  background: #f4f3f7;
+}
+.cs-mockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+.cs-mockup figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Le résultat : la carte avec image en grand à gauche, les autres empilées à droite */
+.cs-results {
+  margin-top: 56px;
+}
+.cs-result-cards {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-result-cards li {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 24px;
+  background: #f3fae2;
+}
+.cs-result-cards li.has-image {
+  grid-row: span 2;
+  order: -1; /* toujours en premier */
+  background: #f4f3f7;
+}
+.cs-result-cards li:not(.has-image) {
+  justify-content: flex-end;
+  min-height: 180px;
+}
+.cs-result-cards h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.cs-result-cards p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.cs-result-cards img {
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  border-radius: 14px;
+}
+
+/* L'avis du client, en grand */
+.cs-review {
+  margin: 14px 0 0;
+  padding: 36px 40px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: #fff;
+}
+.cs-review svg {
+  color: var(--lime);
+}
+.cs-review blockquote {
+  margin: 12px 0 18px;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.5;
+}
+.cs-review figcaption {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.cs-review b {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* L'appel au contact, à la fin */
+.cs-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.cs-cta p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Tablette et téléphone : tout sur une colonne */
+@media (max-width: 860px) {
+  .cs-context,
+  .cs-identity,
+  .cs-result-cards {
+    grid-template-columns: 1fr;
+  }
+  .cs-result-cards li.has-image {
+    grid-row: auto;
+  }
+  .cs-result-cards li:not(.has-image) {
+    min-height: 0;
+  }
+  .cs-context {
+    gap: 24px;
+    padding: 28px 22px;
+  }
+  .cs-review {
+    padding: 28px 24px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pd-step-text {
     animation: none;

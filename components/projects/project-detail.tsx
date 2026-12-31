@@ -1,7 +1,11 @@
 "use client";
-// La page détail d'un projet, en 2 parties :
+// La page détail d'un projet :
 //   1. Pourquoi ce projet : le texte à gauche (+ petite image), une grande image à droite.
+//   (étude de cas) les repères et le point de départ
 //   2. Comment je l'ai conçu : un carrousel d'étapes, chacune avec une image.
+//   (étude de cas) l'identité visuelle, puis la vidéo s'il y en a une
+//   (étude de cas) le résultat et l'avis du client
+// Les parties « étude de cas » n'apparaissent que si le projet en a une (lib/case-studies.ts).
 // Les textes viennent de lib/content.ts (description) et lib/project-craft.ts (étapes).
 // Les styles sont dans app/styles/project-detail.css
 import Image from "next/image";
@@ -12,6 +16,8 @@ import type { Project } from "@/lib/content";
 import { projectCraft } from "@/lib/project-craft";
 import { useLanguage } from "@/components/language-provider";
 import { copy, getLocalizedProject } from "@/lib/localized-content";
+import { caseStudies } from "@/lib/case-studies";
+import { CaseStudyIdentity, CaseStudyIntro, CaseStudyResults } from "@/components/projects/project-case-study";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const { language } = useLanguage();
@@ -89,23 +95,9 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       </section>
 
-      {/* Vidéo de présentation, si le projet en a une */}
-      {p.video && (
-        <figure className="project-video wrap">
-          <video
-            controls
-            muted
-            playsInline
-            preload="metadata"
-            poster={p.video.poster}
-            width={p.video.width}
-            height={p.video.height}
-          >
-            <source src={p.video.src} type="video/mp4" />
-          </video>
-          <figcaption>{en ? p.video.captionEn : p.video.caption}</figcaption>
-        </figure>
-      )}
+      {/* Étude de cas : les repères et le point de départ */}
+      <CaseStudyIntro slug={p.slug} language={language} />
+
 
       {/* ===== 2. Comment je l'ai conçu ===== */}
       {step && (
@@ -150,12 +142,38 @@ export function ProjectDetail({ project }: { project: Project }) {
                 <ArrowRight size={16} />
               </button>
             </div>
-            <Link href="/contact" className="pd-contact">
-              {text.contact}
-            </Link>
+            {!caseStudies[p.slug] && (
+              <Link href="/contact" className="pd-contact">
+                {text.contact}
+              </Link>
+            )}
           </div>
         </section>
       )}
+
+      {/* Étude de cas : l'identité visuelle */}
+      <CaseStudyIdentity slug={p.slug} language={language} />
+
+      {/* Vidéo de présentation, si le projet en a une */}
+      {p.video && (
+        <figure className="project-video wrap">
+          <video
+            controls
+            muted
+            playsInline
+            preload="metadata"
+            poster={p.video.poster}
+            width={p.video.width}
+            height={p.video.height}
+          >
+            <source src={p.video.src} type="video/mp4" />
+          </video>
+          <figcaption>{en ? p.video.captionEn : p.video.caption}</figcaption>
+        </figure>
+      )}
+
+      {/* Étude de cas : le résultat et l'avis du client */}
+      <CaseStudyResults slug={p.slug} language={language} />
 
       {/* Petite précision honnête si le projet en a une (maquette, refonte non officielle…) */}
       {p.note && <p className="pd-note wrap">{p.note}</p>}

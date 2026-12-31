@@ -1,0 +1,163 @@
+// Les parties « étude de cas » de la page d'un projet, quand le projet en a une (lib/case-studies.ts) :
+//   CaseStudyIntro    : la bande de repères (client, rôle, outils…) et le point de départ
+//   CaseStudyIdentity : l'identité visuelle (couleurs, polices) et la maquette complète
+//   CaseStudyResults  : ce que le site apporte, puis l'avis du client
+// Les couleurs et les polices viennent de lib/project-craft.ts.
+// Styles : app/styles/project-detail.css (classes .cs-…)
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Check, Quote } from "lucide-react";
+import type { Language } from "@/components/language-provider";
+import { caseStudies } from "@/lib/case-studies";
+import { projectCraft } from "@/lib/project-craft";
+import { testimonials } from "@/lib/testimonials";
+
+type Props = { slug: string; language: Language };
+
+// 1. Les repères, puis le point de départ et les objectifs
+export function CaseStudyIntro({ slug, language }: Props) {
+  const study = caseStudies[slug];
+  if (!study) return null;
+  const text = study.copy[language];
+  const en = language === "en";
+
+  return (
+    <>
+      <dl className="cs-facts wrap">
+        {text.facts.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className="cs-context wrap" aria-labelledby="cs-context-title">
+        <div>
+          <p className="cs-eyebrow">{en ? "Context" : "Contexte"}</p>
+          <h2 id="cs-context-title">{en ? "The starting point" : "Le point de départ"}</h2>
+          <p>{text.context}</p>
+        </div>
+        <div className="cs-goals">
+          <h3>{en ? "The goals" : "Les objectifs"}</h3>
+          <ul>
+            {text.goals.map((goal) => (
+              <li key={goal}>
+                <Check size={16} aria-hidden="true" /> {goal}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}
+
+// 2. L'identité visuelle : la palette, les polices, puis la maquette complète
+export function CaseStudyIdentity({ slug, language }: Props) {
+  const study = caseStudies[slug];
+  const craft = projectCraft[slug];
+  if (!study || !craft) return null;
+  const en = language === "en";
+
+  return (
+    <section className="cs-identity wrap" aria-labelledby="cs-identity-title">
+      <div className="cs-identity-text">
+        <p className="cs-eyebrow">{en ? "Process" : "Processus"}</p>
+        <h2 id="cs-identity-title">{en ? "The visual identity" : "L’identité visuelle"}</h2>
+
+        <h3>{en ? "Colours" : "Les couleurs"}</h3>
+        <ul className="cs-palette">
+          {craft.palette.map((color) => (
+            <li key={color.hex}>
+              {/* La pastille prend la couleur du projet */}
+              <span style={{ "--swatch": color.hex } as CSSProperties} aria-hidden="true" />
+              <b>{color.name[language]}</b>
+              <small>{color.hex}</small>
+            </li>
+          ))}
+        </ul>
+
+        <h3>{en ? "Typography" : "Les polices"}</h3>
+        <ul className="cs-fonts">
+          {craft.fonts.map((font) => (
+            <li key={font.name}>
+              <b>{font.name}</b>
+              <small>{font.usage[language]}</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {study.mockup && (
+        <figure className="cs-mockup">
+          <Image
+            src={study.mockup.src}
+            alt={
+              en
+                ? "The full homepage mockup, from the hero to the footer"
+                : "La maquette complète de la page d’accueil, du hero au pied de page"
+            }
+            width={study.mockup.width}
+            height={study.mockup.height}
+            sizes="(max-width: 800px) 100vw, 560px"
+          />
+          <figcaption>{en ? "From mockup to website" : "De la maquette au site"}</figcaption>
+        </figure>
+      )}
+    </section>
+  );
+}
+
+// 3. Le résultat, l'avis du client et l'appel au contact
+export function CaseStudyResults({ slug, language }: Props) {
+  const study = caseStudies[slug];
+  if (!study) return null;
+  const text = study.copy[language];
+  const en = language === "en";
+  const review = testimonials.find((t) => t.name === study.testimonial);
+
+  return (
+    <section className="cs-results wrap" aria-labelledby="cs-results-title">
+      <p className="cs-eyebrow">{en ? "Result" : "Résultat"}</p>
+      <h2 id="cs-results-title">{en ? "What the website brings" : "Ce que le site apporte"}</h2>
+
+      <ul className="cs-result-cards">
+        {text.results.map((result) => (
+          <li key={result.title} className={result.image ? "has-image" : undefined}>
+            <h3>{result.title}</h3>
+            <p>{result.text}</p>
+            {result.image && (
+              <Image
+                src={result.image.src}
+                alt={result.image.alt}
+                width={result.image.width}
+                height={result.image.height}
+                sizes="(max-width: 800px) 100vw, 400px"
+              />
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {/* L'avis du client, recopié tel quel depuis lib/testimonials.ts */}
+      {review && (
+        <figure className="cs-review">
+          <Quote size={26} aria-hidden="true" />
+          <blockquote lang={review.lang}>« {review.text} »</blockquote>
+          <figcaption>
+            <b>{review.name}</b> · {review.role[language]}
+          </figcaption>
+        </figure>
+      )}
+
+      <div className="cs-cta">
+        <p>{en ? "A similar project in mind?" : "Un projet similaire en tête ?"}</p>
+        <Link href="/contact" className="button">
+          {en ? "Let’s talk about your project" : "Parlons de votre projet"}
+        </Link>
+      </div>
+    </section>
+  );
+}

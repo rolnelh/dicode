@@ -1,13 +1,13 @@
 // Les parties « étude de cas » de la page d'un projet, quand le projet en a une (lib/case-studies.ts) :
 //   CaseStudyIntro    : la bande de repères (client, rôle, outils…) et le point de départ
 //   CaseStudyIdentity : l'identité visuelle (couleurs, polices) et la maquette complète
-//   CaseStudyResults  : ce que le site apporte, puis l'avis du client
+//   CaseStudyResults  : l'avant / après (pour une refonte), ce que le site apporte, puis l'avis du client
 // Les couleurs et les polices viennent de lib/project-craft.ts.
 // Styles : app/styles/project-detail.css (classes .cs-…)
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Check, Quote } from "lucide-react";
+import { ArrowUpRight, Check, Quote } from "lucide-react";
 import type { Language } from "@/components/language-provider";
 import { caseStudies } from "@/lib/case-studies";
 import { projectCraft } from "@/lib/project-craft";
@@ -62,7 +62,10 @@ export function CaseStudyIdentity({ slug, language }: Props) {
   const en = language === "en";
 
   return (
-    <section className="cs-identity wrap" aria-labelledby="cs-identity-title">
+    <section
+      className={study.mockup ? "cs-identity wrap" : "cs-identity is-compact wrap"}
+      aria-labelledby="cs-identity-title"
+    >
       <div className="cs-identity-text">
         <p className="cs-eyebrow">{en ? "Process" : "Processus"}</p>
         <h2 id="cs-identity-title">{en ? "The visual identity" : "L’identité visuelle"}</h2>
@@ -117,11 +120,38 @@ export function CaseStudyResults({ slug, language }: Props) {
   const text = study.copy[language];
   const en = language === "en";
   const review = testimonials.find((t) => t.name === study.testimonial);
+  const compare = study.beforeAfter;
 
   return (
     <section className="cs-results wrap" aria-labelledby="cs-results-title">
       <p className="cs-eyebrow">{en ? "Result" : "Résultat"}</p>
-      <h2 id="cs-results-title">{en ? "What the website brings" : "Ce que le site apporte"}</h2>
+      <h2 id="cs-results-title">
+        {compare ? (en ? "Before / after" : "Avant / après") : en ? "What the website brings" : "Ce que le site apporte"}
+      </h2>
+
+      {/* Pour une refonte : les deux accueils côte à côte, et un lien vers chaque page entière */}
+      {compare && (
+        <div className="cs-compare">
+          {[
+            { image: compare.before, full: compare.beforeFull, label: en ? "Official website" : "Site officiel" },
+            { image: compare.after, full: compare.afterFull, label: en ? "My redesign" : "Ma refonte" },
+          ].map((side, index) => (
+            <figure key={side.image.src} className={index === 1 ? "is-after" : undefined}>
+              <figcaption>{side.label}</figcaption>
+              <Image
+                src={side.image.src}
+                alt={side.image.alt[language]}
+                width={side.image.width}
+                height={side.image.height}
+                sizes="(max-width: 800px) 100vw, 560px"
+              />
+              <a href={side.full} target="_blank" rel="noopener noreferrer">
+                {en ? "See the full page" : "Voir la page entière"} <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </figure>
+          ))}
+        </div>
+      )}
 
       <ul className="cs-result-cards">
         {text.results.map((result) => (

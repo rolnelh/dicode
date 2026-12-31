@@ -364,6 +364,63 @@
   color: var(--muted);
 }
 
+/* Sans maquette : l'identité visuelle sur toute la largeur */
+.cs-identity.is-compact {
+  grid-template-columns: 1fr;
+}
+
+/* L'avant / après d'une refonte : les deux accueils côte à côte */
+.cs-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 8px 0 14px;
+}
+.cs-compare figure {
+  margin: 0;
+  padding: 14px;
+  border-radius: 24px;
+  background: #f4f3f7;
+}
+.cs-compare figure.is-after {
+  background: #f3fae2;
+}
+.cs-compare figcaption {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.cs-compare .is-after figcaption {
+  background: var(--ink);
+  color: #fff;
+}
+.cs-compare img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.cs-compare a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.cs-compare a:hover {
+  color: var(--ink);
+}
+
+/* Sans carte avec image : les 3 cartes côte à côte */
+.cs-result-cards:not(:has(.has-image)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 /* Le résultat : la carte avec image en grand à gauche, les autres empilées à droite */
 .cs-results {
   margin-top: 56px;
@@ -453,7 +510,9 @@
 @media (max-width: 860px) {
   .cs-context,
   .cs-identity,
-  .cs-result-cards {
+  .cs-compare,
+  .cs-result-cards,
+  .cs-result-cards:not(:has(.has-image)) {
     grid-template-columns: 1fr;
   }
   .cs-result-cards li.has-image {

@@ -17,11 +17,16 @@ export type CaseStudyCopy = {
   results: { title: string; text: string; image?: { src: string; width: number; height: number; alt: string } }[];
 };
 
+// Une image : son adresse, sa taille et son texte alternatif dans chaque langue
+type CaseImage = { src: string; width: number; height: number; alt: Record<Language, string> };
+
 export type CaseStudy = {
   /** Le nom du client dans lib/testimonials.ts, pour afficher son avis (facultatif) */
   testimonial?: string;
   /** L'image « de la maquette au site » (facultatif) */
   mockup?: { src: string; width: number; height: number };
+  /** Pour une refonte : l'accueil avant et après, côte à côte, avec un lien vers chaque page entière */
+  beforeAfter?: { before: CaseImage; after: CaseImage; beforeFull: string; afterFull: string };
   copy: Record<Language, CaseStudyCopy>;
 };
 
@@ -97,6 +102,90 @@ export const caseStudies: Record<string, CaseStudy> = {
           {
             title: "Contact always within reach",
             text: "The booking button and WhatsApp stay visible across the whole website.",
+          },
+        ],
+      },
+    },
+  },
+  gozem: {
+    beforeAfter: {
+      before: {
+        src: "/images/gozem-before-hero.jpg",
+        width: 1165,
+        height: 747,
+        alt: {
+          fr: "Accueil du site officiel Gozem Bénin : grand titre sur fond gris et bande verte « Téléchargez l’application »",
+          en: "Official Gozem Benin homepage: large headline on a grey background and a green “Download the app” banner",
+        },
+      },
+      after: {
+        src: "/images/gozem-after-hero.jpg",
+        width: 1165,
+        height: 747,
+        alt: {
+          fr: "Accueil de ma refonte Gozem : titre « Simplifie votre quotidien », deux boutons et un téléphone avec un trajet",
+          en: "Homepage of my Gozem redesign: “Simplify your daily life” headline, two buttons and a phone showing a route",
+        },
+      },
+      beforeFull: "/images/gozem-before-full.jpg",
+      afterFull: "/images/gozem-after-full.jpg",
+    },
+    copy: {
+      fr: {
+        facts: [
+          { label: "Type", value: "Refonte personnelle, non officielle" },
+          { label: "Mon rôle", value: "Design et intégration" },
+          { label: "Outils", value: "HTML, CSS, JavaScript, Tailwind CSS" },
+          { label: "Année", value: "2025" },
+        ],
+        context:
+          "Gozem est une application de déplacements, de livraison et de paiement, présente au Bénin. Son site officiel présente beaucoup de services sur une page dense. J’ai fait cette refonte à titre personnel, pour m’exercer sur un vrai cas et proposer une meilleure expérience web sur la page Gozem.",
+        goals: [
+          "Centrer l’accueil sur l’usage : commander un trajet ou devenir conducteur",
+          "Regrouper les services par public",
+          "Garder le vert comme repère de la marque",
+        ],
+        results: [
+          {
+            title: "Une promesse claire",
+            text: "Un titre court et une phrase qui dit ce que fait l’application, dès l’arrivée sur la page.",
+          },
+          {
+            title: "Deux parcours distincts",
+            text: "Un bouton pour les passagers, un autre pour les conducteurs : chacun sait où cliquer.",
+          },
+          {
+            title: "Un aperçu du service",
+            text: "Le téléphone et son trajet montrent l’application avant même de la télécharger.",
+          },
+        ],
+      },
+      en: {
+        facts: [
+          { label: "Type", value: "Personal, unofficial redesign" },
+          { label: "My role", value: "Design and front-end build" },
+          { label: "Tools", value: "HTML, CSS, JavaScript, Tailwind CSS" },
+          { label: "Year", value: "2025" },
+        ],
+        context:
+          "Gozem is a ride-hailing, delivery and payment app available in Benin. Its official website presents many services on a dense page. I made this redesign on my own initiative, to practise on a real case and offer a better web experience for the Gozem page.",
+        goals: [
+          "Focus the homepage on usage: book a ride or become a driver",
+          "Group the services by audience",
+          "Keep green as the brand’s main cue",
+        ],
+        results: [
+          {
+            title: "A clear proposition",
+            text: "A short headline and one sentence explaining what the app does, as soon as the page opens.",
+          },
+          {
+            title: "Two separate journeys",
+            text: "One button for passengers, another for drivers: everyone knows where to click.",
+          },
+          {
+            title: "A preview of the service",
+            text: "The phone and its route show the app before visitors even download it.",
           },
         ],
       },

@@ -298,7 +298,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           { label: "Année", value: "2026 · phase finale en cours" },
         ],
         context:
-          "Baobab est mon propre projet : des bandes dessinées pour les enfants comme pour les adultes, et des BD personnalisées dont le lecteur devient le héros. Je l’ai conçu seul, de la maquette sur Figma jusqu’au site. Le site est dans sa phase finale, et l’application mobile est en cours de conception.",
+          "Baobab BD est mon propre projet : une plateforme pour découvrir des bandes dessinées pour les enfants, les adultes et les parents, entièrement personnalisables. Je l’ai conçu seul, de la maquette sur Figma jusqu’au site. Le site est dans sa phase finale, et l’application mobile est en cours de conception.",
         goals: [
           "Présenter l’univers illustré et les BD disponibles",
           "Offrir aux parents un parcours qui leur est dédié",
@@ -306,8 +306,8 @@ export const caseStudies: Record<string, CaseStudy> = {
         ],
         results: [
           {
-            title: "Un site en ligne",
-            text: "Le site est visible sur baobab-bd.vercel.app et s’adapte au téléphone, à la tablette et à l’ordinateur.",
+            title: "Lire partout",
+            text: "Chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur.",
           },
           {
             title: "La BD personnalisée à portée de clic",
@@ -328,7 +328,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           { label: "Year", value: "2026 · final phase in progress" },
         ],
         context:
-          "Baobab is my own project: comics for children and adults alike, and personalised comics in which the reader becomes the hero. I designed it on my own, from the Figma mockup to the website. The website is in its final phase, and the mobile app is being designed.",
+          "Baobab BD is my own project: a platform for discovering comics for children, adults and parents, fully customisable. I designed it on my own, from the Figma mockup to the website. The website is in its final phase, and the mobile app is being designed.",
         goals: [
           "Present the illustrated universe and the available comics",
           "Give parents a journey of their own",
@@ -336,8 +336,8 @@ export const caseStudies: Record<string, CaseStudy> = {
         ],
         results: [
           {
-            title: "A live website",
-            text: "The website is live on baobab-bd.vercel.app and adapts to phones, tablets and computers.",
+            title: "Read anywhere",
+            text: "Every comic can be downloaded as a PDF and read on a phone, tablet or computer.",
           },
           {
             title: "The personalised comic one click away",

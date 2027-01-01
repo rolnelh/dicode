@@ -104,7 +104,7 @@ export const projects: readonly Project[] = [
     category: "Site vitrine · Bandes dessinées",
     summary: "Des bandes dessinées pour tous, et des histoires qui vous ressemblent.",
     description:
-      "Baobab présente des bandes dessinées pour les enfants comme pour les adultes, avec la possibilité de commander une BD personnalisée dont on devient le héros. L’accueil met en avant l’univers illustré, les BD disponibles et un parcours dédié aux parents.",
+      "Baobab BD est une plateforme pour découvrir des bandes dessinées pour les enfants, les adultes et les parents, entièrement personnalisables. Chaque BD peut être téléchargée en PDF et se lit sur téléphone, tablette ou ordinateur.",
     image: "/images/baobab-mockup.webp",
     cover: "/images/baobab-accueil.webp",
     imageAlt:

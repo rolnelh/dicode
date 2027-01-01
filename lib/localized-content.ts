@@ -27,7 +27,7 @@ const englishProjects: Record<string, ProjectCopy> = {
     category: "Showcase website · Comics",
     summary: "Comics for everyone, with stories that look like you.",
     description:
-      "Baobab presents comics for children and adults alike, with the option to order a personalised comic where you become the hero. The home page highlights the illustrated universe, the available comics and a path designed for parents.",
+      "Baobab BD is a platform for discovering comics for children, adults and parents, fully customisable. Every comic can be downloaded as a PDF and read on a phone, tablet or computer.",
     imageAlt: "Baobab home page: “Comics for everyone” and a family reading a comic on a sofa",
     tags: ["Showcase website", "UI design", "Responsive"],
   },

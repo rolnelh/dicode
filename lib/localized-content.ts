@@ -74,7 +74,7 @@ const englishProjects: Record<string, ProjectCopy> = {
     summary: "Putting creative talent and projects in the spotlight.",
     description:
       "Mefolio helps African creatives build their portfolio, find missions and join a community that values their work. It is my final-year defence project, started in 2024, and I keep evolving it.",
-    imageAlt: "Mefolio homepage: “Discover, showcase and hire African talent”",
+    imageAlt: "MeFolio dashboard on a tablet: profile, statistics and projects",
     tags: ["Laravel", "MySQL", "Tailwind CSS"],
   },
   "quebec-signature": {

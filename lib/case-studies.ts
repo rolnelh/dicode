@@ -522,26 +522,6 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     tour: [
       {
-        src: "/images/mefolio/galerie.webp",
-        width: 1600,
-        height: 1133,
-        alt: {
-          fr: "Galerie « Projets récents » de Mefolio : six projets en cartes avec leurs étiquettes",
-          en: "Mefolio “Recent projects” gallery: six projects as cards with their tags",
-        },
-        caption: { fr: "La galerie des projets", en: "The project gallery" },
-      },
-      {
-        src: "/images/mefolio/profil.webp",
-        width: 1600,
-        height: 1000,
-        alt: {
-          fr: "Page profil d’un créatif sur Mefolio : photo, spécialité, badges, statistiques et projets publiés",
-          en: "A creator’s profile page on Mefolio: photo, specialty, badges, statistics and published projects",
-        },
-        caption: { fr: "Le profil d’un créatif", en: "A creator’s profile" },
-      },
-      {
         src: "/images/mefolio/communaute.webp",
         width: 1350,
         height: 765,

@@ -1,6 +1,6 @@
 // L'icône d'un réseau social (fichiers SVG dans public/icons/).
 import Image from "next/image";
-export type BrandName = "linkedin" | "threads" | "substack" | "dribbble" | "github" | "whatsapp";
+export type BrandName = "linkedin" | "behance" | "substack" | "dribbble" | "github" | "whatsapp";
 export function BrandIcon({ name }: { name: BrandName }) {
   return (
     <Image

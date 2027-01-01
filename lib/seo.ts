@@ -57,7 +57,7 @@ export function personSchema() {
       ],
       skills: skills.join(", "),
     },
-    sameAs: [site.github, site.linkedin, site.threads, site.dribbble],
+    sameAs: [site.github, site.linkedin, site.dribbble, site.behance],
   };
 }
 

@@ -15,7 +15,7 @@ const socials: { name: BrandName; label: string; href: string }[] = [
   { name: "linkedin", label: "LinkedIn", href: site.linkedin },
   { name: "github", label: "GitHub", href: site.github },
   { name: "dribbble", label: "Dribbble", href: site.dribbble },
-  { name: "threads", label: "Threads", href: site.threads },
+  { name: "behance", label: "Behance", href: site.behance },
 ];
 
 export function Footer() {

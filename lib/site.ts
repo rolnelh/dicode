@@ -8,7 +8,7 @@ export const site = {
   github: "https://github.com/rolnelh",
   linkedin: "https://www.linkedin.com/in/dieudonn%C3%A9-houndagnon-093387250",
   booking: "https://calendar.app.google/XwfDAm67pz7uL7pV8",
-  threads: "https://www.threads.com/@dsquare_09",
+  behance: "https://www.behance.net/dieudonhoundag",
   dribbble: "https://dribbble.com/dieudonnedev",
   substack: null as string | null,
   whatsapp: "https://wa.me/2290199526511",

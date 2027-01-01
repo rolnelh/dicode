@@ -11,7 +11,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Lightbulb, PenTool, Sparkles } from "lucide-react";
 import type { Project } from "@/lib/content";
 import { projectCraft } from "@/lib/project-craft";
 import { useLanguage } from "@/components/language-provider";
@@ -118,6 +118,13 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className="pd-step">
             <div className="pd-step-text" key={step.title}>
               <span className="pd-step-number">0{current + 1}</span>
+              {/* Une icône par étape pour remplir la carte : l'idée, la conception, la finition */}
+              <span className="pd-step-icon" aria-hidden="true">
+                {(() => {
+                  const StepIcon = [Lightbulb, PenTool, Sparkles][current % 3];
+                  return <StepIcon size={30} strokeWidth={1.6} />;
+                })()}
+              </span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </div>

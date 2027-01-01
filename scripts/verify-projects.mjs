@@ -71,6 +71,6 @@ assert.ok(page("projets/lexpo").includes("https://lexpo-gallery.vercel.app/"));
 assert.ok(page("projets/gozem").includes("https://rolnelh.github.io/gozem-refonte/"));
 assert.ok(page("projets/gozem").includes("Refonte indépendante"));
 assert.ok(page("projets/rynva").includes("https://rynva.app/dashboard"));
-assert.ok(page("projets/mefolio").includes("/images/mefolio-dashboard.png"));
+assert.ok(page("projets/mefolio").includes("/images/mefolio/accueil.webp"));
 
 console.log("PASS : 10 projets, liens de l'accueil, H1, descriptions, images et 16 adresses du sitemap.");

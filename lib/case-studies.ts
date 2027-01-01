@@ -15,7 +15,11 @@ export type CaseStudyCopy = {
   /** Les objectifs du site */
   goals: string[];
   /** Le résultat : des cartes avec un titre, un texte et parfois une image */
-  results: { title: string; text: string; image?: { src: string; width: number; height: number; alt: string } }[];
+  results: {
+    title: string;
+    text: string;
+    image?: { src: string; width: number; height: number; alt: string };
+  }[];
 };
 
 // Une image : son adresse, sa taille et son texte alternatif dans chaque langue
@@ -36,6 +40,11 @@ const gozemTools: Tool[] = [
   { name: "JavaScript", icon: "javascript" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
 ];
+const mefolioTools: Tool[] = [
+  { name: "Laravel", icon: "laravel" },
+  { name: "MySQL", icon: "mysql" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+];
 const baobabTools: Tool[] = [
   { name: "Figma", icon: "figma" },
   { name: "Next.js", icon: "nextdotjs" },
@@ -54,6 +63,14 @@ export type CaseStudy = {
   sections?: (CaseImage & { caption: Record<Language, string> })[];
   /** Un récit en chapitres, à la place du carrousel des étapes : chaque chapitre a une capture et un texte */
   chapters?: { image: CaseImage; title: Record<Language, string>; text: Record<Language, string> }[];
+  /** Le parcours de l'utilisateur en étapes courtes, chacune avec une icône (nom d'icône lucide) */
+  journey?: {
+    icon: "user" | "upload" | "target" | "briefcase";
+    title: Record<Language, string>;
+    text: Record<Language, string>;
+  }[];
+  /** Une mosaïque de captures : la première prend deux colonnes */
+  tour?: (CaseImage & { caption: Record<Language, string>; wide?: boolean })[];
   /** La présentation des maquettes mobiles : une phrase forte, deux points clés, les écrans côte à côte
    * et une ligne de conclusion. Tous les textes existent en français et en anglais. */
   showcase?: {
@@ -65,7 +82,12 @@ export type CaseStudy = {
     highlight: { value: string; text: Record<Language, string> };
   };
   /** La suite du projet : une carte qui mène vers un autre projet lié (par exemple l'application mobile) */
-  followUp?: { href: string; image: CaseImage; title: Record<Language, string>; text: Record<Language, string> };
+  followUp?: {
+    href: string;
+    image: CaseImage;
+    title: Record<Language, string>;
+    text: Record<Language, string>;
+  };
   copy: Record<Language, CaseStudyCopy>;
 };
 
@@ -178,7 +200,10 @@ export const caseStudies: Record<string, CaseStudy> = {
           fr: "Accueil de la refonte Gozem : « Votre trajet, en quelques clics. » sur une photo de chauffeurs Gozem",
           en: "Gozem redesign homepage: “Your ride, in a few clicks.” over a photo of Gozem drivers",
         },
-        caption: { fr: "L’accueil en carrousel : trajet, livraison et paiement", en: "The homepage carousel: rides, delivery and payment" },
+        caption: {
+          fr: "L’accueil en carrousel : trajet, livraison et paiement",
+          en: "The homepage carousel: rides, delivery and payment",
+        },
       },
       {
         src: "/images/gozem/services.jpg",
@@ -444,6 +469,143 @@ export const caseStudies: Record<string, CaseStudy> = {
           "Present the illustrated universe and the available comics",
           "Give parents a journey of their own",
           "Make ordering a personalised comic easy to find",
+        ],
+        results: [],
+      },
+    },
+  },
+  mefolio: {
+    journey: [
+      {
+        icon: "user",
+        title: { fr: "Créer son profil", en: "Create a profile" },
+        text: {
+          fr: "Spécialité, bio et portfolio en quelques minutes.",
+          en: "Specialty, bio and portfolio in a few minutes.",
+        },
+      },
+      {
+        icon: "upload",
+        title: { fr: "Publier ses projets", en: "Publish projects" },
+        text: {
+          fr: "Des likes et des commentaires de la communauté.",
+          en: "Likes and comments from the community.",
+        },
+      },
+      {
+        icon: "target",
+        title: { fr: "Se faire repérer", en: "Get noticed" },
+        text: {
+          fr: "Un classement et des challenges pour sortir du lot.",
+          en: "Rankings and challenges to stand out.",
+        },
+      },
+      {
+        icon: "briefcase",
+        title: { fr: "Décrocher des missions", en: "Land missions" },
+        text: {
+          fr: "Des missions freelance, payées avec les moyens locaux.",
+          en: "Freelance missions, paid with local payment methods.",
+        },
+      },
+    ],
+    tour: [
+      {
+        src: "/images/mefolio/galerie.webp",
+        width: 1600,
+        height: 1133,
+        alt: {
+          fr: "Galerie « Projets récents » de Mefolio : six projets en cartes avec leurs étiquettes",
+          en: "Mefolio “Recent projects” gallery: six projects as cards with their tags",
+        },
+        caption: { fr: "La galerie des projets", en: "The project gallery" },
+      },
+      {
+        src: "/images/mefolio/profil.webp",
+        width: 1600,
+        height: 1000,
+        alt: {
+          fr: "Page profil d’un créatif sur Mefolio : photo, spécialité, badges, statistiques et projets publiés",
+          en: "A creator’s profile page on Mefolio: photo, specialty, badges, statistics and published projects",
+        },
+        caption: { fr: "Le profil d’un créatif", en: "A creator’s profile" },
+      },
+      {
+        src: "/images/mefolio/communaute.webp",
+        width: 1350,
+        height: 765,
+        wide: true,
+        alt: {
+          fr: "Section « Prêt à booster votre visibilité ? » : des avatars de créatifs reliés par des lignes, avec des bulles « Nouveau projet publié » et « Mission : site vitrine »",
+          en: "“Ready to boost your visibility?” section: creator avatars linked by lines, with “New project published” and “Mission: showcase website” bubbles",
+        },
+        caption: {
+          fr: "La communauté, reliée par les projets et les missions",
+          en: "The community, connected by projects and missions",
+        },
+      },
+      {
+        src: "/images/mefolio/connexion.webp",
+        width: 1366,
+        height: 765,
+        alt: {
+          fr: "Page de connexion Mefolio : « Bon retour » à droite, une illustration de créatifs autour d’un podium à gauche",
+          en: "Mefolio sign-in page: “Welcome back” on the right, an illustration of creatives around a podium on the left",
+        },
+        caption: { fr: "La connexion", en: "Signing in" },
+      },
+      {
+        src: "/images/mefolio/inscription.webp",
+        width: 1366,
+        height: 765,
+        alt: {
+          fr: "Page d’inscription Mefolio : « Créer votre compte », choix entre créatif et client, et une illustration de trophée",
+          en: "Mefolio sign-up page: “Create your account”, a choice between creative and client, and a trophy illustration",
+        },
+        caption: { fr: "L’inscription, créatif ou client", en: "Signing up, as a creative or a client" },
+      },
+      {
+        src: "/images/mefolio/faq.webp",
+        width: 1325,
+        height: 620,
+        wide: true,
+        alt: {
+          fr: "Section « Questions fréquentes » de Mefolio : cinq questions en accordéon et un bouton « Nous contacter »",
+          en: "Mefolio “Frequently asked questions” section: five accordion questions and a “Contact us” button",
+        },
+        caption: { fr: "Les questions fréquentes", en: "Frequently asked questions" },
+      },
+    ],
+    copy: {
+      fr: {
+        facts: [
+          { label: "Type", value: "Projet personnel, né de ma soutenance" },
+          { label: "Mon rôle", value: "Développement complet, de A à Z" },
+          { label: "Outils", value: "Laravel, MySQL, Tailwind CSS", tools: mefolioTools },
+          { label: "Année", value: "Depuis 2024 · toujours en évolution" },
+        ],
+        context:
+          "Mefolio est mon projet de soutenance, commencé en 2024, et je ne l’ai pas lâché depuis. L’idée : donner aux créatifs africains un lieu pour montrer leur travail, trouver des missions et rejoindre une communauté.",
+        goals: [
+          "Mettre les talents africains et leurs projets au premier plan",
+          "Relier les créatifs aux recruteurs grâce aux missions",
+          "Faire vivre une communauté avec des challenges et un classement",
+        ],
+        results: [],
+      },
+      en: {
+        facts: [
+          { label: "Type", value: "Personal project, born from my final-year defence" },
+          { label: "My role", value: "End-to-end development" },
+          { label: "Tools", value: "Laravel, MySQL, Tailwind CSS", tools: mefolioTools },
+          { label: "Year", value: "Since 2024 · still evolving" },
+        ],
+        context:
+          "Mefolio is my final-year defence project, started in 2024, and I have kept working on it ever since. The idea: give African creatives a place to show their work, find missions and join a community.",
+        goals: [
+          "Put African talent and their projects first",
+          "Connect creatives with recruiters through missions",
+          "Keep a community alive with challenges and rankings",
         ],
         results: [],
       },

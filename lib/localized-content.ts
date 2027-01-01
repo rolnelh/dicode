@@ -73,8 +73,8 @@ const englishProjects: Record<string, ProjectCopy> = {
     category: "Creative platform",
     summary: "Putting creative talent and projects in the spotlight.",
     description:
-      "A platform showcasing portfolios, projects and opportunities for creatives. A clear interface, readable hierarchy and a journey that works on smaller screens.",
-    imageAlt: "MeFolio dashboard with creator profile, statistics and projects",
+      "Mefolio helps African creatives build their portfolio, find missions and join a community that values their work. It is my final-year defence project, started in 2024, and I keep evolving it.",
+    imageAlt: "Mefolio homepage: “Discover, showcase and hire African talent”",
     tags: ["Laravel", "MySQL", "Tailwind CSS"],
   },
   "quebec-signature": {

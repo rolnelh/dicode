@@ -7,7 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Check, Quote } from "lucide-react";
+import { ArrowUpRight, Briefcase, Check, Quote, Target, Upload, UserPlus } from "lucide-react";
 import type { Language } from "@/components/language-provider";
 import { caseStudies } from "@/lib/case-studies";
 import { projectCraft } from "@/lib/project-craft";
@@ -104,6 +104,66 @@ export function CaseStudyChapters({ slug, language }: Props) {
   );
 }
 
+// 1 ter. Le parcours de l'utilisateur en étapes courtes, puis une mosaïque de captures (par exemple Mefolio)
+const journeyIcons = { user: UserPlus, upload: Upload, target: Target, briefcase: Briefcase };
+
+export function CaseStudyTour({ slug, language }: Props) {
+  const study = caseStudies[slug];
+  if (!study?.journey && !study?.tour) return null;
+  const en = language === "en";
+
+  return (
+    <>
+      {study.journey && (
+        <section className="cs-journey wrap" aria-labelledby="cs-journey-title">
+          <p className="cs-eyebrow">{en ? "The journey" : "Le parcours"}</p>
+          <h2 id="cs-journey-title">
+            {en
+              ? `A creator’s journey, in ${study.journey.length} steps`
+              : `Le parcours d’un créatif, en ${study.journey.length} étapes`}
+          </h2>
+          <ol>
+            {study.journey.map((step, index) => {
+              const StepIcon = journeyIcons[step.icon];
+              return (
+                <li key={step.icon}>
+                  <span className="cs-journey-icon" aria-hidden="true">
+                    <StepIcon size={30} strokeWidth={1.6} />
+                  </span>
+                  <small>0{index + 1}</small>
+                  <h3>{step.title[language]}</h3>
+                  <p>{step.text[language]}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {study.tour && (
+        <section className="cs-tour wrap" aria-labelledby="cs-tour-title">
+          <p className="cs-eyebrow">{en ? "The platform" : "La plateforme"}</p>
+          <h2 id="cs-tour-title">{en ? "A tour of the platform" : "Un tour de la plateforme"}</h2>
+          <div className="cs-tour-grid">
+            {study.tour.map((shot) => (
+              <figure key={shot.src} className={shot.wide ? "is-wide" : undefined}>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt[language]}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes={shot.wide ? "(max-width: 860px) 100vw, 1180px" : "(max-width: 860px) 100vw, 580px"}
+                />
+                <figcaption>{shot.caption[language]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
 // 2. L'identité visuelle : la palette, les polices, puis la maquette complète
 export function CaseStudyIdentity({ slug, language }: Props) {
   const study = caseStudies[slug];
@@ -179,11 +239,12 @@ export function CaseStudyResults({ slug, language }: Props) {
   // Pas de cartes de résultat, seulement la suite du projet (par exemple Baobab)
   const onlyNext = text.results.length === 0 && !compare && Boolean(study.followUp || study.showcase);
   const show = study.showcase;
+  const nothingToShow = text.results.length === 0 && !compare && !study.followUp && !show;
 
   return (
-    <section className="cs-results wrap" aria-labelledby="cs-results-title">
-      {/* Avec la présentation des écrans, sa phrase forte devient le titre de la section */}
-      {onlyNext && show ? (
+    <section className="cs-results wrap" aria-labelledby={nothingToShow ? undefined : "cs-results-title"}>
+      {/* Rien à montrer (ni résultat, ni avant / après, ni suite) : seulement l'appel à me contacter */}
+      {nothingToShow ? null : onlyNext && show ? (
         <>
           <p className="cs-eyebrow">{show.eyebrow[language]}</p>
           <h2 id="cs-results-title" className="cs-showcase-statement">

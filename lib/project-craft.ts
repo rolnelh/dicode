@@ -608,48 +608,11 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
       },
     ],
     palette: [
-      {
-        hex: "#F7F6F1",
-        name: {
-          fr: "Crème clair",
-          en: "Light cream",
-        },
-      },
-      {
-        hex: "#FAFAF8",
-        name: {
-          fr: "Blanc chaud",
-          en: "Warm white",
-        },
-      },
-      {
-        hex: "#111827",
-        name: {
-          fr: "Encre",
-          en: "Ink",
-        },
-      },
-      {
-        hex: "#FFFFFF",
-        name: {
-          fr: "Blanc",
-          en: "White",
-        },
-      },
-      {
-        hex: "#4F46E5",
-        name: {
-          fr: "Indigo",
-          en: "Indigo",
-        },
-      },
-      {
-        hex: "#FACC15",
-        name: {
-          fr: "Jaune",
-          en: "Yellow",
-        },
-      },
+      { hex: "#FAFAF8", name: { fr: "Blanc chaud", en: "Warm white" } },
+      { hex: "#111827", name: { fr: "Encre", en: "Ink" } },
+      { hex: "#BEF264", name: { fr: "Vert citron", en: "Lime green" } },
+      { hex: "#4F46E5", name: { fr: "Indigo", en: "Indigo" } },
+      { hex: "#7C3AED", name: { fr: "Violet", en: "Violet" } },
     ],
     sources: [
       {
@@ -679,7 +642,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
         ],
         stackNote: "",
         fontNote: "Familles déclarées dans les styles de la page.",
-        paletteNote: "Couleurs relevées dans les styles de la page publique.",
+        paletteNote: "Couleurs relevées sur les captures de la plateforme.",
         roleNote: "Migration vers une architecture découplée prévue pour une prochaine évolution.",
       },
       en: {
@@ -700,7 +663,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
         ],
         stackNote: "",
         fontNote: "Families declared in the page styles.",
-        paletteNote: "Colours taken from the public page styles.",
+        paletteNote: "Colours sampled from the platform screenshots.",
         roleNote: "A migration to a decoupled architecture is planned for a future evolution.",
       },
     },

@@ -554,6 +554,80 @@
   color: var(--ink);
 }
 
+/* Le parcours en étapes : quatre colonnes, une sur deux un peu plus bas (effet escalier) */
+.cs-journey {
+  margin-top: 40px;
+  text-align: center;
+}
+.cs-journey ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-journey li:nth-child(even) {
+  margin-top: 56px;
+}
+.cs-journey-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
+  border: 4px solid #bef264; /* le vert citron de Mefolio */
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(190 242 100 / 45%);
+  color: var(--ink);
+}
+.cs-journey small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.cs-journey h3 {
+  margin: 2px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.cs-journey p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* La mosaïque de captures : deux colonnes, certaines prennent toute la largeur */
+.cs-tour {
+  margin-top: 56px;
+}
+.cs-tour-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+.cs-tour-grid figure {
+  margin: 0;
+  padding: 10px;
+  border-radius: 24px;
+  background: #f4f3f7;
+}
+.cs-tour-grid figure.is-wide {
+  grid-column: 1 / -1;
+}
+.cs-tour-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.cs-tour-grid figcaption {
+  padding: 10px 6px 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* Sans maquette : l'identité visuelle sur toute la largeur */
 .cs-identity.is-compact {
   grid-template-columns: 1fr;
@@ -789,6 +863,16 @@
   .cs-next,
   .cs-result-cards,
   .cs-result-cards:not(:has(.has-image)) {
+    grid-template-columns: 1fr;
+  }
+  /* Sur mobile : le parcours sur deux colonnes, la mosaïque sur une */
+  .cs-journey ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs-journey li:nth-child(even) {
+    margin-top: 0;
+  }
+  .cs-tour-grid {
     grid-template-columns: 1fr;
   }
   /* Sur mobile : les écrans défilent de côté, les points clés reprennent toute la largeur */

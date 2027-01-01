@@ -22,6 +22,7 @@ import {
   CaseStudyIdentity,
   CaseStudyIntro,
   CaseStudyResults,
+  CaseStudyTour,
 } from "@/components/projects/project-case-study";
 
 export function ProjectDetail({ project }: { project: Project }) {
@@ -107,8 +108,11 @@ export function ProjectDetail({ project }: { project: Project }) {
       {/* Étude de cas racontée en chapitres : elle remplace le carrousel des étapes */}
       <CaseStudyChapters slug={p.slug} language={language} />
 
+      {/* Étude de cas avec le parcours et la mosaïque de captures : elle remplace aussi le carrousel */}
+      <CaseStudyTour slug={p.slug} language={language} />
+
       {/* ===== 2. Comment je l'ai conçu ===== */}
-      {step && !caseStudies[p.slug]?.chapters && (
+      {step && !caseStudies[p.slug]?.chapters && !caseStudies[p.slug]?.tour && (
         <section className="pd-steps wrap">
           <h2>
             {en ? "How I built it, in " : "Comment je l’ai conçu, en "}

@@ -28,7 +28,19 @@ export function CaseStudyIntro({ slug, language }: Props) {
         {text.facts.map((fact) => (
           <div key={fact.label}>
             <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
+            {fact.tools ? (
+              // Les outils : le logo officiel puis le nom
+              <dd className="cs-tools">
+                {fact.tools.map((tool) => (
+                  <span key={tool.icon}>
+                    <Image src={`/icons/${tool.icon}.svg`} alt="" width={16} height={16} />
+                    {tool.name}
+                  </span>
+                ))}
+              </dd>
+            ) : (
+              <dd>{fact.value}</dd>
+            )}
           </div>
         ))}
       </dl>

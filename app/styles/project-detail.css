@@ -251,6 +251,28 @@
   font-weight: 500;
 }
 
+/* Les outils : une pastille par outil, avec son logo */
+.cs-facts .cs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cs-tools span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.cs-tools img {
+  width: 16px;
+  height: 16px;
+}
+
 /* Le point de départ : le texte à gauche, les objectifs à droite */
 .cs-context {
   display: grid;

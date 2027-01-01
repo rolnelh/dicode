@@ -8,7 +8,8 @@ import type { Language } from "@/components/language-provider";
 
 export type CaseStudyCopy = {
   /** Les repères affichés dans la bande sous l'en-tête : un intitulé et sa valeur */
-  facts: { label: string; value: string }[];
+  /** Les repères. « tools » : les outils, affichés avec leur logo (fichiers public/icons/<icon>.svg) */
+  facts: { label: string; value: string; tools?: Tool[] }[];
   /** Le point de départ : le besoin du client */
   context: string;
   /** Les objectifs du site */
@@ -19,6 +20,28 @@ export type CaseStudyCopy = {
 
 // Une image : son adresse, sa taille et son texte alternatif dans chaque langue
 type CaseImage = { src: string; width: number; height: number; alt: Record<Language, string> };
+
+// Un outil : son nom et le nom de son logo dans public/icons/
+type Tool = { name: string; icon: string };
+
+// Les outils de chaque projet, partagés entre le français et l'anglais
+const fiacreTools: Tool[] = [
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "React", icon: "react" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+];
+const gozemTools: Tool[] = [
+  { name: "HTML", icon: "html5" },
+  { name: "CSS", icon: "css" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+];
+const baobabTools: Tool[] = [
+  { name: "Figma", icon: "figma" },
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+];
 
 export type CaseStudy = {
   /** Le nom du client dans lib/testimonials.ts, pour afficher son avis (facultatif) */
@@ -43,7 +66,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Client", value: "Fiacre, photographe de portraits" },
           { label: "Mon rôle", value: "Maquette et développement" },
-          { label: "Outils", value: "Next.js, React, Tailwind CSS" },
+          { label: "Outils", value: "Next.js, React, Tailwind CSS", tools: fiacreTools },
           { label: "Année", value: "2026" },
         ],
         context:
@@ -78,7 +101,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Client", value: "Fiacre, portrait photographer" },
           { label: "My role", value: "Mockup and development" },
-          { label: "Tools", value: "Next.js, React, Tailwind CSS" },
+          { label: "Tools", value: "Next.js, React, Tailwind CSS", tools: fiacreTools },
           { label: "Year", value: "2026" },
         ],
         context:
@@ -191,7 +214,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Type", value: "Refonte personnelle, non officielle" },
           { label: "Mon rôle", value: "Design et intégration" },
-          { label: "Outils", value: "HTML, CSS, JavaScript, Tailwind CSS" },
+          { label: "Outils", value: "HTML, CSS, JavaScript, Tailwind CSS", tools: gozemTools },
           { label: "Année", value: "2025" },
         ],
         context:
@@ -220,7 +243,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Type", value: "Personal, unofficial redesign" },
           { label: "My role", value: "Design and front-end build" },
-          { label: "Tools", value: "HTML, CSS, JavaScript, Tailwind CSS" },
+          { label: "Tools", value: "HTML, CSS, JavaScript, Tailwind CSS", tools: gozemTools },
           { label: "Year", value: "2025" },
         ],
         context:
@@ -270,7 +293,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Type", value: "Projet personnel" },
           { label: "Mon rôle", value: "De la maquette à la réalisation" },
-          { label: "Outils", value: "Figma, Next.js, PostgreSQL, Tailwind CSS" },
+          { label: "Outils", value: "Figma, Next.js, PostgreSQL, Tailwind CSS", tools: baobabTools },
           { label: "Images", value: "Avatars et illustrations créés avec ChatGPT" },
           { label: "Année", value: "2026 · phase finale en cours" },
         ],
@@ -300,7 +323,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "My role", value: "From mockup to build" },
-          { label: "Tools", value: "Figma, Next.js, PostgreSQL, Tailwind CSS" },
+          { label: "Tools", value: "Figma, Next.js, PostgreSQL, Tailwind CSS", tools: baobabTools },
           { label: "Images", value: "Avatars and illustrations made with ChatGPT" },
           { label: "Year", value: "2026 · final phase in progress" },
         ],

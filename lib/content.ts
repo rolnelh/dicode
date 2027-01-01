@@ -230,7 +230,6 @@ export const projects: readonly Project[] = [
     kind: "screenshot",
     tags: ["React JS", "Tailwind CSS", "Laravel API", "MySQL"],
     url: "https://lexpo-gallery.vercel.app/",
-    note: "Captures réelles du site les 5 et 6 octobre 2026. Les chiffres et témoignages du site source ne sont pas des résultats vérifiés ici.",
     gallery: lexpoGallery,
     secondaryImage: {
       image: "/images/lexpo-page.jpg",

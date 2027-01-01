@@ -94,7 +94,6 @@ const englishProjects: Record<string, ProjectCopy> = {
       "L’Expo lets artisans put their showcase online and bring their work to the public, with a central dashboard. Visitors browse the work, visit workshops and talk with the artisans.",
     imageAlt: "Actual screenshot of L’Expo’s homepage, a digital gallery for artisans",
     tags: ["React JS", "Tailwind CSS", "Laravel API", "MySQL"],
-    note: "Real site screenshots taken on 5 and 6 October 2026. Source-site figures and testimonials have not been independently verified here.",
   },
   gozem: {
     category: "Independent redesign · Before / after",

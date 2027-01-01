@@ -121,7 +121,9 @@ test("L’Expo screenshots use natural proportions, readable captions and touch 
 test("the exported L’Expo detail uses the simplified layout", () => {
   const html = fs.readFileSync(buildPath("projets/lexpo/index.html"), "utf8").replaceAll("%2F", "/");
   assert.ok(html.includes("pd-intro"));
-  assert.ok(html.includes("pd-steps"));
+  // L’Expo est racontée en deux côtés (l’artisan, le visiteur) à la place du carrousel des étapes
+  assert.ok(html.includes("cs-side"));
+  assert.ok(!html.includes("pd-steps"));
   assert.ok(html.includes(lexpo.cover));
   const home = fs.readFileSync(buildPath("index.html"), "utf8");
   assert.doesNotMatch(home, /lexpo-gallery-title/);

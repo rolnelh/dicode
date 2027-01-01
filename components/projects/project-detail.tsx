@@ -22,6 +22,7 @@ import {
   CaseStudyIdentity,
   CaseStudyIntro,
   CaseStudyResults,
+  CaseStudySides,
   CaseStudyTour,
 } from "@/components/projects/project-case-study";
 
@@ -104,71 +105,76 @@ export function ProjectDetail({ project }: { project: Project }) {
       {/* Étude de cas : les repères et le point de départ */}
       <CaseStudyIntro slug={p.slug} language={language} />
 
-
       {/* Étude de cas racontée en chapitres : elle remplace le carrousel des étapes */}
       <CaseStudyChapters slug={p.slug} language={language} />
 
       {/* Étude de cas avec le parcours et la mosaïque de captures : elle remplace aussi le carrousel */}
       <CaseStudyTour slug={p.slug} language={language} />
 
+      {/* Étude de cas en deux côtés (l'artisan, le visiteur) : elle remplace aussi le carrousel */}
+      <CaseStudySides slug={p.slug} language={language} />
+
       {/* ===== 2. Comment je l'ai conçu ===== */}
-      {step && !caseStudies[p.slug]?.chapters && !caseStudies[p.slug]?.tour && (
-        <section className="pd-steps wrap">
-          <h2>
-            {en ? "How I built it, in " : "Comment je l’ai conçu, en "}
-            {steps.length} {en ? "steps" : "étapes"}
-          </h2>
+      {step &&
+        !caseStudies[p.slug]?.chapters &&
+        !caseStudies[p.slug]?.tour &&
+        !caseStudies[p.slug]?.sides && (
+          <section className="pd-steps wrap">
+            <h2>
+              {en ? "How I built it, in " : "Comment je l’ai conçu, en "}
+              {steps.length} {en ? "steps" : "étapes"}
+            </h2>
 
-          <div className="pd-step">
-            <div className="pd-step-text" key={step.title}>
-              <span className="pd-step-number">0{current + 1}</span>
-              {/* Une icône par étape pour remplir la carte : l'idée, la conception, la finition */}
-              <span className="pd-step-icon" aria-hidden="true">
-                {(() => {
-                  const StepIcon = [Lightbulb, PenTool, Sparkles][current % 3];
-                  return <StepIcon size={52} strokeWidth={1.4} />;
-                })()}
-              </span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+            <div className="pd-step">
+              <div className="pd-step-text" key={step.title}>
+                <span className="pd-step-number">0{current + 1}</span>
+                {/* Une icône par étape pour remplir la carte : l'idée, la conception, la finition */}
+                <span className="pd-step-icon" aria-hidden="true">
+                  {(() => {
+                    const StepIcon = [Lightbulb, PenTool, Sparkles][current % 3];
+                    return <StepIcon size={52} strokeWidth={1.4} />;
+                  })()}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <div className="pd-step-image">
+                <Image
+                  src={stepImage}
+                  alt=""
+                  width={1200}
+                  height={800}
+                  sizes="(max-width: 800px) 100vw, 700px"
+                />
+              </div>
             </div>
-            <div className="pd-step-image">
-              <Image
-                src={stepImage}
-                alt=""
-                width={1200}
-                height={800}
-                sizes="(max-width: 800px) 100vw, 700px"
-              />
-            </div>
-          </div>
 
-          <div className="pd-steps-bottom">
-            <div className="pd-nav">
-              <button
-                type="button"
-                onClick={() => goTo(current - 1)}
-                aria-label={en ? "Previous step" : "Étape précédente"}
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <button
-                type="button"
-                className="dark"
-                onClick={() => goTo(current + 1)}
-                aria-label={en ? "Next step" : "Étape suivante"}
-              >
-                <ArrowRight size={16} />
-              </button>
+            <div className="pd-steps-bottom">
+              <div className="pd-nav">
+                <button
+                  type="button"
+                  onClick={() => goTo(current - 1)}
+                  aria-label={en ? "Previous step" : "Étape précédente"}
+                >
+                  <ArrowLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  className="dark"
+                  onClick={() => goTo(current + 1)}
+                  aria-label={en ? "Next step" : "Étape suivante"}
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+              {!caseStudies[p.slug] && (
+                <Link href="/contact" className="pd-contact">
+                  {text.contact}
+                </Link>
+              )}
             </div>
-            {!caseStudies[p.slug] && (
-              <Link href="/contact" className="pd-contact">
-                {text.contact}
-              </Link>
-            )}
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
       {/* Étude de cas : l'identité visuelle */}
       <CaseStudyIdentity slug={p.slug} language={language} />

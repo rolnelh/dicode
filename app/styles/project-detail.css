@@ -862,7 +862,89 @@
 }
 
 /* Tablette et téléphone : tout sur une colonne */
+/* Deux côtés du même projet, en miroir */
+.cs-sides {
+  display: grid;
+  gap: 96px;
+  margin-top: 96px;
+}
+.cs-side {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 56px;
+  align-items: center;
+}
+/* Le deuxième côté : l'image passe à gauche */
+.cs-side:nth-child(even) .cs-side-text {
+  order: 2;
+}
+.cs-side h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.15;
+}
+.cs-side ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-side li {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  border-left: 3px solid #ef9f27; /* l'orange doré de L'Expo */
+}
+.cs-side li span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+/* Les captures : la deuxième est plus petite et chevauche la première */
+.cs-side-shots {
+  position: relative;
+  padding-bottom: 16%;
+}
+.cs-side-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -30px rgb(17 17 17 / 35%);
+}
+/* La petite capture garde le haut de la page, au même format pour toutes */
+.cs-side-shots img:nth-child(2) {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 44%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.cs-side:nth-child(even) .cs-side-shots img:nth-child(2) {
+  right: auto;
+  left: -2%;
+}
+
 @media (max-width: 860px) {
+  .cs-sides {
+    gap: 64px;
+    margin-top: 64px;
+  }
+  .cs-side {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .cs-side:nth-child(even) .cs-side-text {
+    order: 0;
+  }
+  .cs-side-shots img:nth-child(2),
+  .cs-side:nth-child(even) .cs-side-shots img:nth-child(2) {
+    right: 0;
+    left: auto;
+  }
   .cs-context,
   .cs-identity,
   .cs-compare,

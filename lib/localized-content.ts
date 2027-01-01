@@ -91,9 +91,9 @@ const englishProjects: Record<string, ProjectCopy> = {
     category: "Digital gallery · Artisans",
     summary: "A digital showcase that brings artisans’ skills to a wider audience.",
     description:
-      "L’Expo presents artisans’ creations and catalogues in an online gallery. The project focuses on discovering talent, showcasing products and offering a clear first step to create a storefront.",
+      "L’Expo lets artisans put their showcase online and bring their work to the public, with a central dashboard. Visitors browse the work, visit workshops and talk with the artisans.",
     imageAlt: "Actual screenshot of L’Expo’s homepage, a digital gallery for artisans",
-    tags: ["React JS", "Tailwind CSS", "Laravel API"],
+    tags: ["React JS", "Tailwind CSS", "Laravel API", "MySQL"],
     note: "Real site screenshots taken on 5 and 6 October 2026. Source-site figures and testimonials have not been independently verified here.",
   },
   gozem: {

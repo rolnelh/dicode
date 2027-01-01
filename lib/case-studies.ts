@@ -45,6 +45,12 @@ const mefolioTools: Tool[] = [
   { name: "MySQL", icon: "mysql" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
 ];
+const lexpoTools: Tool[] = [
+  { name: "React", icon: "react" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+  { name: "Laravel", icon: "laravel" },
+  { name: "MySQL", icon: "mysql" },
+];
 const baobabTools: Tool[] = [
   { name: "Figma", icon: "figma" },
   { name: "Next.js", icon: "nextdotjs" },
@@ -73,6 +79,14 @@ export type CaseStudy = {
   journeyImage?: CaseImage;
   /** Une mosaïque de captures : la première prend deux colonnes */
   tour?: (CaseImage & { caption: Record<Language, string>; wide?: boolean })[];
+  /** Deux côtés du même projet (par exemple l'artisan et le visiteur) : chaque côté a un titre,
+   * trois points courts et une ou deux captures. Les côtés s'affichent en miroir. */
+  sides?: {
+    eyebrow: Record<Language, string>;
+    title: Record<Language, string>;
+    points: { title: Record<Language, string>; text: Record<Language, string> }[];
+    images: CaseImage[];
+  }[];
   /** La présentation des maquettes mobiles : une phrase forte, deux points clés, les écrans côte à côte
    * et une ligne de conclusion. Tous les textes existent en français et en anglais. */
   showcase?: {
@@ -586,6 +600,142 @@ export const caseStudies: Record<string, CaseStudy> = {
           "Put African talent and their projects first",
           "Connect creatives with recruiters through missions",
           "Keep a community alive with challenges and rankings",
+        ],
+        results: [],
+      },
+    },
+  },
+  lexpo: {
+    sides: [
+      {
+        eyebrow: { fr: "Côté artisan", en: "For artisans" },
+        title: {
+          fr: "Exposer et tout gérer au même endroit",
+          en: "Show your work and manage it all in one place",
+        },
+        points: [
+          {
+            title: { fr: "Sa vitrine en ligne", en: "An online showcase" },
+            text: {
+              fr: "Exposer ses créations en quelques clics.",
+              en: "Show your creations in a few clicks.",
+            },
+          },
+          {
+            title: { fr: "Un tableau de bord centralisé", en: "A central dashboard" },
+            text: {
+              fr: "Les vues, les demandes de contact et les créations réunies.",
+              en: "Views, contact requests and creations together.",
+            },
+          },
+          {
+            title: { fr: "Des formules adaptées", en: "Plans that fit" },
+            text: {
+              fr: "Une offre gratuite pour débuter, d’autres pour aller plus loin.",
+              en: "A free plan to start, others to go further.",
+            },
+          },
+        ],
+        images: [
+          {
+            src: "/images/lexpo/dashboard.jpg",
+            width: 1165,
+            height: 747,
+            alt: {
+              fr: "Tableau de bord L’Expo : vues totales, demandes de contact et créations exposées",
+              en: "L’Expo dashboard: total views, contact requests and creations on display",
+            },
+          },
+          {
+            src: "/images/lexpo/dashboard-plans.jpg",
+            width: 1165,
+            height: 1099,
+            alt: {
+              fr: "Les formules d’abonnement L’Expo dans le tableau de bord de l’artisan",
+              en: "L’Expo subscription plans in the artisan dashboard",
+            },
+          },
+        ],
+      },
+      {
+        eyebrow: { fr: "Côté visiteur", en: "For visitors" },
+        title: {
+          fr: "Découvrir les œuvres et leurs auteurs",
+          en: "Discover the work and the people behind it",
+        },
+        points: [
+          {
+            title: { fr: "Parcourir les œuvres", en: "Browse the work" },
+            text: {
+              fr: "Par catégorie, avec une recherche dès l’accueil.",
+              en: "By category, with search right on the homepage.",
+            },
+          },
+          {
+            title: { fr: "Visiter un atelier", en: "Visit a workshop" },
+            text: {
+              fr: "Chaque artisan a sa vitrine, sa ville et sa spécialité.",
+              en: "Each artisan has a showcase, a city and a craft.",
+            },
+          },
+          {
+            title: { fr: "Échanger avec l’artisan", en: "Talk to the artisan" },
+            text: {
+              fr: "Des commentaires, et une messagerie en cours de développement.",
+              en: "Comments, with messaging on the way.",
+            },
+          },
+        ],
+        images: [
+          {
+            src: "/images/lexpo/explorer-mode-lin.jpg",
+            width: 1165,
+            height: 909,
+            alt: {
+              fr: "Page « Le meilleur du savoir-faire artisanal » : recherche, catégories et créations de la catégorie Mode & Lin",
+              en: "“The best of artisan craft” page: search, categories and creations in the Fashion & Linen category",
+            },
+          },
+          {
+            src: "/images/lexpo/artisans.jpg",
+            width: 1165,
+            height: 747,
+            alt: {
+              fr: "Page « Découvrez nos Artisans » : recherche, filtres par métier et cartes d’artisans",
+              en: "“Meet our artisans” page: search, craft filters and artisan cards",
+            },
+          },
+        ],
+      },
+    ],
+    copy: {
+      fr: {
+        facts: [
+          { label: "Type", value: "Projet personnel" },
+          { label: "Mon rôle", value: "De la maquette au code" },
+          { label: "Outils", value: "React, Tailwind CSS, Laravel, MySQL", tools: lexpoTools },
+        ],
+        context:
+          "Les artisans créent de belles œuvres, mais peu ont un lieu pour les montrer au public. L’Expo leur donne une vitrine en ligne et un tableau de bord pour tout gérer.",
+        goals: [
+          "Donner à chaque artisan sa vitrine en ligne",
+          "Faire connaître leurs œuvres au public",
+          "Permettre aux visiteurs d’échanger avec eux",
+        ],
+        results: [],
+      },
+      en: {
+        facts: [
+          { label: "Type", value: "Personal project" },
+          { label: "My role", value: "From mockup to code" },
+          { label: "Tools", value: "React, Tailwind CSS, Laravel, MySQL", tools: lexpoTools },
+        ],
+        context:
+          "Artisans make beautiful work, but few have a place to show it to the public. L’Expo gives them an online showcase and a dashboard to manage everything.",
+        goals: [
+          "Give every artisan an online showcase",
+          "Bring their work to the public",
+          "Let visitors talk with them",
         ],
         results: [],
       },

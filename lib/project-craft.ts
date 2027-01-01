@@ -669,7 +669,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
     },
   },
   lexpo: {
-    technologies: ["React JS", "Tailwind CSS", "Laravel API"],
+    technologies: ["React JS", "Tailwind CSS", "Laravel API", "MySQL"],
     fonts: [
       {
         name: "Fredoka",
@@ -755,7 +755,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
     ],
     copy: {
       fr: {
-        role: "Développement front-end et API",
+        role: "De la maquette au code",
         design: [
           {
             title: "Mettre l’artisanat en valeur",
@@ -775,7 +775,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
         paletteNote: "Couleurs relevées dans les styles de la page publique.",
       },
       en: {
-        role: "Front-end and API development",
+        role: "From mockup to code",
         design: [
           {
             title: "Showcasing craftsmanship",

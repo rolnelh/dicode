@@ -104,6 +104,46 @@ export function CaseStudyChapters({ slug, language }: Props) {
   );
 }
 
+// 1 quater. Deux côtés du même projet, en miroir (par exemple L'Expo : l'artisan, puis le visiteur)
+export function CaseStudySides({ slug, language }: Props) {
+  const sides = caseStudies[slug]?.sides;
+  if (!sides) return null;
+
+  return (
+    <div className="cs-sides wrap">
+      {sides.map((side, index) => (
+        <section key={side.eyebrow.fr} className="cs-side" aria-labelledby={`cs-side-${index}`}>
+          <div className="cs-side-text">
+            <p className="cs-eyebrow">{side.eyebrow[language]}</p>
+            <h2 id={`cs-side-${index}`}>{side.title[language]}</h2>
+            <ul>
+              {side.points.map((point) => (
+                <li key={point.title.fr}>
+                  <strong>{point.title[language]}</strong>
+                  <span>{point.text[language]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Une grande capture, et une deuxième posée en décalé par-dessus */}
+          <div className="cs-side-shots">
+            {side.images.map((shot) => (
+              <Image
+                key={shot.src}
+                src={shot.src}
+                alt={shot.alt[language]}
+                width={shot.width}
+                height={shot.height}
+                sizes="(max-width: 860px) 100vw, 640px"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 // 1 ter. Le parcours de l'utilisateur en étapes courtes, puis une mosaïque de captures (par exemple Mefolio)
 const journeyIcons = { user: UserPlus, upload: Upload, target: Target, briefcase: Briefcase };
 

@@ -66,6 +66,44 @@ export function CaseStudyIntro({ slug, language }: Props) {
   );
 }
 
+// 1 bis. Le récit en chapitres (par exemple Baobab) : une capture et un texte par chapitre,
+// l'image passe à gauche puis à droite, comme les pages d'un livre
+export function CaseStudyChapters({ slug, language }: Props) {
+  const study = caseStudies[slug];
+  if (!study?.chapters) return null;
+  const en = language === "en";
+  const count = study.chapters.length;
+
+  return (
+    <section className="cs-story wrap" aria-labelledby="cs-story-title">
+      <p className="cs-eyebrow">{en ? "The reader’s journey" : "Le parcours du lecteur"}</p>
+      <h2 id="cs-story-title">
+        {en ? `A reading journey, in ${count} chapters` : `Une lecture en ${count} chapitres`}
+      </h2>
+      <ol className="cs-chapters">
+        {study.chapters.map((chapter, index) => (
+          <li key={chapter.image.src} className={index % 2 === 1 ? "is-flipped" : undefined}>
+            <div className="cs-chapter-text">
+              <span className="cs-chapter-number">
+                {en ? "Chapter" : "Chapitre"} {index + 1}
+              </span>
+              <h3>{chapter.title[language]}</h3>
+              <p>{chapter.text[language]}</p>
+            </div>
+            <Image
+              src={chapter.image.src}
+              alt={chapter.image.alt[language]}
+              width={chapter.image.width}
+              height={chapter.image.height}
+              sizes="(max-width: 860px) 100vw, 700px"
+            />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 // 2. L'identité visuelle : la palette, les polices, puis la maquette complète
 export function CaseStudyIdentity({ slug, language }: Props) {
   const study = caseStudies[slug];
@@ -138,19 +176,35 @@ export function CaseStudyResults({ slug, language }: Props) {
   const en = language === "en";
   const review = testimonials.find((t) => t.name === study.testimonial);
   const compare = study.beforeAfter;
+  // Pas de cartes de résultat, seulement la suite du projet (par exemple Baobab)
+  const onlyNext = text.results.length === 0 && !compare && Boolean(study.followUp);
 
   return (
     <section className="cs-results wrap" aria-labelledby="cs-results-title">
-      <p className="cs-eyebrow">{en ? "Result" : "Résultat"}</p>
+      <p className="cs-eyebrow">{onlyNext ? (en ? "Next" : "Et ensuite") : en ? "Result" : "Résultat"}</p>
       <h2 id="cs-results-title">
-        {compare ? (en ? "Before / after" : "Avant / après") : en ? "What the website brings" : "Ce que le site apporte"}
+        {compare
+          ? en
+            ? "Before / after"
+            : "Avant / après"
+          : onlyNext
+            ? en
+              ? "What comes next"
+              : "La suite du projet"
+            : en
+              ? "What the website brings"
+              : "Ce que le site apporte"}
       </h2>
 
       {/* Pour une refonte : les deux accueils côte à côte, et un lien vers chaque page entière */}
       {compare && (
         <div className="cs-compare">
           {[
-            { image: compare.before, full: compare.beforeFull, label: en ? "Official website" : "Site officiel" },
+            {
+              image: compare.before,
+              full: compare.beforeFull,
+              label: en ? "Official website" : "Site officiel",
+            },
             { image: compare.after, full: compare.afterFull, label: en ? "My redesign" : "Ma refonte" },
           ].map((side, index) => (
             <figure key={side.image.src} className={index === 1 ? "is-after" : undefined}>
@@ -163,7 +217,8 @@ export function CaseStudyResults({ slug, language }: Props) {
                 sizes="(max-width: 800px) 100vw, 560px"
               />
               <a href={side.full} target="_blank" rel="noopener noreferrer">
-                {en ? "See the full page" : "Voir la page entière"} <ArrowUpRight size={14} aria-hidden="true" />
+                {en ? "See the full page" : "Voir la page entière"}{" "}
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </figure>
           ))}
@@ -173,7 +228,9 @@ export function CaseStudyResults({ slug, language }: Props) {
       {/* Quelques sections du site, deux par ligne */}
       {study.sections && (
         <>
-          <h3 className="cs-sections-title">{en ? "A few sections of the website" : "Quelques sections du site"}</h3>
+          <h3 className="cs-sections-title">
+            {en ? "A few sections of the website" : "Quelques sections du site"}
+          </h3>
           <div className="cs-sections">
             {study.sections.map((section) => (
               <figure key={section.src}>
@@ -191,23 +248,25 @@ export function CaseStudyResults({ slug, language }: Props) {
         </>
       )}
 
-      <ul className="cs-result-cards">
-        {text.results.map((result) => (
-          <li key={result.title} className={result.image ? "has-image" : undefined}>
-            <h3>{result.title}</h3>
-            <p>{result.text}</p>
-            {result.image && (
-              <Image
-                src={result.image.src}
-                alt={result.image.alt}
-                width={result.image.width}
-                height={result.image.height}
-                sizes="(max-width: 800px) 100vw, 400px"
-              />
-            )}
-          </li>
-        ))}
-      </ul>
+      {text.results.length > 0 && (
+        <ul className="cs-result-cards">
+          {text.results.map((result) => (
+            <li key={result.title} className={result.image ? "has-image" : undefined}>
+              <h3>{result.title}</h3>
+              <p>{result.text}</p>
+              {result.image && (
+                <Image
+                  src={result.image.src}
+                  alt={result.image.alt}
+                  width={result.image.width}
+                  height={result.image.height}
+                  sizes="(max-width: 800px) 100vw, 400px"
+                />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* L'avis du client, recopié tel quel depuis lib/testimonials.ts */}
       {review && (

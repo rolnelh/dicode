@@ -52,6 +52,8 @@ export type CaseStudy = {
   beforeAfter?: { before: CaseImage; after: CaseImage; beforeFull: string; afterFull: string };
   /** Quelques sections du site, chacune avec une légende courte */
   sections?: (CaseImage & { caption: Record<Language, string> })[];
+  /** Un récit en chapitres, à la place du carrousel des étapes : chaque chapitre a une capture et un texte */
+  chapters?: { image: CaseImage; title: Record<Language, string>; text: Record<Language, string> }[];
   /** La suite du projet : une carte qui mène vers un autre projet lié (par exemple l'application mobile) */
   followUp?: { href: string; image: CaseImage; title: Record<Language, string>; text: Record<Language, string> };
   copy: Record<Language, CaseStudyCopy>;
@@ -271,21 +273,87 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
   },
   baobab: {
+    chapters: [
+      {
+        image: {
+          src: "/images/baobab/univers.webp",
+          width: 1600,
+          height: 1151,
+          alt: {
+            fr: "Deux sections de l’accueil Baobab : quatre enfants réunis sous le titre « Le plus beau des pouvoirs ? Être ensemble. », puis l’espace parents « Aujourd’hui lecteur. Demain, héros de sa BD. »",
+            en: "Two Baobab homepage sections: four children under the headline “The greatest power? Being together.”, then the parents’ area “A reader today. The hero of their comic tomorrow.”",
+          },
+        },
+        title: { fr: "Entrer dans l’univers", en: "Stepping into the universe" },
+        text: {
+          fr: "L’accueil raconte une histoire avant de présenter un catalogue : Léo, Mia, Nolan et Élia, quatre amis et un vieux baobab sur la colline. Plus bas, un espace parle aux parents : « Aujourd’hui lecteur. Demain, héros de sa BD. »",
+          en: "The homepage tells a story before showing a catalogue: Léo, Mia, Nolan and Élia, four friends and an old baobab on the hill. Further down, a space speaks to parents: “A reader today. The hero of their comic tomorrow.”",
+        },
+      },
+      {
+        image: {
+          src: "/images/baobab/catalogue.webp",
+          width: 1600,
+          height: 1052,
+          alt: {
+            fr: "Catalogue Baobab « À chaque lecteur, son aventure. » : filtres par lecteur et par genre, puis trois BD avec leur couverture",
+            en: "Baobab catalogue “To every reader, their adventure.”: filters by reader and genre, then three comics with their covers",
+          },
+        },
+        title: { fr: "Choisir son aventure", en: "Choosing an adventure" },
+        text: {
+          fr: "Le catalogue se filtre deux fois : par lecteur (enfants, ados, adultes) et par genre (fantastique, amitié, romance, humour). Chaque BD montre sa couverture, son tome et une phrase d’accroche.",
+          en: "The catalogue can be filtered twice: by reader (children, teens, adults) and by genre (fantasy, friendship, romance, humour). Each comic shows its cover, its volume and a one-line hook.",
+        },
+      },
+      {
+        image: {
+          src: "/images/baobab/coin-lecture.webp",
+          width: 1600,
+          height: 1000,
+          alt: {
+            fr: "Le coin lecture de la BD « Les Gardiens du Baobab » : résumé à gauche, couverture et fiche des héros à droite",
+            en: "The reading corner for the comic “Les Gardiens du Baobab”: summary on the left, cover and character sheet on the right",
+          },
+        },
+        title: { fr: "Feuilleter avant de commander", en: "Browsing before ordering" },
+        text: {
+          fr: "Le coin lecture ouvre une BD en grand : le résumé, la couverture, la fiche des héros et les planches en carrousel. Le bouton « Commander cette BD » reste à portée de main.",
+          en: "The reading corner opens a comic in full: the summary, the cover, the character sheet and the pages in a carousel. The “Order this comic” button stays within reach.",
+        },
+      },
+      {
+        image: {
+          src: "/images/baobab/bd-personnalisee.webp",
+          width: 1600,
+          height: 1000,
+          alt: {
+            fr: "Fenêtre « Ma BD personnalisée » : prénom du personnage, lecteur, univers et précisions",
+            en: "“My personalised comic” window: character’s first name, reader, universe and details",
+          },
+        },
+        title: { fr: "Devenir le héros", en: "Becoming the hero" },
+        text: {
+          fr: "La BD personnalisée tient en quatre questions : le prénom du personnage, le lecteur, l’univers et les envies. Une note précise que le tarif reste à confirmer : la commande fait partie de la phase finale.",
+          en: "The personalised comic comes down to four questions: the character’s first name, the reader, the universe and any wishes. A note says the price is still to be confirmed: ordering is part of the final phase.",
+        },
+      },
+    ],
     followUp: {
       href: "/projets/baobab-app",
       image: {
-        src: "/images/baobab-app/connexion.webp",
-        width: 1315,
-        height: 1197,
+        src: "/images/baobab-app/parcours.webp",
+        width: 1536,
+        height: 1024,
         alt: {
-          fr: "Maquettes des écrans de connexion et d’inscription de l’application Baobab",
-          en: "Mockups of the Baobab app sign-in and sign-up screens",
+          fr: "Maquettes de l’application Baobab : choix des catégories, bibliothèque, téléchargement en cours et BD prête hors connexion",
+          en: "Baobab app mockups: choosing categories, library, download in progress and a comic ready offline",
         },
       },
-      title: { fr: "Et ensuite : l’application mobile", en: "Next: the mobile app" },
+      title: { fr: "L’application mobile Baobab", en: "The Baobab mobile app" },
       text: {
-        fr: "L’univers Baobab continue sur mobile : choisir ses histoires, lire et télécharger ses BD. La conception est en cours.",
-        en: "The Baobab universe continues on mobile: choosing stories, reading and downloading comics. The design is in progress.",
+        fr: "Chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur. L’application ira plus loin : choisir ses histoires, suivre sa lecture et garder ses BD hors connexion. Sa conception est en cours.",
+        en: "Every comic can be downloaded as a PDF and read on a phone, tablet or computer. The app will go further: choosing stories, tracking reading and keeping comics offline. It is being designed.",
       },
     },
     copy: {
@@ -304,20 +372,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           "Offrir aux parents un parcours qui leur est dédié",
           "Rendre la commande d’une BD personnalisée facile à trouver",
         ],
-        results: [
-          {
-            title: "Lire partout",
-            text: "Chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur.",
-          },
-          {
-            title: "La BD personnalisée à portée de clic",
-            text: "Dès l’accueil, un bouton dédié mène à la commande d’une BD dont on devient le héros.",
-          },
-          {
-            title: "Un parcours pour les parents",
-            text: "Une partie du site s’adresse directement aux parents, pour les aider à choisir une BD pour leur enfant.",
-          },
-        ],
+        results: [],
       },
       en: {
         facts: [
@@ -334,20 +389,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           "Give parents a journey of their own",
           "Make ordering a personalised comic easy to find",
         ],
-        results: [
-          {
-            title: "Read anywhere",
-            text: "Every comic can be downloaded as a PDF and read on a phone, tablet or computer.",
-          },
-          {
-            title: "The personalised comic one click away",
-            text: "From the homepage, a dedicated button leads to ordering a comic in which you become the hero.",
-          },
-          {
-            title: "A journey for parents",
-            text: "One part of the website speaks directly to parents, to help them choose a comic for their child.",
-          },
-        ],
+        results: [],
       },
     },
   },

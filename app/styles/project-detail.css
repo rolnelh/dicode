@@ -386,6 +386,57 @@
   color: var(--muted);
 }
 
+/* Le récit en chapitres : un fond crème, l'image passe à gauche puis à droite */
+.cs-story {
+  margin-top: 40px;
+  padding: 48px 40px;
+  border-radius: 32px;
+  background: #faf6ec; /* le crème de Baobab */
+}
+.cs-story > h2 {
+  margin: 0 0 36px;
+}
+.cs-chapters {
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-chapters li {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 40px;
+}
+/* Un chapitre sur deux : l'image à gauche, le texte à droite */
+.cs-chapters li.is-flipped .cs-chapter-text {
+  order: 2;
+}
+.cs-chapters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgb(20 60 52 / 14%);
+}
+.cs-chapter-number {
+  font-family: var(--font-hand), cursive;
+  font-size: 1.6rem;
+  color: #e8803c; /* l'orange de Baobab */
+}
+.cs-chapter-text h3 {
+  margin: 4px 0 10px;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #143c34; /* le vert forêt de Baobab */
+}
+.cs-chapter-text p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
 /* Sans maquette : l'identité visuelle sur toute la largeur */
 .cs-identity.is-compact {
   grid-template-columns: 1fr;
@@ -616,11 +667,22 @@
   .cs-context,
   .cs-identity,
   .cs-compare,
+  .cs-chapters li,
   .cs-sections,
   .cs-next,
   .cs-result-cards,
   .cs-result-cards:not(:has(.has-image)) {
     grid-template-columns: 1fr;
+  }
+  /* Sur mobile : le texte du chapitre toujours avant l'image, et moins de marge */
+  .cs-chapters li.is-flipped .cs-chapter-text {
+    order: 0;
+  }
+  .cs-chapters li {
+    gap: 18px;
+  }
+  .cs-story {
+    padding: 32px 18px;
   }
   .cs-result-cards li.has-image {
     grid-row: auto;

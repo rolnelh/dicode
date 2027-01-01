@@ -437,6 +437,114 @@
   line-height: 1.7;
 }
 
+/* La présentation des maquettes mobiles (modèle : phrase forte, points clés, écrans, conclusion) */
+.cs-showcase {
+  margin-top: 8px;
+}
+.cs-showcase-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.cs-showcase-statement {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+/* Les deux points clés, décalés vers la droite */
+.cs-showcase-features {
+  display: grid;
+  gap: 18px;
+  max-width: 440px;
+  margin: 36px 0 44px auto;
+  margin-right: 12%;
+}
+.cs-showcase-features dt {
+  font-weight: 500;
+}
+.cs-showcase-features dd {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* Les trois écrans côte à côte */
+.cs-screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-screens figure {
+  margin: 0;
+}
+.cs-screen-card {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px 0;
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 4 / 5;
+}
+/* Un dégradé différent par carte, dans les couleurs de Baobab */
+.cs-screens li:nth-child(1) .cs-screen-card {
+  background: linear-gradient(160deg, #fdf0dc, #f8c999);
+}
+.cs-screens li:nth-child(2) .cs-screen-card {
+  background: linear-gradient(160deg, #eef3ea, #b9cdb0);
+}
+.cs-screens li:nth-child(3) .cs-screen-card {
+  background: linear-gradient(160deg, #fbf3ea, #e9b98f);
+}
+.cs-screen-card img {
+  display: block;
+  width: 78%;
+  height: auto;
+  align-self: start;
+  filter: drop-shadow(0 18px 30px rgb(20 60 52 / 22%));
+}
+.cs-screens figcaption {
+  padding: 10px 4px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+/* La conclusion : un mot en grand, une phrase, et le lien vers le projet */
+.cs-showcase-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.cs-showcase-bottom p {
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+  margin: 0;
+}
+.cs-showcase-bottom strong {
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 500;
+}
+.cs-showcase-bottom span {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.cs-showcase-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
 /* Sans maquette : l'identité visuelle sur toute la largeur */
 .cs-identity.is-compact {
   grid-template-columns: 1fr;
@@ -673,6 +781,18 @@
   .cs-result-cards,
   .cs-result-cards:not(:has(.has-image)) {
     grid-template-columns: 1fr;
+  }
+  /* Sur mobile : les écrans défilent de côté, les points clés reprennent toute la largeur */
+  .cs-screens {
+    grid-template-columns: repeat(3, 72%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .cs-screens li {
+    scroll-snap-align: start;
+  }
+  .cs-showcase-features {
+    margin: 24px 0 28px;
   }
   /* Sur mobile : le texte du chapitre toujours avant l'image, et moins de marge */
   .cs-chapters li.is-flipped .cs-chapter-text {

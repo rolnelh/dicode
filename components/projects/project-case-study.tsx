@@ -177,7 +177,8 @@ export function CaseStudyResults({ slug, language }: Props) {
   const review = testimonials.find((t) => t.name === study.testimonial);
   const compare = study.beforeAfter;
   // Pas de cartes de résultat, seulement la suite du projet (par exemple Baobab)
-  const onlyNext = text.results.length === 0 && !compare && Boolean(study.followUp);
+  const onlyNext = text.results.length === 0 && !compare && Boolean(study.followUp || study.showcase);
+  const show = study.showcase;
 
   return (
     <section className="cs-results wrap" aria-labelledby="cs-results-title">
@@ -277,6 +278,54 @@ export function CaseStudyResults({ slug, language }: Props) {
             <b>{review.name}</b> · {review.role[language]}
           </figcaption>
         </figure>
+      )}
+
+      {/* La présentation des maquettes mobiles : phrase forte, points clés, écrans, conclusion */}
+      {show && (
+        <div className="cs-showcase">
+          <p className="cs-showcase-eyebrow">{show.eyebrow[language]}</p>
+          <h3 className="cs-showcase-statement">{show.statement[language]}</h3>
+
+          <dl className="cs-showcase-features">
+            {show.features.map((feature) => (
+              <div key={feature.title.fr}>
+                <dt>{feature.title[language]}</dt>
+                <dd>{feature.text[language]}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Les écrans côte à côte, chacun sur une carte en dégradé */}
+          <ul className="cs-screens">
+            {show.screens.map((screen) => (
+              <li key={screen.src}>
+                <figure>
+                  <div className="cs-screen-card">
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt[language]}
+                      width={screen.width}
+                      height={screen.height}
+                      sizes="(max-width: 860px) 70vw, 280px"
+                    />
+                  </div>
+                  <figcaption>{screen.caption[language]}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+
+          <div className="cs-showcase-bottom">
+            <p>
+              <strong>{show.highlight.value}</strong>
+              <span>{show.highlight.text[language]}</span>
+            </p>
+            <Link href={show.href}>
+              {en ? "See the app project" : "Voir le projet de l’application"}{" "}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       )}
 
       {/* La suite du projet : une carte cliquable vers le projet lié */}

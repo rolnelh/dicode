@@ -54,6 +54,16 @@ export type CaseStudy = {
   sections?: (CaseImage & { caption: Record<Language, string> })[];
   /** Un récit en chapitres, à la place du carrousel des étapes : chaque chapitre a une capture et un texte */
   chapters?: { image: CaseImage; title: Record<Language, string>; text: Record<Language, string> }[];
+  /** La présentation des maquettes mobiles : une phrase forte, deux points clés, les écrans côte à côte
+   * et une ligne de conclusion. Tous les textes existent en français et en anglais. */
+  showcase?: {
+    href: string;
+    eyebrow: Record<Language, string>;
+    statement: Record<Language, string>;
+    features: { title: Record<Language, string>; text: Record<Language, string> }[];
+    screens: (CaseImage & { caption: Record<Language, string> })[];
+    highlight: { value: string; text: Record<Language, string> };
+  };
   /** La suite du projet : une carte qui mène vers un autre projet lié (par exemple l'application mobile) */
   followUp?: { href: string; image: CaseImage; title: Record<Language, string>; text: Record<Language, string> };
   copy: Record<Language, CaseStudyCopy>;
@@ -339,21 +349,67 @@ export const caseStudies: Record<string, CaseStudy> = {
         },
       },
     ],
-    followUp: {
+    showcase: {
       href: "/projets/baobab-app",
-      image: {
-        src: "/images/baobab-app/parcours.webp",
-        width: 1536,
-        height: 1024,
-        alt: {
-          fr: "Maquettes de l’application Baobab : choix des catégories, bibliothèque, téléchargement en cours et BD prête hors connexion",
-          en: "Baobab app mockups: choosing categories, library, download in progress and a comic ready offline",
-        },
+      eyebrow: { fr: "Application mobile · conception en cours", en: "Mobile app · design in progress" },
+      statement: {
+        fr: "Emporter l’univers Baobab partout : choisir ses histoires, suivre sa lecture et garder ses BD, même sans connexion.",
+        en: "Taking the Baobab universe everywhere: choosing stories, tracking reading and keeping comics, even offline.",
       },
-      title: { fr: "L’application mobile Baobab", en: "The Baobab mobile app" },
-      text: {
-        fr: "Chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur. L’application ira plus loin : choisir ses histoires, suivre sa lecture et garder ses BD hors connexion. Sa conception est en cours.",
-        en: "Every comic can be downloaded as a PDF and read on a phone, tablet or computer. The app will go further: choosing stories, tracking reading and keeping comics offline. It is being designed.",
+      features: [
+        {
+          title: { fr: "Choisir son histoire", en: "Choosing a story" },
+          text: {
+            fr: "Les catégories prennent la forme de grandes pastilles illustrées. Celle qu’on choisit s’entoure d’orange, puis un seul bouton mène aux BD.",
+            en: "Categories appear as large illustrated badges. The chosen one is circled in orange, then a single button leads to the comics.",
+          },
+        },
+        {
+          title: { fr: "Lire même sans réseau", en: "Reading without a connection" },
+          text: {
+            fr: "La bibliothèque montre où l’on en est. Le téléchargement s’affiche avec sa barre de progression, puis confirme que la BD est prête hors connexion.",
+            en: "The library shows reading progress. The download appears with its progress bar, then confirms the comic is ready offline.",
+          },
+        },
+      ],
+      screens: [
+        {
+          src: "/images/baobab-app/ecran-categories.webp",
+          width: 880,
+          height: 1788,
+          alt: {
+            fr: "Écran « Quelle histoire te fait envie ? » : six catégories illustrées, Aventure entourée d’orange",
+            en: "“Which story do you fancy?” screen: six illustrated categories, Adventure circled in orange",
+          },
+          caption: { fr: "Le choix des catégories", en: "Choosing categories" },
+        },
+        {
+          src: "/images/baobab-app/ecran-telechargement.webp",
+          width: 860,
+          height: 1788,
+          alt: {
+            fr: "Écran « Ma bibliothèque » avec un panneau « Téléchargement en cours » à 42 %",
+            en: "“My library” screen with a “Download in progress” panel at 42%",
+          },
+          caption: { fr: "La bibliothèque et le téléchargement", en: "The library and the download" },
+        },
+        {
+          src: "/images/baobab-app/ecran-bd-prete.webp",
+          width: 876,
+          height: 1788,
+          alt: {
+            fr: "Écran « Ta BD est prête ! » avec le bouton « Lire maintenant »",
+            en: "“Your comic is ready!” screen with the “Read now” button",
+          },
+          caption: { fr: "La BD prête hors connexion", en: "The comic ready offline" },
+        },
+      ],
+      highlight: {
+        value: "PDF",
+        text: {
+          fr: "Sur le site, chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur. L’application prolonge cette lecture.",
+          en: "On the website, every comic can be downloaded as a PDF and read on a phone, tablet or computer. The app extends that reading.",
+        },
       },
     },
     copy: {

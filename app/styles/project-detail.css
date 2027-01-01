@@ -446,20 +446,18 @@
   font-size: 0.8rem;
   color: var(--muted);
 }
-.cs-showcase-statement {
+.cs-results > .cs-showcase-statement {
   max-width: 760px;
-  margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: 500;
   line-height: 1.2;
 }
-/* Les deux points clés, décalés vers la droite */
+/* Les deux points clés, côte à côte */
 .cs-showcase-features {
-  display: grid;
-  gap: 18px;
-  max-width: 440px;
-  margin: 36px 0 44px auto;
-  margin-right: 12%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 48px;
+  margin: 20px 0 32px;
 }
 .cs-showcase-features dt {
   font-weight: 500;

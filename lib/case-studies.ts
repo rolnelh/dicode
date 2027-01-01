@@ -353,22 +353,22 @@ export const caseStudies: Record<string, CaseStudy> = {
       href: "/projets/baobab-app",
       eyebrow: { fr: "Application mobile · conception en cours", en: "Mobile app · design in progress" },
       statement: {
-        fr: "Emporter l’univers Baobab partout : choisir ses histoires, suivre sa lecture et garder ses BD, même sans connexion.",
-        en: "Taking the Baobab universe everywhere: choosing stories, tracking reading and keeping comics, even offline.",
+        fr: "L’univers Baobab, dans la poche.",
+        en: "The Baobab universe, in your pocket.",
       },
       features: [
         {
           title: { fr: "Choisir son histoire", en: "Choosing a story" },
           text: {
-            fr: "Les catégories prennent la forme de grandes pastilles illustrées. Celle qu’on choisit s’entoure d’orange, puis un seul bouton mène aux BD.",
-            en: "Categories appear as large illustrated badges. The chosen one is circled in orange, then a single button leads to the comics.",
+            fr: "Des catégories illustrées, un seul bouton.",
+            en: "Illustrated categories, a single button.",
           },
         },
         {
-          title: { fr: "Lire même sans réseau", en: "Reading without a connection" },
+          title: { fr: "Lire sans réseau", en: "Reading offline" },
           text: {
-            fr: "La bibliothèque montre où l’on en est. Le téléchargement s’affiche avec sa barre de progression, puis confirme que la BD est prête hors connexion.",
-            en: "The library shows reading progress. The download appears with its progress bar, then confirms the comic is ready offline.",
+            fr: "On télécharge la BD, on la retrouve hors connexion.",
+            en: "Download the comic, find it offline.",
           },
         },
       ],
@@ -407,8 +407,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       highlight: {
         value: "PDF",
         text: {
-          fr: "Sur le site, chaque BD se télécharge en PDF et se lit sur téléphone, tablette ou ordinateur. L’application prolonge cette lecture.",
-          en: "On the website, every comic can be downloaded as a PDF and read on a phone, tablet or computer. The app extends that reading.",
+          fr: "Chaque BD se télécharge en PDF, à lire sur tous les écrans.",
+          en: "Every comic downloads as a PDF, to read on any screen.",
         },
       },
     },

@@ -182,20 +182,32 @@ export function CaseStudyResults({ slug, language }: Props) {
 
   return (
     <section className="cs-results wrap" aria-labelledby="cs-results-title">
-      <p className="cs-eyebrow">{onlyNext ? (en ? "Next" : "Et ensuite") : en ? "Result" : "Résultat"}</p>
-      <h2 id="cs-results-title">
-        {compare
-          ? en
-            ? "Before / after"
-            : "Avant / après"
-          : onlyNext
-            ? en
-              ? "What comes next"
-              : "La suite du projet"
-            : en
-              ? "What the website brings"
-              : "Ce que le site apporte"}
-      </h2>
+      {/* Avec la présentation des écrans, sa phrase forte devient le titre de la section */}
+      {onlyNext && show ? (
+        <>
+          <p className="cs-eyebrow">{show.eyebrow[language]}</p>
+          <h2 id="cs-results-title" className="cs-showcase-statement">
+            {show.statement[language]}
+          </h2>
+        </>
+      ) : (
+        <>
+          <p className="cs-eyebrow">{onlyNext ? (en ? "Next" : "Et ensuite") : en ? "Result" : "Résultat"}</p>
+          <h2 id="cs-results-title">
+            {compare
+              ? en
+                ? "Before / after"
+                : "Avant / après"
+              : onlyNext
+                ? en
+                  ? "What comes next"
+                  : "La suite du projet"
+                : en
+                  ? "What the website brings"
+                  : "Ce que le site apporte"}
+          </h2>
+        </>
+      )}
 
       {/* Pour une refonte : les deux accueils côte à côte, et un lien vers chaque page entière */}
       {compare && (
@@ -283,9 +295,6 @@ export function CaseStudyResults({ slug, language }: Props) {
       {/* La présentation des maquettes mobiles : phrase forte, points clés, écrans, conclusion */}
       {show && (
         <div className="cs-showcase">
-          <p className="cs-showcase-eyebrow">{show.eyebrow[language]}</p>
-          <h3 className="cs-showcase-statement">{show.statement[language]}</h3>
-
           <dl className="cs-showcase-features">
             {show.features.map((feature) => (
               <div key={feature.title.fr}>

@@ -114,7 +114,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
   // Fiche Baobab : palette relevée sur la capture de l'accueil.
   // Pense à compléter "technologies" et "fonts" avec ta vraie stack.
   baobab: {
-    technologies: ["Site web responsive"],
+    technologies: ["Figma", "Next.js", "PostgreSQL", "Tailwind CSS"],
     fonts: [],
     palette: [
       { hex: "#143C34", name: { fr: "Vert forêt", en: "Forest green" } },
@@ -140,7 +140,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
             text: "Découvrir les BD ou lire un extrait, et un bouton dédié pour commander une BD personnalisée.",
           },
         ],
-        stackNote: "Stack technique à préciser.",
+        stackNote: "Outils utilisés, de la maquette au site.",
         fontNote: "Typographie à préciser.",
         paletteNote: "Palette indicative relevée sur la page d’accueil.",
       },
@@ -160,7 +160,7 @@ export const projectCraft: Record<string, ProjectCraftDetails> = {
             text: "Discover the comics or read an excerpt, plus a dedicated button to order a personalised comic.",
           },
         ],
-        stackNote: "Technical stack to be confirmed.",
+        stackNote: "Tools used, from mockup to website.",
         fontNote: "Font family to be confirmed.",
         paletteNote: "Indicative palette sampled from the home page.",
       },

@@ -457,6 +457,48 @@
   color: var(--muted);
 }
 
+/* La suite du projet : le texte à gauche, l'image à droite */
+.cs-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 14px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+.cs-next h3 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.cs-next p {
+  margin: 0 0 16px;
+  color: #c9c6d1;
+  line-height: 1.6;
+}
+.cs-next span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: var(--lime, #d7f35b);
+}
+.cs-next img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.cs-next:hover h3 {
+  text-decoration: underline;
+}
+
 /* Sans carte avec image : les 3 cartes côte à côte */
 .cs-result-cards:not(:has(.has-image)) {
   grid-template-columns: repeat(3, 1fr);
@@ -553,6 +595,7 @@
   .cs-identity,
   .cs-compare,
   .cs-sections,
+  .cs-next,
   .cs-result-cards,
   .cs-result-cards:not(:has(.has-image)) {
     grid-template-columns: 1fr;

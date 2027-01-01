@@ -82,15 +82,20 @@ export function CaseStudyIdentity({ slug, language }: Props) {
           ))}
         </ul>
 
-        <h3>{en ? "Typography" : "Les polices"}</h3>
-        <ul className="cs-fonts">
-          {craft.fonts.map((font) => (
-            <li key={font.name}>
-              <b>{font.name}</b>
-              <small>{font.usage[language]}</small>
-            </li>
-          ))}
-        </ul>
+        {/* Les polices : seulement si elles sont connues */}
+        {craft.fonts.length > 0 && (
+          <>
+            <h3>{en ? "Typography" : "Les polices"}</h3>
+            <ul className="cs-fonts">
+              {craft.fonts.map((font) => (
+                <li key={font.name}>
+                  <b>{font.name}</b>
+                  <small>{font.usage[language]}</small>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
       {study.mockup && (
@@ -201,6 +206,26 @@ export function CaseStudyResults({ slug, language }: Props) {
             <b>{review.name}</b> · {review.role[language]}
           </figcaption>
         </figure>
+      )}
+
+      {/* La suite du projet : une carte cliquable vers le projet lié */}
+      {study.followUp && (
+        <Link href={study.followUp.href} className="cs-next">
+          <div>
+            <h3>{study.followUp.title[language]}</h3>
+            <p>{study.followUp.text[language]}</p>
+            <span>
+              {en ? "See the project" : "Voir le projet"} <ArrowUpRight size={14} aria-hidden="true" />
+            </span>
+          </div>
+          <Image
+            src={study.followUp.image.src}
+            alt={study.followUp.image.alt[language]}
+            width={study.followUp.image.width}
+            height={study.followUp.image.height}
+            sizes="(max-width: 800px) 100vw, 420px"
+          />
+        </Link>
       )}
 
       <div className="cs-cta">

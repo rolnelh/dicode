@@ -29,6 +29,8 @@ export type CaseStudy = {
   beforeAfter?: { before: CaseImage; after: CaseImage; beforeFull: string; afterFull: string };
   /** Quelques sections du site, chacune avec une légende courte */
   sections?: (CaseImage & { caption: Record<Language, string> })[];
+  /** La suite du projet : une carte qui mène vers un autre projet lié (par exemple l'application mobile) */
+  followUp?: { href: string; image: CaseImage; title: Record<Language, string>; text: Record<Language, string> };
   copy: Record<Language, CaseStudyCopy>;
 };
 
@@ -240,6 +242,87 @@ export const caseStudies: Record<string, CaseStudy> = {
           {
             title: "A preview of the service",
             text: "The phone and its route show the app before visitors even download it.",
+          },
+        ],
+      },
+    },
+  },
+  baobab: {
+    followUp: {
+      href: "/projets/baobab-app",
+      image: {
+        src: "/images/baobab-app/connexion.webp",
+        width: 1315,
+        height: 1197,
+        alt: {
+          fr: "Maquettes des écrans de connexion et d’inscription de l’application Baobab",
+          en: "Mockups of the Baobab app sign-in and sign-up screens",
+        },
+      },
+      title: { fr: "Et ensuite : l’application mobile", en: "Next: the mobile app" },
+      text: {
+        fr: "L’univers Baobab continue sur mobile : choisir ses histoires, lire et télécharger ses BD. La conception est en cours.",
+        en: "The Baobab universe continues on mobile: choosing stories, reading and downloading comics. The design is in progress.",
+      },
+    },
+    copy: {
+      fr: {
+        facts: [
+          { label: "Type", value: "Projet personnel" },
+          { label: "Mon rôle", value: "De la maquette à la réalisation" },
+          { label: "Outils", value: "Figma, Next.js, PostgreSQL, Tailwind CSS" },
+          { label: "Images", value: "Avatars et illustrations créés avec ChatGPT" },
+          { label: "Année", value: "2026 · phase finale en cours" },
+        ],
+        context:
+          "Baobab est mon propre projet : des bandes dessinées pour les enfants comme pour les adultes, et des BD personnalisées dont le lecteur devient le héros. Je l’ai conçu seul, de la maquette sur Figma jusqu’au site. Le site est dans sa phase finale, et l’application mobile est en cours de conception.",
+        goals: [
+          "Présenter l’univers illustré et les BD disponibles",
+          "Offrir aux parents un parcours qui leur est dédié",
+          "Rendre la commande d’une BD personnalisée facile à trouver",
+        ],
+        results: [
+          {
+            title: "Un site en ligne",
+            text: "Le site est visible sur baobab-bd.vercel.app et s’adapte au téléphone, à la tablette et à l’ordinateur.",
+          },
+          {
+            title: "La BD personnalisée à portée de clic",
+            text: "Dès l’accueil, un bouton dédié mène à la commande d’une BD dont on devient le héros.",
+          },
+          {
+            title: "Un parcours pour les parents",
+            text: "Une partie du site s’adresse directement aux parents, pour les aider à choisir une BD pour leur enfant.",
+          },
+        ],
+      },
+      en: {
+        facts: [
+          { label: "Type", value: "Personal project" },
+          { label: "My role", value: "From mockup to build" },
+          { label: "Tools", value: "Figma, Next.js, PostgreSQL, Tailwind CSS" },
+          { label: "Images", value: "Avatars and illustrations made with ChatGPT" },
+          { label: "Year", value: "2026 · final phase in progress" },
+        ],
+        context:
+          "Baobab is my own project: comics for children and adults alike, and personalised comics in which the reader becomes the hero. I designed it on my own, from the Figma mockup to the website. The website is in its final phase, and the mobile app is being designed.",
+        goals: [
+          "Present the illustrated universe and the available comics",
+          "Give parents a journey of their own",
+          "Make ordering a personalised comic easy to find",
+        ],
+        results: [
+          {
+            title: "A live website",
+            text: "The website is live on baobab-bd.vercel.app and adapts to phones, tablets and computers.",
+          },
+          {
+            title: "The personalised comic one click away",
+            text: "From the homepage, a dedicated button leads to ordering a comic in which you become the hero.",
+          },
+          {
+            title: "A journey for parents",
+            text: "One part of the website speaks directly to parents, to help them choose a comic for their child.",
           },
         ],
       },

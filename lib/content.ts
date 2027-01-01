@@ -311,7 +311,7 @@ export const projects: readonly Project[] = [
   {
     slug: "baobab-app",
     platform: "mobile",
-    name: "Baobab — Application",
+    name: "Baobab Application",
     category: "Application mobile · Lecture de BD",
     summary: "L’univers Baobab dans la poche : choisir ses histoires, lire et télécharger ses BD.",
     description:

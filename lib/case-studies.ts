@@ -579,10 +579,10 @@ export const caseStudies: Record<string, CaseStudy> = {
     copy: {
       fr: {
         facts: [
-          { label: "Type", value: "Projet personnel, né de ma soutenance" },
+          { label: "Type", value: "Projet personnel" },
           { label: "Mon rôle", value: "Développement complet, de A à Z" },
           { label: "Outils", value: "Laravel, MySQL, Tailwind CSS", tools: mefolioTools },
-          { label: "Année", value: "Depuis 2024 · toujours en évolution" },
+          { label: "Année", value: "2024" },
         ],
         context:
           "Mefolio est mon projet de soutenance, commencé en 2024, et je ne l’ai pas lâché depuis. L’idée : donner aux créatifs africains un lieu pour montrer leur travail, trouver des missions et rejoindre une communauté.",
@@ -595,10 +595,10 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       en: {
         facts: [
-          { label: "Type", value: "Personal project, born from my final-year defence" },
+          { label: "Type", value: "Personal project" },
           { label: "My role", value: "End-to-end development" },
           { label: "Tools", value: "Laravel, MySQL, Tailwind CSS", tools: mefolioTools },
-          { label: "Year", value: "Since 2024 · still evolving" },
+          { label: "Year", value: "2024" },
         ],
         context:
           "Mefolio is my final-year defence project, started in 2024, and I have kept working on it ever since. The idea: give African creatives a place to show their work, find missions and join a community.",

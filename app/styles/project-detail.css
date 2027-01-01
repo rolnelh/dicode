@@ -597,6 +597,14 @@
   color: var(--muted);
 }
 
+.cs-journey-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+  border-radius: 24px;
+}
+
 /* La mosaïque de captures : deux colonnes, certaines prennent toute la largeur */
 .cs-tour {
   margin-top: 56px;

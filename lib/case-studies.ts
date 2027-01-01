@@ -69,6 +69,8 @@ export type CaseStudy = {
     title: Record<Language, string>;
     text: Record<Language, string>;
   }[];
+  /** La vraie capture du parcours : elle remplace les étapes dessinées */
+  journeyImage?: CaseImage;
   /** Une mosaïque de captures : la première prend deux colonnes */
   tour?: (CaseImage & { caption: Record<Language, string>; wide?: boolean })[];
   /** La présentation des maquettes mobiles : une phrase forte, deux points clés, les écrans côte à côte
@@ -475,6 +477,15 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
   },
   mefolio: {
+    journeyImage: {
+      src: "/images/mefolio/etapes.webp",
+      width: 1600,
+      height: 622,
+      alt: {
+        fr: "Section « Quatre étapes vers votre carrière créative » de Mefolio : créez votre profil, publiez vos projets, soyez repéré, décrochez des missions",
+        en: "Mefolio “Four steps to your creative career” section: create your profile, publish your projects, get noticed, land missions",
+      },
+    },
     journey: [
       {
         icon: "user",
@@ -563,17 +574,6 @@ export const caseStudies: Record<string, CaseStudy> = {
           en: "Mefolio sign-up page: “Create your account”, a choice between creative and client, and a trophy illustration",
         },
         caption: { fr: "L’inscription, créatif ou client", en: "Signing up, as a creative or a client" },
-      },
-      {
-        src: "/images/mefolio/faq.webp",
-        width: 1325,
-        height: 620,
-        wide: true,
-        alt: {
-          fr: "Section « Questions fréquentes » de Mefolio : cinq questions en accordéon et un bouton « Nous contacter »",
-          en: "Mefolio “Frequently asked questions” section: five accordion questions and a “Contact us” button",
-        },
-        caption: { fr: "Les questions fréquentes", en: "Frequently asked questions" },
       },
     ],
     copy: {

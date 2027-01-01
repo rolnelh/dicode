@@ -122,21 +122,33 @@ export function CaseStudyTour({ slug, language }: Props) {
               ? `A creator’s journey, in ${study.journey.length} steps`
               : `Le parcours d’un créatif, en ${study.journey.length} étapes`}
           </h2>
-          <ol>
-            {study.journey.map((step, index) => {
-              const StepIcon = journeyIcons[step.icon];
-              return (
-                <li key={step.icon}>
-                  <span className="cs-journey-icon" aria-hidden="true">
-                    <StepIcon size={30} strokeWidth={1.6} />
-                  </span>
-                  <small>0{index + 1}</small>
-                  <h3>{step.title[language]}</h3>
-                  <p>{step.text[language]}</p>
-                </li>
-              );
-            })}
-          </ol>
+          {/* La vraie capture de la plateforme si elle existe, sinon les étapes dessinées avec des icônes */}
+          {study.journeyImage ? (
+            <Image
+              className="cs-journey-shot"
+              src={study.journeyImage.src}
+              alt={study.journeyImage.alt[language]}
+              width={study.journeyImage.width}
+              height={study.journeyImage.height}
+              sizes="(max-width: 860px) 100vw, 1180px"
+            />
+          ) : (
+            <ol>
+              {study.journey.map((step, index) => {
+                const StepIcon = journeyIcons[step.icon];
+                return (
+                  <li key={step.icon}>
+                    <span className="cs-journey-icon" aria-hidden="true">
+                      <StepIcon size={30} strokeWidth={1.6} />
+                    </span>
+                    <small>0{index + 1}</small>
+                    <h3>{step.title[language]}</h3>
+                    <p>{step.text[language]}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </section>
       )}
 

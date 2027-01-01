@@ -122,7 +122,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               <span className="pd-step-icon" aria-hidden="true">
                 {(() => {
                   const StepIcon = [Lightbulb, PenTool, Sparkles][current % 3];
-                  return <StepIcon size={30} strokeWidth={1.6} />;
+                  return <StepIcon size={52} strokeWidth={1.4} />;
                 })()}
               </span>
               <h3>{step.title}</h3>

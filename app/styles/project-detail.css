@@ -144,14 +144,14 @@
   font-weight: 600;
   color: var(--purple);
 }
-/* L'icône de l'étape : une tuile violette claire, au milieu de l'espace libre */
+/* L'icône de l'étape : une grande tuile violette claire, centrée dans l'espace libre */
 .pd-step-icon {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin: 28px 0 auto;
-  border-radius: 22px;
+  width: 120px;
+  height: 120px;
+  margin: 24px auto; /* centrée dans la carte */
+  border-radius: 32px;
   background: #f1ecff;
   color: var(--purple);
 }

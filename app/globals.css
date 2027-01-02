@@ -922,6 +922,11 @@ p {
   font-size: 0.76rem;
   line-height: 1.5;
 }
+/* Le bouton « Envoyer » du formulaire : moins haut que les autres boutons */
+.contact-form .button[type="submit"] {
+  min-height: 44px;
+  padding: 10px 26px;
+}
 .contact-form .field [aria-invalid="true"] {
   border-bottom-color: #ae3d54;
 }

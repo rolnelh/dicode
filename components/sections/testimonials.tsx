@@ -61,7 +61,7 @@ export function Testimonials() {
 
             <figcaption className="ts-people">
               <span className="ts-pill">
-                <Avatar t={t} size={48} />
+                <Avatar t={t} size={38} />
                 <span>
                   <strong>{t.name}</strong>
                   <span>{t.role[language]}</span>

@@ -77,26 +77,30 @@
 .ts-pill {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 10px 26px 10px 10px;
+  gap: 12px;
+  padding: 6px 20px 6px 6px;
   border-radius: 99px;
   background: #151517;
   color: #fff;
 }
+/* Le nom et la ligne en dessous : des lignes serrées pour garder la pastille basse */
+.ts-pill > span:last-child {
+  line-height: 1.35;
+}
 .ts-pill strong {
   display: block;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 .ts-pill strong + span {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   color: #a3a3ab;
 }
 .ts-avatar {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
@@ -104,7 +108,7 @@
 .ts-initials {
   background: #d5f82c;
   color: #151517;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 /* Le bouton « suivant » */
